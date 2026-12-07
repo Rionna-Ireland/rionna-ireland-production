@@ -30,6 +30,7 @@ import { withQuery } from "ufo";
 import { z } from "zod";
 
 import { type OAuthProvider, oAuthProviders } from "../constants/oauth-providers";
+import { suggestEmail } from "../lib/email-typo";
 import { Over18Checkbox } from "./Over18Checkbox";
 import { SocialSigninButton } from "./SocialSigninButton";
 import { TermsCheckbox } from "./TermsCheckbox";
@@ -73,6 +74,8 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 			acceptTerms: false as unknown as true,
 		},
 	});
+
+	const emailSuggestion = suggestEmail(form.watch("email"));
 
 	const redirectPath = invitationId
 		? `/organization-invitation/${invitationId}`
@@ -185,6 +188,21 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 												readOnly={!!prefillEmail}
 											/>
 										</FormControl>
+										{emailSuggestion && !prefillEmail && (
+											<button
+												type="button"
+												className="text-sm text-primary underline underline-offset-2"
+												onClick={() =>
+													form.setValue("email", emailSuggestion, {
+														shouldValidate: true,
+													})
+												}
+											>
+												{t("auth.signup.didYouMean", {
+													email: emailSuggestion,
+												})}
+											</button>
+										)}
 										<FormMessage />
 									</FormItem>
 								)}

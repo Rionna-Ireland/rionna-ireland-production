@@ -1351,6 +1351,7 @@
 		},
 		"signup": {
 			"alreadyHaveAccount": "Already have an account?",
+			"didYouMean": "Did you mean {email}?",
 			"email": "Email",
 			"hints": {
 				"signupFailed": "We are sorry, but we were unable to create your account. Please try again later.",
