@@ -33,10 +33,6 @@ export interface AuthConfig {
 	 */
 	enableSignup: boolean;
 	/**
-	 * Enables passwordless sign-in links delivered by email.
-	 */
-	enableMagicLink: boolean;
-	/**
 	 * Enables configured third-party OAuth providers in the sign-in UI.
 	 */
 	enableSocialLogin: boolean;

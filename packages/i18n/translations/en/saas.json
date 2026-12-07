@@ -1329,14 +1329,9 @@
 				}
 			},
 			"loginWithPasskey": "Login with passkey",
-			"modes": {
-				"magicLink": "Magic link",
-				"password": "Password"
-			},
 			"submit": "Sign in",
 			"subtitle": "Please enter your credentials to sign in.",
-			"title": "Welcome back",
-			"sendMagicLink": "Send magic link"
+			"title": "Welcome back"
 		},
 		"resetPassword": {
 			"backToSignin": "Back to signin",

@@ -8,7 +8,7 @@ import { getBaseUrl } from "@repo/utils";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { APIError, createAuthMiddleware } from "better-auth/api";
-import { admin, magicLink, openAPI, organization } from "better-auth/plugins";
+import { admin, openAPI, organization } from "better-auth/plugins";
 import { adminAc, userAc } from "better-auth/plugins/admin/access";
 import { parse as parseCookies } from "cookie";
 
@@ -218,7 +218,9 @@ export const auth = betterAuth({
 	emailVerification: {
 		// Always send, independent of config.enableSignup (see emailAndPassword).
 		sendOnSignUp: true,
-		autoSignInAfterVerification: true,
+		// Verifying only marks the email verified: a squatter-created account must not
+		// sign in whoever clicks the link (owner recovers via password reset).
+		autoSignInAfterVerification: false,
 		sendVerificationEmail: async ({ user: { email, name }, url }, request) => {
 			const locale = getLocaleFromRequest(request);
 			await sendEmail({
@@ -241,22 +243,6 @@ export const auth = betterAuth({
 		admin({
 			adminRoles: ["platformAdmin"],
 			roles: { platformAdmin: adminAc, admin: userAc, user: userAc },
-		}),
-		magicLink({
-			disableSignUp: true,
-			sendMagicLink: async ({ email, url }, ctx) => {
-				const request = ctx?.request as Request;
-
-				const locale = getLocaleFromRequest(request);
-				await sendEmail({
-					to: email,
-					templateId: "magicLink",
-					context: {
-						url,
-					},
-					locale,
-				});
-			},
 		}),
 		organization({
 			// W-03 / W-01: orgs are created by platform admins via db (platform create-org)
