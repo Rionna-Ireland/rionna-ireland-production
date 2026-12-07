@@ -26,6 +26,7 @@ vi.mock("@shared/components/AuthWrapper", () => ({
 	AuthWrapper: ({ children }: { children: ReactNode }) => children,
 }));
 vi.mock("next/navigation", () => ({ redirect: redirectSpy }));
+vi.mock("next/headers", () => ({ headers: vi.fn(async () => new Headers()) }));
 vi.mock("next-intl/server", () => ({
 	getTranslations: vi.fn(async () => (key: string) => key),
 }));
@@ -51,6 +52,7 @@ describe("ChoosePlanPage (S12-09 / D39)", () => {
 		expect(mockCanCheckout).toHaveBeenCalledWith(
 			expect.objectContaining({ id: "u1" }),
 			undefined,
+			expect.any(Headers),
 		);
 	});
 

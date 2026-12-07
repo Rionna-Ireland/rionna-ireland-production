@@ -3,3 +3,4 @@ export * from "./lib/csv";
 export * from "./lib/legal";
 export * from "./lib/password-validation";
 export * from "./lib/signup-open";
+export * from "./lib/preview-access";

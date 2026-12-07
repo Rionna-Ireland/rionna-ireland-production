@@ -74,6 +74,25 @@ describe("getJoinCta (S12-09 / D39)", () => {
 		).toMatchObject({ mode: "waitlist", href: "/waitlist" });
 	});
 
+	it("opens signup for preview visitors via the SaaS preview handoff", () => {
+		const opts = {
+			saasUrl: "https://app.rionna.test/",
+			wireframeMode: false,
+			previewToken: "abc",
+		};
+		expect(getJoinCta({ ...opts, signupOpen: false })).toMatchObject({
+			mode: "signup",
+			href: "https://app.rionna.test/api/preview?token=abc",
+			external: true,
+		});
+		expect(getJoinCta({ ...opts, signupOpen: true }).href).toBe(
+			"https://app.rionna.test/signup",
+		);
+		expect(getJoinCta({ ...opts, signupOpen: false, joinMode: "waitlist" }).mode).toBe(
+			"waitlist",
+		);
+	});
+
 	it("reads NEXT_PUBLIC_PUBLIC_SIGNUP_OPEN by default (closed unless 'true')", () => {
 		const previous = process.env.NEXT_PUBLIC_PUBLIC_SIGNUP_OPEN;
 		try {

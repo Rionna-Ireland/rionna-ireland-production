@@ -23,6 +23,8 @@ export interface JoinCtaOptions {
 	wireframeMode?: boolean;
 	/** Admin-chosen mode; can only close signup, never open it past the env gate. */
 	joinMode?: JoinMode;
+	/** Client preview token: opens signup before launch, handed to SaaS `/api/preview`. */
+	previewToken?: string;
 }
 
 export function getJoinCta({
@@ -30,11 +32,16 @@ export function getJoinCta({
 	saasUrl = config.saasUrl,
 	wireframeMode = config.wireframeMode,
 	joinMode = "signup",
+	previewToken,
 }: JoinCtaOptions = {}): JoinCta {
-	if (signupOpen && saasUrl && joinMode === "signup") {
+	if ((signupOpen || previewToken) && saasUrl && joinMode === "signup") {
+		const base = saasUrl.replace(/\/$/, "");
 		return {
 			mode: "signup",
-			href: `${saasUrl.replace(/\/$/, "")}/signup`,
+			href:
+				previewToken && !signupOpen
+					? `${base}/api/preview?token=${encodeURIComponent(previewToken)}`
+					: `${base}/signup`,
 			external: true,
 			labelKey: null,
 		};

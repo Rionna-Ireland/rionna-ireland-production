@@ -1,5 +1,5 @@
 import { db } from "@repo/database";
-import { isPublicSignupOpen } from "@repo/utils";
+import { hasPreviewAccessFromHeaders, isPublicSignupOpen } from "@repo/utils";
 import { APIError } from "better-auth/api";
 
 export const SIGNUP_CLOSED_ERROR_CODE = "SIGNUP_CLOSED";
@@ -9,7 +9,8 @@ export const SIGNUP_CLOSED_ERROR_CODE = "SIGNUP_CLOSED";
  * (`NEXT_PUBLIC_PUBLIC_SIGNUP_OPEN !== "true"`), `/sign-up/email` only accepts
  * an email that holds a pending, unexpired organization `Invitation` — the
  * same check `/signup` does before rendering the form. Admin invites keep
- * working; a direct POST from anyone else is refused.
+ * working; a direct POST from anyone else is refused. The client preview
+ * cookie (see `@repo/utils` preview-access) also lets a sign-up through.
  *
  * Single club (D37): any pending invitation counts, there is only one org.
  */
@@ -27,8 +28,8 @@ export async function hasPendingInvitation(email: string): Promise<boolean> {
 }
 
 /** Throws a FORBIDDEN `APIError` when the sign-up must be refused. */
-export async function assertSignupAllowed(body: unknown): Promise<void> {
-	if (isPublicSignupOpen()) {
+export async function assertSignupAllowed(body: unknown, headers?: Headers): Promise<void> {
+	if (isPublicSignupOpen() || (await hasPreviewAccessFromHeaders(headers))) {
 		return;
 	}
 
