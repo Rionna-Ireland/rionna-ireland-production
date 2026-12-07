@@ -324,6 +324,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.pc-face .pc-star {
+		transition: none;
+	}
+
 	.pc-face,
 	.wl-mark,
 	.mark-settle,
@@ -337,4 +341,44 @@
 	.pc-wait {
 		animation-play-state: paused;
 	}
+}
+
+/* S17-10: auth screens in the waitlist look. Mirrors WaitlistForm LABEL_CLASS / INPUT_CLASS. */
+.auth-panel [data-slot="form-label"] {
+	font-family: var(--font-mono, ui-monospace, monospace);
+	font-size: 11px;
+	font-weight: 400;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--muted-foreground);
+}
+
+.auth-panel [data-slot="form-label"][class*="text-destructive"] {
+	color: var(--destructive);
+}
+
+.auth-panel input[data-slot="input"]:not([type="checkbox"]):not([type="radio"]) {
+	height: 3rem;
+	border-radius: 0;
+	border-width: 0 0 1px;
+	border-color: color-mix(in oklab, var(--foreground) 25%, transparent);
+	background-color: var(--input);
+	padding-inline: 1rem;
+	color: var(--foreground);
+	box-shadow: none;
+}
+
+.auth-panel input[data-slot="input"]:hover {
+	border-color: color-mix(in oklab, var(--foreground) 50%, transparent);
+}
+
+.auth-panel input[data-slot="input"]:focus-visible {
+	border-color: var(--ring);
+	box-shadow:
+		0 0 0 2px var(--background),
+		0 0 0 4px var(--ring);
+}
+
+.auth-panel h1 {
+	font-family: var(--font-display);
 }

@@ -77,6 +77,7 @@ const FormLabel = ({ className, ...props }: React.ComponentProps<typeof LabelPri
 
 	return (
 		<Label
+			data-slot="form-label"
 			className={cn("font-medium block", error && "text-destructive", className)}
 			htmlFor={formItemId}
 			{...props}
