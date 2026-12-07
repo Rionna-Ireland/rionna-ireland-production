@@ -7,7 +7,7 @@ import { cancelSubscription, deleteCircleMember } from "@repo/payments";
 import { getBaseUrl } from "@repo/utils";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { createAuthMiddleware } from "better-auth/api";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { admin, magicLink, openAPI, organization } from "better-auth/plugins";
 import { adminAc, userAc } from "better-auth/plugins/admin/access";
 import { parse as parseCookies } from "cookie";
@@ -72,9 +72,8 @@ export const auth = betterAuth({
 					}
 					// S12-10: a real email sign-up (hooks.before already refused any
 					// request without the current terms version) records the acceptance.
-					// Used instead of hooks.after because sign-up with required email
-					// verification returns a synthetic user for duplicate emails and no
-					// session, whereas this hook only fires for a row actually created.
+					// Used instead of hooks.after because this hook only fires for a row
+					// actually created (not for a duplicate-email sign-up).
 					if (
 						hookContext?.path === SIGNUP_PATH &&
 						hasAcceptedCurrentTermsInBody(hookContext.body)
@@ -108,6 +107,12 @@ export const auth = betterAuth({
 				// S12-10: the sign-up form sends acceptedTermsVersion; refuse without it.
 				assertTermsAccepted(ctx.body);
 				return;
+			}
+			// S17-10: sign-up no longer verifies the mailbox, so listing pending
+			// invitations for the session email would let anyone sign up with an
+			// invited address and accept it. The emailed invitationId is the proof.
+			if (ctx.path === "/organization/list-user-invitations") {
+				throw new APIError("FORBIDDEN", { message: "Not available" });
 			}
 		}),
 	},
@@ -194,6 +199,8 @@ export const auth = betterAuth({
 		// config.enableSignup, so invited admins get the same behaviour.
 		autoSignIn: true,
 		requireEmailVerification: false,
+		// The owner of an address squatted at sign-up recovers via reset.
+		revokeSessionsOnPasswordReset: true,
 		sendResetPassword: async ({ user, url }, request) => {
 			const locale = getLocaleFromRequest(request);
 			await sendEmail({
@@ -209,7 +216,7 @@ export const auth = betterAuth({
 		minPasswordLength: 8,
 	},
 	emailVerification: {
-		// D39: always send, independent of config.enableSignup (see emailAndPassword).
+		// Always send, independent of config.enableSignup (see emailAndPassword).
 		sendOnSignUp: true,
 		autoSignInAfterVerification: true,
 		sendVerificationEmail: async ({ user: { email, name }, url }, request) => {
