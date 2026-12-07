@@ -5,11 +5,22 @@ const DOMAINS = [
 	"icloud.com",
 	"yahoo.com",
 	"eircom.net",
-	"live.ie",
 ];
 
 // Real providers within edit distance 2 of a listed domain.
-const REAL_DOMAINS = new Set(["mail.com", "email.com", "ymail.com", "gmx.com", "aol.com"]);
+const REAL_DOMAINS = new Set([
+	"mail.com",
+	"email.com",
+	"ymail.com",
+	"gmx.com",
+	"aol.com",
+	"yahoo.ca",
+	"yahoo.de",
+	"yahoo.fr",
+	"yahoo.it",
+	"yahoo.es",
+	"yahoo.ie",
+]);
 
 function distance(a: string, b: string): number {
 	let prev = Array.from({ length: b.length + 1 }, (_, j) => j);

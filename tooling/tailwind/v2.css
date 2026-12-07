@@ -362,6 +362,9 @@
 .auth-panel {
 	/* Primary button hover (bg-label) stays on-palette: lilac, as the waitlist CTA. */
 	--color-label: #cca1d0;
+	/* Met password rules: the light-theme green is unreadable on plum. */
+	--success: #b8e0c2;
+	--color-success: #b8e0c2;
 }
 
 .auth-panel input[data-slot="input"] {

@@ -66,6 +66,10 @@ export function PasswordInput({
 	name = "password",
 	showGenerateButton = false,
 	showPasswordCriteria = false,
+	// FormControl injects id / aria-invalid / aria-describedby; they belong on the input.
+	id,
+	"aria-invalid": ariaInvalid,
+	"aria-describedby": ariaDescribedBy,
 }: {
 	value?: string;
 	onChange: (value: string) => void;
@@ -75,6 +79,9 @@ export function PasswordInput({
 	name?: string;
 	showGenerateButton?: boolean;
 	showPasswordCriteria?: boolean;
+	id?: string;
+	"aria-invalid"?: React.AriaAttributes["aria-invalid"];
+	"aria-describedby"?: string;
 }) {
 	const t = useTranslations();
 	const [showPassword, setShowPassword] = React.useState(false);
@@ -98,6 +105,9 @@ export function PasswordInput({
 					onChange={(e) => onChange(e.target.value)}
 					autoComplete={autoComplete}
 					name={name}
+					id={id}
+					aria-invalid={ariaInvalid}
+					aria-describedby={ariaDescribedBy}
 				/>
 				<div className="inset-y-0 right-0 pr-2 absolute flex items-center">
 					{showGenerateButton && (
