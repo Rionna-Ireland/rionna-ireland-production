@@ -2,6 +2,7 @@
 
 import { useAuthErrorMessages } from "@auth/hooks/errors-messages";
 import { useSession } from "@auth/hooks/use-session";
+import { sessionQueryKey } from "@auth/lib/api";
 import { config } from "@config";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { OrganizationInvitationAlert } from "@organizations/components/OrganizationInvitationAlert";
@@ -21,6 +22,7 @@ import {
 import { Input } from "@repo/ui/components/input";
 import { CURRENT_TERMS_VERSION, passwordSchema } from "@repo/utils";
 import { PasswordInput } from "@shared/components/PasswordInput";
+import { useQueryClient } from "@tanstack/react-query";
 import { AlertTriangleIcon, ArrowRightIcon, MailboxIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -59,6 +61,7 @@ export function SignupForm({
 	const { user, loaded: sessionLoaded } = useSession();
 	const { getAuthErrorMessage } = useAuthErrorMessages();
 	const searchParams = useSearchParams();
+	const queryClient = useQueryClient();
 
 	const invitationId = searchParams.get("invitationId");
 	const email = searchParams.get("email");
@@ -103,6 +106,8 @@ export function SignupForm({
 	// Stripe Checkout has no cancel_url, so Back is the way out. A bfcache restore
 	// keeps the filled form with submittingRef stuck, and resubmitting would fail
 	// with "user already exists": reset and send a signed-in user to /subscribe.
+	// The session query cache is not refreshed by signUp.email, so also track it here.
+	const signedUpRef = useRef(false);
 	const userRef = useRef(user);
 	userRef.current = user;
 	useEffect(() => {
@@ -110,7 +115,7 @@ export function SignupForm({
 			if (!event.persisted) return;
 			submittingRef.current = false;
 			setRedirecting(false);
-			if (userRef.current) router.replace("/subscribe");
+			if (signedUpRef.current || userRef.current) router.replace("/subscribe");
 		};
 		window.addEventListener("pageshow", onPageShow);
 		return () => window.removeEventListener("pageshow", onPageShow);
@@ -143,6 +148,9 @@ export function SignupForm({
 				setAwaitingVerification(true);
 				return;
 			}
+
+			signedUpRef.current = true;
+			await queryClient.invalidateQueries({ queryKey: sessionQueryKey });
 
 			if (invitationId) {
 				const { error } = await authClient.organization.acceptInvitation({
