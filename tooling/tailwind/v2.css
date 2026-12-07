@@ -363,9 +363,13 @@
 	border-width: 0 0 1px;
 	border-color: color-mix(in oklab, var(--foreground) 25%, transparent);
 	background-color: var(--input);
-	padding-inline: 1rem;
+	padding-left: 1rem;
 	color: var(--foreground);
 	box-shadow: none;
+}
+
+.auth-panel input[data-slot="input"][aria-invalid="true"] {
+	border-color: var(--destructive);
 }
 
 .auth-panel input[data-slot="input"]:hover {

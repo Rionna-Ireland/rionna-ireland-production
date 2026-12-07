@@ -69,6 +69,8 @@ export function SignupForm({
 		[t],
 	);
 	const [awaitingVerification, setAwaitingVerification] = useState(false);
+	// Keeps the button loading after checkout starts, until the browser navigates away.
+	const [redirecting, setRedirecting] = useState(false);
 
 	const form = useForm({
 		resolver: zodResolver(formSchema),
@@ -97,6 +99,22 @@ export function SignupForm({
 			router.replace(redirectPath);
 		}
 	}, [user, sessionLoaded]); // oxlint-disable-line eslint-plugin-react-hooks/exhaustive-deps
+
+	// Stripe Checkout has no cancel_url, so Back is the way out. A bfcache restore
+	// keeps the filled form with submittingRef stuck, and resubmitting would fail
+	// with "user already exists": reset and send a signed-in user to /subscribe.
+	const userRef = useRef(user);
+	userRef.current = user;
+	useEffect(() => {
+		const onPageShow = (event: PageTransitionEvent) => {
+			if (!event.persisted) return;
+			submittingRef.current = false;
+			setRedirecting(false);
+			if (userRef.current) router.replace("/subscribe");
+		};
+		window.addEventListener("pageshow", onPageShow);
+		return () => window.removeEventListener("pageshow", onPageShow);
+	}, [router]);
 
 	const onSubmit = form.handleSubmit(async ({ email, password, name }) => {
 		submittingRef.current = true;
@@ -132,18 +150,19 @@ export function SignupForm({
 				});
 
 				if (error) {
-					throw error;
+					// The account exists and is signed in; the invitation page retries.
+					router.push(`/organization-invitation/${invitationId}`);
+					return;
 				}
-			}
-
-			if (invitationId) {
 				router.push(config.redirectAfterSignIn);
 				return;
 			}
 
 			if (organizationId) {
 				try {
-					window.location.href = await startMembershipCheckout(organizationId);
+					const url = await startMembershipCheckout(organizationId);
+					setRedirecting(true);
+					window.location.href = url;
 				} catch {
 					// CONFLICT / pre-launch gate / network: /subscribe shows the right notice.
 					router.push("/subscribe");
@@ -265,7 +284,10 @@ export function SignupForm({
 								render={({ field }) => <TermsCheckbox field={field} />}
 							/>
 
-							<Button variant="primary" loading={form.formState.isSubmitting}>
+							<Button
+								variant="primary"
+								loading={form.formState.isSubmitting || redirecting}
+							>
 								{t("auth.signup.submit")}
 							</Button>
 						</form>

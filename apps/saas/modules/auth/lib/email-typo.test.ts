@@ -13,10 +13,20 @@ describe("suggestEmail", () => {
 		expect(suggestEmail(input)).toBe(expected);
 	});
 
-	it.each(["ann@gmail.com", "ann@rionna.com", "ann@tcd.ie", "ann", "ann@", ""])(
-		"gives no hint for %j",
-		(input) => {
-			expect(suggestEmail(input)).toBeNull();
-		},
-	);
+	it.each([
+		"ann@gmail.com",
+		"ann@GMAIL.COM",
+		"ann@mail.com",
+		"ann@email.com",
+		"ann@ymail.com",
+		"ann@gmx.com",
+		"ann@aol.com",
+		"ann@rionna.com",
+		"ann@tcd.ie",
+		"ann",
+		"ann@",
+		"",
+	])("gives no hint for %j", (input) => {
+		expect(suggestEmail(input)).toBeNull();
+	});
 });

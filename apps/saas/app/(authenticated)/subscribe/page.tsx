@@ -23,7 +23,7 @@ export default async function SubscribePage() {
 		redirect("/login");
 	}
 
-	// Already subscribed — skip to onboarding or app
+	// Already subscribed: go to the app (or create-organization if there is no club yet)
 	const purchases = await listPurchases();
 	const { activePlan } = createPurchasesHelper(purchases);
 
