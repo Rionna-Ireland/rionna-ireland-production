@@ -1,4 +1,4 @@
-import type { Colourway, TileKind } from "@shared/components/pattern/tiles";
+import type { Colourway, TileKind } from "@repo/ui/components/pattern/tiles";
 
 export type NewsTilePost = {
 	id: string;

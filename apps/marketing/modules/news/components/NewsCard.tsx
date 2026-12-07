@@ -1,8 +1,8 @@
 import { LocaleLink } from "@i18n/routing";
 import { cn } from "@repo/ui";
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
 import { MaskedText } from "@shared/components/motion/MaskedText";
 import { PhotoUnmask } from "@shared/components/motion/PhotoUnmask";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
 import Image from "next/image";
 import type { ReactNode } from "react";
 

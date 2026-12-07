@@ -1,5 +1,5 @@
 import { LocaleLink } from "@i18n/routing";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 

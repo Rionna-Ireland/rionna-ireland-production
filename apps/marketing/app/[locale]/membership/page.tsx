@@ -1,5 +1,6 @@
 import { config } from "@config";
 import { WireframeMembership } from "@home/components/WireframeMembership";
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
 import { pickItems } from "@shared/components/faq-items";
 import { JoinCtaLink } from "@shared/components/JoinCtaLink";
 import { MembershipFaq } from "@shared/components/MembershipFaq";
@@ -7,7 +8,6 @@ import { InViewStage } from "@shared/components/motion/InViewStage";
 import { MaskedText } from "@shared/components/motion/MaskedText";
 import { Reveal } from "@shared/components/motion/Reveal";
 import { SectionLabel } from "@shared/components/motion/SectionLabel";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
 import { v2Button } from "@shared/components/ui/v2";
 import { getSiteJoinCta, getWebsiteContent } from "@shared/lib/website";
 import { ArrowRightIcon } from "lucide-react";

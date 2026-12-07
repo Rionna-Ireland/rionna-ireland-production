@@ -1,9 +1,9 @@
 "use client";
 
 import { LocaleLink } from "@i18n/routing";
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
 import { MaskedText } from "@shared/components/motion/MaskedText";
 import { Reveal } from "@shared/components/motion/Reveal";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
 import { v2Button } from "@shared/components/ui/v2";
 import { useEffect, useRef } from "react";
 

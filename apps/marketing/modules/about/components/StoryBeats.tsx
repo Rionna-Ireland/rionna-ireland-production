@@ -1,7 +1,7 @@
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
+import type { Colourway, TileKind } from "@repo/ui/components/pattern/tiles";
 import { PinnedStage } from "@shared/components/motion/PinnedStage";
 import { SectionLabel } from "@shared/components/motion/SectionLabel";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
-import type { Colourway, TileKind } from "@shared/components/pattern/tiles";
 import type { CSSProperties } from "react";
 
 const CHIPS: { colourway: Colourway; kind: TileKind }[] = [
