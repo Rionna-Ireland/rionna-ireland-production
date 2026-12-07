@@ -5,6 +5,7 @@ import { useSession } from "@auth/hooks/use-session";
 import { config } from "@config";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { OrganizationInvitationAlert } from "@organizations/components/OrganizationInvitationAlert";
+import { startMembershipCheckout } from "@payments/lib/start-membership-checkout";
 import { authClient } from "@repo/auth/client";
 import { config as authConfig } from "@repo/auth/config";
 import { Alert, AlertDescription, AlertTitle } from "@repo/ui/components/alert";
@@ -46,7 +47,13 @@ function createFormSchema(termsRequiredMessage: string, over18RequiredMessage: s
 	});
 }
 
-export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
+export function SignupForm({
+	prefillEmail,
+	organizationId,
+}: {
+	prefillEmail?: string;
+	organizationId?: string;
+}) {
 	const t = useTranslations();
 	const router = useRouter();
 	const { user, loaded: sessionLoaded } = useSession();
@@ -106,11 +113,9 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 				throw error;
 			}
 
-			// D39: email verification is always required, so sign-up normally leaves
-			// no session: the user verifies and lands on callbackURL (the invitation
-			// page for invitees). The terms acceptance was already recorded server
-			// side (source "web_signup") from acceptedTermsVersion in the request;
-			// the /accept-terms gate stays as the backstop.
+			// S17-10: sign-up normally leaves a session. No token means the server
+			// still requires verification: show the verify-email notice. The terms
+			// acceptance was already recorded server side (source "web_signup").
 			if (!data?.token) {
 				setAwaitingVerification(true);
 				return;
@@ -126,7 +131,22 @@ export function SignupForm({ prefillEmail }: { prefillEmail?: string }) {
 				}
 			}
 
-			router.push(invitationId ? config.redirectAfterSignIn : redirectPath);
+			if (invitationId) {
+				router.push(config.redirectAfterSignIn);
+				return;
+			}
+
+			if (organizationId) {
+				try {
+					window.location.href = await startMembershipCheckout(organizationId);
+				} catch {
+					// CONFLICT / pre-launch gate / network: /subscribe shows the right notice.
+					router.push("/subscribe");
+				}
+				return;
+			}
+
+			router.push(redirectPath);
 		} catch (e) {
 			form.setError("root", {
 				message: getAuthErrorMessage(

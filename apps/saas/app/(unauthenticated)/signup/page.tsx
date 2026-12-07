@@ -1,6 +1,7 @@
 import { SignupForm } from "@auth/components/SignupForm";
 import { getInvitation } from "@auth/lib/server";
 import { config } from "@repo/auth/config";
+import { db } from "@repo/database";
 import { hasPreviewAccessFromHeaders } from "@repo/utils";
 import { getTranslations } from "next-intl/server";
 import { headers } from "next/headers";
@@ -48,5 +49,8 @@ export default async function SignupPage({
 		return <SignupForm prefillEmail={invitation.email} />;
 	}
 
-	return <SignupForm />;
+	// Same single-club lookup as /subscribe.
+	const organizationId = (await db.organization.findFirst({ select: { id: true } }))?.id;
+
+	return <SignupForm organizationId={organizationId} />;
 }

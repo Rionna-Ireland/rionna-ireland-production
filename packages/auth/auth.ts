@@ -188,15 +188,12 @@ export const auth = betterAuth({
 	},
 	emailAndPassword: {
 		enabled: true,
-		// D39: these are deliberately NOT derived from config.enableSignup. With signup
-		// closed, the sign-up endpoint still exists (invited admins use it), so tying
-		// them to the flag would let a direct POST mint an unverified, auto-signed-in
-		// account. Keep the open-signup values: every new account, invited or not,
-		// verifies its email first. Invitees then land on
-		// /organization-invitation/<id> via the verification callbackURL
-		// (autoSignInAfterVerification) and accept the invitation there.
-		autoSignIn: false,
-		requireEmailVerification: true,
+		// S17-10 (supersedes D39): no verification wall and no auto-sign-in gap.
+		// Sign-up signs the user in and sends them straight to Stripe Checkout;
+		// the membership paywall is the gate. Deliberately NOT derived from
+		// config.enableSignup, so invited admins get the same behaviour.
+		autoSignIn: true,
+		requireEmailVerification: false,
 		sendResetPassword: async ({ user, url }, request) => {
 			const locale = getLocaleFromRequest(request);
 			await sendEmail({
