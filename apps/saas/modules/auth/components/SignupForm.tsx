@@ -25,7 +25,7 @@ import { AlertTriangleIcon, ArrowRightIcon, MailboxIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { withQuery } from "ufo";
 import { z } from "zod";
@@ -88,13 +88,18 @@ export function SignupForm({
 		? `/organization-invitation/${invitationId}`
 		: (redirectTo ?? config.redirectAfterSignIn);
 
+	// Sign-up creates a session mid-submit; keep the already-logged-in redirect
+	// from racing the invitation accept / checkout navigation below.
+	const submittingRef = useRef(false);
+
 	useEffect(() => {
-		if (sessionLoaded && user) {
+		if (sessionLoaded && user && !submittingRef.current) {
 			router.replace(redirectPath);
 		}
 	}, [user, sessionLoaded]); // oxlint-disable-line eslint-plugin-react-hooks/exhaustive-deps
 
 	const onSubmit = form.handleSubmit(async ({ email, password, name }) => {
+		submittingRef.current = true;
 		try {
 			// Extra body field read by the server-side sign-up hook, which rejects
 			// the request without it and records the acceptance. Not in the client's
@@ -148,6 +153,7 @@ export function SignupForm({
 
 			router.push(redirectPath);
 		} catch (e) {
+			submittingRef.current = false;
 			form.setError("root", {
 				message: getAuthErrorMessage(
 					e && typeof e === "object" && "code" in e ? (e.code as string) : undefined,
