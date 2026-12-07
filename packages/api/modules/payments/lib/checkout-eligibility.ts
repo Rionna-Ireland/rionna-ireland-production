@@ -1,6 +1,6 @@
 import { hasPendingInvitation } from "@repo/auth/lib/signup-guard";
 import { db } from "@repo/database";
-import { isPublicSignupOpen } from "@repo/utils";
+import { hasPreviewAccessFromHeaders, isPublicSignupOpen } from "@repo/utils";
 
 /**
  * S12-09 / D39: who may start a checkout while public signup is closed.
@@ -30,10 +30,15 @@ export async function isInvitedOrStaff(
 	return await hasPendingInvitation(user.email);
 }
 
-/** True when the user may start a checkout under the D39 launch flag. */
+/** True when the user may start a checkout under the D39 launch flag (or holds the client preview cookie). */
 export async function canCheckoutBeforeLaunch(
 	user: { id: string; email: string; role?: string | null },
 	organizationId?: string,
+	headers?: Headers,
 ): Promise<boolean> {
-	return isPublicSignupOpen() || (await isInvitedOrStaff(user, organizationId));
+	return (
+		isPublicSignupOpen() ||
+		(await hasPreviewAccessFromHeaders(headers)) ||
+		(await isInvitedOrStaff(user, organizationId))
+	);
 }

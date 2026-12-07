@@ -8,6 +8,7 @@ import { config as paymentsConfig } from "@repo/payments/config";
 import { createPurchasesHelper } from "@repo/payments/lib/helper";
 import { AuthWrapper } from "@shared/components/AuthWrapper";
 import { getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { SubscribeButton } from "./SubscribeButton";
@@ -52,7 +53,7 @@ export default async function SubscribePage() {
 	await requireTermsAccepted("/subscribe");
 
 	// S12-09 / D39: until launch, only invited users / staff may subscribe.
-	if (!(await canCheckoutBeforeLaunch(session.user, organization.id))) {
+	if (!(await canCheckoutBeforeLaunch(session.user, organization.id, await headers()))) {
 		return (
 			<AuthWrapper>
 				<MembershipsClosedNotice />

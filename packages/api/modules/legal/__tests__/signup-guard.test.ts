@@ -15,6 +15,7 @@ vi.mock("@repo/database", () => ({
 }));
 
 import { assertSignupAllowed, SIGNUP_CLOSED_ERROR_CODE } from "@repo/auth/lib/signup-guard";
+import { previewToken } from "@repo/utils";
 
 const ORIGINAL = process.env.NEXT_PUBLIC_PUBLIC_SIGNUP_OPEN;
 
@@ -38,6 +39,24 @@ describe("assertSignupAllowed", () => {
 
 		await expect(assertSignupAllowed({ email: "x@example.com" })).resolves.toBeUndefined();
 		expect(mockInvitationFindFirst).not.toHaveBeenCalled();
+	});
+
+	it("allows anyone holding the client preview cookie while closed", async () => {
+		vi.stubEnv("MARKETING_PREVIEW_PASSWORD", "hunter2");
+		try {
+			const cookie = (v: string) => new Headers({ cookie: `rionna-preview=${v}` });
+			await expect(
+				assertSignupAllowed(
+					{ email: "x@example.com" },
+					cookie(await previewToken("hunter2")),
+				),
+			).resolves.toBeUndefined();
+			await expect(
+				assertSignupAllowed({ email: "x@example.com" }, cookie("wrong")),
+			).rejects.toMatchObject({ status: "FORBIDDEN" });
+		} finally {
+			vi.unstubAllEnvs();
+		}
 	});
 
 	it("refuses an uninvited email while closed (default)", async () => {

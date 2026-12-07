@@ -1,7 +1,9 @@
 import { SignupForm } from "@auth/components/SignupForm";
 import { getInvitation } from "@auth/lib/server";
 import { config } from "@repo/auth/config";
+import { hasPreviewAccessFromHeaders } from "@repo/utils";
 import { getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { withQuery } from "ufo";
 
@@ -26,7 +28,9 @@ export default async function SignupPage({
 	const params = await searchParams;
 	const { invitationId } = params;
 
-	if (!(config.enableSignup || invitationId)) {
+	const open = config.enableSignup || (await hasPreviewAccessFromHeaders(await headers()));
+
+	if (!(open || invitationId)) {
 		redirect(withQuery("/login", params));
 	}
 

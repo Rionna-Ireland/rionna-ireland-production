@@ -104,7 +104,7 @@ export const auth = betterAuth({
 			// S12-09 / D39: while public signup is closed, only emails with a pending
 			// invitation may sign up. Runs before the endpoint, so nothing is created.
 			if (ctx.path === "/sign-up/email") {
-				await assertSignupAllowed(ctx.body);
+				await assertSignupAllowed(ctx.body, ctx.headers);
 				// S12-10: the sign-up form sends acceptedTermsVersion; refuse without it.
 				assertTermsAccepted(ctx.body);
 				return;

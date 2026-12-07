@@ -9,6 +9,7 @@ import { config as paymentsConfig } from "@repo/payments/config";
 import { createPurchasesHelper } from "@repo/payments/lib/helper";
 import { AuthWrapper } from "@shared/components/AuthWrapper";
 import { getTranslations } from "next-intl/server";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -52,7 +53,7 @@ export default async function ChoosePlanPage() {
 	await requireTermsAccepted("/choose-plan");
 
 	// S12-09 / D39: until launch, show the waitlist instead of plans.
-	if (!(await canCheckoutBeforeLaunch(session.user, organizationId))) {
+	if (!(await canCheckoutBeforeLaunch(session.user, organizationId, await headers()))) {
 		return (
 			<AuthWrapper>
 				<MembershipsClosedNotice />

@@ -39,7 +39,7 @@ export const createCheckoutLink = protectedProcedure
 	.handler(
 		async ({
 			input: { planId, redirectUrl, type, interval, organizationId },
-			context: { user },
+			context: { user, headers },
 		}) => {
 			const safeRedirectUrl = resolveSafeRedirectUrl(redirectUrl);
 
@@ -92,7 +92,7 @@ export const createCheckoutLink = protectedProcedure
 
 			// S12-09 / D39: while public signup is closed, "role-less" accounts (a
 			// public signup that slipped through) can't pay; see checkout-eligibility.
-			if (!(await canCheckoutBeforeLaunch(user, organizationId))) {
+			if (!(await canCheckoutBeforeLaunch(user, organizationId, headers))) {
 				throw new ORPCError("PRECONDITION_FAILED", {
 					message: "Memberships open at launch. Join the waitlist to hear when they do.",
 				});
