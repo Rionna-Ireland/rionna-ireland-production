@@ -165,7 +165,7 @@ export function SignupForm({
 	return (
 		<div>
 			<h1 className="type-display-md">{t("auth.signup.title")}</h1>
-			<p className="mt-1 mb-6 text-ink-variant">{t("auth.signup.message")}</p>
+			<p className="mt-1 mb-6 text-muted-foreground">{t("auth.signup.message")}</p>
 
 			{awaitingVerification ? (
 				<Alert variant="success">
@@ -275,7 +275,7 @@ export function SignupForm({
 						<>
 							<div className="my-6 h-4 relative">
 								<hr className="top-2 relative" />
-								<p className="top-0 h-4 px-2 font-medium text-sm leading-tight absolute left-1/2 mx-auto inline-block -translate-x-1/2 bg-card text-center text-foreground/60">
+								<p className="top-0 h-4 px-2 font-medium text-sm leading-tight absolute left-1/2 mx-auto inline-block -translate-x-1/2 bg-card text-center text-muted-foreground">
 									{t("auth.login.continueWith")}
 								</p>
 							</div>
@@ -294,7 +294,9 @@ export function SignupForm({
 			)}
 
 			<div className="mt-6 text-sm text-center">
-				<span className="text-foreground/60">{t("auth.signup.alreadyHaveAccount")} </span>
+				<span className="text-muted-foreground">
+					{t("auth.signup.alreadyHaveAccount")}{" "}
+				</span>
 				<Link href={withQuery("/login", Object.fromEntries(searchParams.entries()))}>
 					{t("auth.signup.signIn")}
 					<ArrowRightIcon className="ml-1 size-4 inline align-middle" />

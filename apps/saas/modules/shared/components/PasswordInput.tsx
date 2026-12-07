@@ -134,14 +134,14 @@ export function PasswordInput({
 								{isMet ? (
 									<CircleCheckIcon className="size-3.5 shrink-0 text-success" />
 								) : (
-									<CircleXIcon className="size-3.5 shrink-0 text-foreground/40" />
+									<CircleXIcon className="size-3.5 shrink-0 text-muted-foreground" />
 								)}
 								<span
 									className={cn(
 										"text-xs",
 										isMet
 											? "font-normal text-success"
-											: "font-light text-foreground/40",
+											: "font-light text-muted-foreground",
 									)}
 								>
 									{t(`common.passwordCriteria.${criterion.labelKey}`)}

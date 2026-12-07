@@ -2,9 +2,9 @@ import { config } from "@config";
 import { cn } from "@repo/ui";
 import { LogoMark } from "@repo/ui/components/logo";
 import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
+import { useTranslations } from "next-intl";
 import type { CSSProperties, PropsWithChildren } from "react";
 
-import { Footer } from "./Footer";
 import { LocaleSwitch } from "./LocaleSwitch";
 
 function rise(delayMs: number): CSSProperties {
@@ -16,6 +16,13 @@ export function AuthWrapper({
 	children,
 	contentClass,
 }: PropsWithChildren<{ contentClass?: string }>) {
+	const t = useTranslations("legal.footer");
+	const base = config.marketingUrl ?? "";
+	const links = [
+		["/legal/privacy-policy", t("privacyPolicy")],
+		["/legal/terms", t("termsAndConditions")],
+		["/legal/cookie-policy", t("cookiePolicy")],
+	] as const;
 	return (
 		<div className="theme-estate-night lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] grid min-h-svh bg-background text-foreground">
 			<PatternMosaic className="lg:sticky lg:top-0 lg:grid lg:h-svh hidden bg-[#172741]" />
@@ -45,12 +52,16 @@ export function AuthWrapper({
 						<div className={cn("max-w-md w-full", contentClass)}>{children}</div>
 					</main>
 
-					<div
-						className="wl-rise font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase"
+					<footer
+						className="wl-rise gap-x-6 gap-y-3 flex flex-wrap font-mono text-[11px] tracking-[0.16em] text-muted-foreground uppercase"
 						style={rise(300)}
 					>
-						<Footer />
-					</div>
+						{links.map(([path, label]) => (
+							<a key={path} href={`${base}${path}`} className="hover:text-foreground">
+								{label}
+							</a>
+						))}
+					</footer>
 				</div>
 			</section>
 		</div>

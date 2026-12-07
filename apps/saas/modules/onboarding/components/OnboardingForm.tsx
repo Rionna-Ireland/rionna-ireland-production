@@ -52,12 +52,12 @@ export function OnboardingForm() {
 	return (
 		<div>
 			<h1 className="type-display-md">{t("onboarding.title")}</h1>
-			<p className="mt-2 mb-6 text-foreground/60">{t("onboarding.message")}</p>
+			<p className="mt-2 mb-6 text-muted-foreground">{t("onboarding.message")}</p>
 
 			{steps.length > 1 && (
 				<div className="mb-6 gap-3 flex items-center">
 					<Progress value={(onboardingStep / steps.length) * 100} className="h-2" />
-					<span className="text-xs shrink-0 text-foreground/60">
+					<span className="text-xs shrink-0 text-muted-foreground">
 						{t("onboarding.step", {
 							step: onboardingStep,
 							total: steps.length,

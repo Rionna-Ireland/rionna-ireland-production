@@ -1379,6 +1379,11 @@
 		"description": "To continue, please select a plan."
 	},
 	"legal": {
+		"footer": {
+			"privacyPolicy": "Privacy policy",
+			"termsAndConditions": "Terms and conditions",
+			"cookiePolicy": "Cookie policy"
+		},
 		"termsCheckbox": "I agree to the <terms>Terms & Conditions</terms> and have read the <privacy>Privacy Policy</privacy>",
 		"termsRequired": "Please accept the Terms & Conditions to continue.",
 		"over18Checkbox": "I confirm I am 18 or over",

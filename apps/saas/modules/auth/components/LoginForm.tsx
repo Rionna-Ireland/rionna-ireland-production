@@ -92,7 +92,7 @@ export function LoginForm() {
 	return (
 		<div>
 			<h1 className="type-display-md">{t("auth.login.title")}</h1>
-			<p className="mt-1 mb-6 text-ink-variant">{t("auth.login.subtitle")}</p>
+			<p className="mt-1 mb-6 text-muted-foreground">{t("auth.login.subtitle")}</p>
 
 			{invitationId && <OrganizationInvitationAlert className="mb-6" />}
 
@@ -128,7 +128,7 @@ export function LoginForm() {
 
 									<Link
 										href="/forgot-password"
-										className="text-xs text-foreground/60"
+										className="text-xs text-muted-foreground"
 									>
 										{t("auth.login.forgotPassword")}
 									</Link>
@@ -171,7 +171,9 @@ export function LoginForm() {
 
 			{authConfig.enableSignup && (
 				<div className="mt-6 text-sm text-center">
-					<span className="text-foreground/60">{t("auth.login.dontHaveAnAccount")} </span>
+					<span className="text-muted-foreground">
+						{t("auth.login.dontHaveAnAccount")}{" "}
+					</span>
 					<Link href={withQuery("/signup", Object.fromEntries(searchParams.entries()))}>
 						{t("auth.login.createAnAccount")}
 						<ArrowRightIcon className="ml-1 size-4 inline align-middle" />
