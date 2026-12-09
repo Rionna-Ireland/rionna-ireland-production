@@ -1181,7 +1181,8 @@
 			},
 			"home": {
 				"title": "Welcome to {club}, {name}",
-				"subtitle": "You're a member. Here's how to get started."
+				"subtitle": "You're a member. Here's how to get started.",
+				"titleNoName": "Welcome to {club}"
 			},
 			"feedLink": {
 				"title": "Browse the club feed",

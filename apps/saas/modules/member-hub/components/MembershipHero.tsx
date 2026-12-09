@@ -9,7 +9,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-const HEALTHY_STATUSES = new Set(["active", "trialing"]);
+export const HEALTHY_STATUSES = new Set(["active", "trialing"]);
 
 function formatCurrency(amountCents: number | null, currency: string) {
 	if (amountCents == null) return "—";

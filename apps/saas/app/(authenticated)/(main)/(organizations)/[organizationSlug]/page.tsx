@@ -39,6 +39,7 @@ export default async function OrganizationPage({
 
 	const t = await getTranslations("app.memberHub.home");
 	const session = await getSession();
+	const firstName = session?.user.name?.trim().split(/\s+/)[0];
 	const queryClient = getServerQueryClient();
 
 	if (session?.user) {
@@ -60,10 +61,11 @@ export default async function OrganizationPage({
 	return (
 		<div>
 			<PageHeader
-				title={t("title", {
-					club: activeOrganization.name,
-					name: session?.user.name?.split(" ")[0] ?? "",
-				})}
+				title={
+					firstName
+						? t("title", { club: activeOrganization.name, name: firstName })
+						: t("titleNoName", { club: activeOrganization.name })
+				}
 				subtitle={t("subtitle")}
 			/>
 

@@ -4,6 +4,8 @@ import { type CSSProperties, type ElementType, useRef } from "react";
 
 import { useInView } from "../pattern/useInView";
 
+const NO_REF = { current: null };
+
 export function splitWords(text: string): string[] {
 	return text.split(/\s+/).filter(Boolean);
 }
@@ -29,7 +31,8 @@ export function MaskedText({
 	style?: CSSProperties;
 }) {
 	const ref = useRef<HTMLElement>(null);
-	const revealed = useInView(ref);
+	// Immediate (above the fold) animates on page time; no observer needed.
+	const revealed = useInView(immediate ? NO_REF : ref);
 	return (
 		<Tag
 			ref={ref}

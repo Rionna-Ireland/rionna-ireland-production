@@ -1,6 +1,7 @@
 import { getHorseFollowsEnabledProcedure } from "@repo/api/modules/racing/horses/procedures/get-horse-follows-enabled";
 import { getHorseUpdatesProcedure } from "@repo/api/modules/racing/horses/procedures/get-horse-updates";
 import { getPublishedHorse } from "@repo/api/modules/racing/horses/procedures/get-published-horse";
+import { logger } from "@repo/logs";
 
 import { buildHorseDetail, type HorseDetailView } from "./horse-detail-logic";
 
@@ -27,7 +28,11 @@ export async function loadHorseDetail(
 	const [updates, followsEnabled] = await Promise.all([
 		getHorseUpdatesProcedure
 			.callable(callable)({ horseId, organizationId })
-			.catch(() => []),
+			.catch((error) => {
+				// The page still renders without updates; keep the failure visible in logs.
+				logger.warn("Horse updates failed to load", { horseId, error: String(error) });
+				return [];
+			}),
 		getHorseFollowsEnabledProcedure
 			.callable(callable)({ organizationId })
 			.then((r) => r.enabled)

@@ -9,9 +9,7 @@ const { mockGetSession, mockFindFirst, mockListPublishedHorseUpdates, mockGetFol
 		mockGetFollowedHorseIds: vi.fn(),
 	}));
 
-const mockPaidMember = vi.hoisted(() =>
-	vi.fn(async (): Promise<{ id: string } | null> => ({ id: "m-1" })),
-);
+const mockPaidMember = vi.hoisted(() => vi.fn(async (): Promise<{ id: string } | null> => ({ id: "m-1" })));
 vi.mock("@repo/auth", () => ({ auth: { api: { getSession: mockGetSession } } }));
 
 vi.mock("@repo/database", () => ({
@@ -47,10 +45,7 @@ describe("getHorseUpdatesProcedure", () => {
 				bodyJson: {
 					type: "doc",
 					content: [
-						{
-							type: "paragraph",
-							content: [{ type: "text", text: "Running Saturday." }],
-						},
+						{ type: "paragraph", content: [{ type: "text", text: "Running Saturday." }] },
 					],
 				},
 				publishedAt,

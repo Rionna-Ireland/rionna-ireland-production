@@ -9,7 +9,7 @@ import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 import { InstallAppCard } from "./InstallAppCard";
-import { MembershipHero } from "./MembershipHero";
+import { HEALTHY_STATUSES, MembershipHero } from "./MembershipHero";
 import { MyHorsesSection } from "./MyHorsesSection";
 import { WhatsInTheAppStrip } from "./WhatsInTheAppStrip";
 
@@ -24,7 +24,7 @@ export function MemberDashboard({ organizationId }: MemberDashboardProps) {
 	const { data: summary } = useQuery(orpc.payments.getSubscriptionSummary.queryOptions());
 	const needsAttention =
 		!!summary &&
-		(summary.cancelAtPeriodEnd || !["active", "trialing"].includes(summary.status ?? "active"));
+		(summary.cancelAtPeriodEnd || !HEALTHY_STATUSES.has(summary.status ?? "active"));
 
 	return (
 		<div className="gap-6 md:gap-8 flex flex-col">
@@ -38,18 +38,18 @@ export function MemberDashboard({ organizationId }: MemberDashboardProps) {
 			</Reveal>
 			{activeOrganization ? (
 				<Reveal>
-				<Link
-					href={`/${activeOrganization.slug}/feed`}
-					className="press group gap-4 p-6 md:p-8 bg-page flex items-center justify-between rounded-xl border"
-				>
-					<span className="gap-1 flex flex-col">
-						<span className="text-2xl leading-tight font-display text-foreground">
-							{t("title")}
+					<Link
+						href={`/${activeOrganization.slug}/feed`}
+						className="press group gap-4 p-6 md:p-8 bg-page flex items-center justify-between rounded-xl border"
+					>
+						<span className="gap-1 flex flex-col">
+							<span className="text-2xl leading-tight font-display text-foreground">
+								{t("title")}
+							</span>
+							<span className="text-sm text-ink-variant">{t("body")}</span>
 						</span>
-						<span className="text-sm text-ink-variant">{t("body")}</span>
-					</span>
-					<ArrowRightIcon className="size-5 text-plum group-hover:translate-x-1 shrink-0 transition-transform" />
-				</Link>
+						<ArrowRightIcon className="size-5 text-plum group-hover:translate-x-1 shrink-0 transition-transform" />
+					</Link>
 				</Reveal>
 			) : null}
 			<Reveal>

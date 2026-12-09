@@ -33,10 +33,7 @@ export function countFollowing(horses: FollowableHorse[] | undefined): number {
 }
 
 /** No published horses at all → nothing to follow, hide the section entirely. */
-export function shouldHideSection(
-	isLoading: boolean,
-	horses: FollowableHorse[] | undefined,
-): boolean {
+export function shouldHideSection(isLoading: boolean, horses: FollowableHorse[] | undefined): boolean {
 	return !isLoading && (!horses || horses.length === 0);
 }
 
@@ -49,7 +46,10 @@ export function shouldHideSection(
  */
 export function isDisabledFollowResult(data: unknown): boolean {
 	return (
-		!!data && typeof data === "object" && "ok" in data && (data as { ok: unknown }).ok === false
+		!!data &&
+		typeof data === "object" &&
+		"ok" in data &&
+		(data as { ok: unknown }).ok === false
 	);
 }
 
