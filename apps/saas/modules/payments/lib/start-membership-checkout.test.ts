@@ -30,6 +30,15 @@ describe("startMembershipCheckout", () => {
 		});
 	});
 
+	it("passes the chosen interval", async () => {
+		createCheckoutLink.mockResolvedValue({ checkoutLink: "https://stripe.test/y" });
+
+		await startMembershipCheckout("org_1", "year");
+		expect(createCheckoutLink).toHaveBeenCalledWith(
+			expect.objectContaining({ interval: "year" }),
+		);
+	});
+
 	it("rejects when the API rejects", async () => {
 		createCheckoutLink.mockRejectedValue(new Error("CONFLICT"));
 		await expect(startMembershipCheckout("org_1")).rejects.toThrow("CONFLICT");

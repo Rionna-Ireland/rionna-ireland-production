@@ -1797,6 +1797,9 @@
 		"loading": "Confirming your purchase, please wait..."
 	},
 	"subscribe": {
-		"membershipPending": "Your membership is being set up. If this doesn't change in a few minutes, email hello@rionna.com."
+		"membershipPending": "Your membership is being set up. If this doesn't change in a few minutes, email hello@rionna.com.",
+		"title": "Join {name}",
+		"description": "Get access to Our Stables, Pulse, the community and more.",
+		"submit": "Continue to payment"
 	}
 }

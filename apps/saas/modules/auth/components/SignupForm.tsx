@@ -6,6 +6,10 @@ import { sessionQueryKey } from "@auth/lib/api";
 import { config } from "@config";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { OrganizationInvitationAlert } from "@organizations/components/OrganizationInvitationAlert";
+import {
+	type MembershipInterval,
+	MembershipIntervalPicker,
+} from "@payments/components/MembershipIntervalPicker";
 import { startMembershipCheckout } from "@payments/lib/start-membership-checkout";
 import { authClient } from "@repo/auth/client";
 import { config as authConfig } from "@repo/auth/config";
@@ -66,6 +70,10 @@ export function SignupForm({
 	const invitationId = searchParams.get("invitationId");
 	const email = searchParams.get("email");
 	const redirectTo = searchParams.get("redirectTo");
+	// S17-11: the marketing site can pre-select annual with ?interval=year.
+	const [interval, setInterval] = useState<MembershipInterval>(
+		searchParams.get("interval") === "year" ? "year" : "month",
+	);
 
 	const formSchema = useMemo(
 		() => createFormSchema(t("legal.termsRequired"), t("legal.over18Required")),
@@ -168,7 +176,7 @@ export function SignupForm({
 
 			if (organizationId) {
 				try {
-					const url = await startMembershipCheckout(organizationId);
+					const url = await startMembershipCheckout(organizationId, interval);
 					setRedirecting(true);
 					window.location.href = url;
 				} catch {
@@ -279,6 +287,10 @@ export function SignupForm({
 									</FormItem>
 								)}
 							/>
+
+							{organizationId && !invitationId && (
+								<MembershipIntervalPicker value={interval} onChange={setInterval} />
+							)}
 
 							<FormField
 								control={form.control}
