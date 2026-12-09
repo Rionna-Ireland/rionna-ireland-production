@@ -64,9 +64,6 @@ export function InstallAppCard() {
 					<li>{t("step3")}</li>
 					<li>{t("step4")}</li>
 				</ol>
-				{!iosUrl && !androidUrl && (
-					<p className="mt-4 text-sm text-cream/70">{t("notLiveYet")}</p>
-				)}
 			</div>
 		</section>
 	);

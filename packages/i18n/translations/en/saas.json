@@ -1173,8 +1173,7 @@
 				"step2": "Sign in with {email} and the password you just created.",
 				"step3": "Turn on notifications so you hear about declarations, runners and results.",
 				"subtitle": "Our Stables, Pulse and the community all live in the app. This website is for your membership and billing.",
-				"step4": "Follow your horses in Our Stables.",
-				"notLiveYet": "The app isn't in the stores yet. The download links will appear here as soon as it is."
+				"step4": "Follow your horses in Our Stables."
 			},
 			"home": {
 				"title": "Welcome to {club}",
