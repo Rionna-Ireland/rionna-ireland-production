@@ -2,7 +2,9 @@
 
 import { cn } from "@repo/ui";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 
+import { STRETCH } from "./community/FeedCards";
 import { firstPhotoUrl } from "./my-horses-section-logic";
 
 type HorseStatus = "IN_TRAINING" | "PRE_TRAINING" | "REHAB" | "RETIRED" | "SOLD";
@@ -25,6 +27,8 @@ interface HorseFollowCardProps {
 	followsEnabled: boolean;
 	toggleDisabled: boolean;
 	onToggle: (checked: boolean) => void;
+	/** The horse page; the name link stretches over the whole card. */
+	href?: string;
 }
 
 /** Mirrors the app's status pill colours (rionna-mobile status-pill.tsx). */
@@ -46,6 +50,7 @@ export function HorseFollowCard({
 	followsEnabled,
 	toggleDisabled,
 	onToggle,
+	href,
 }: HorseFollowCardProps) {
 	const t = useTranslations("app.dashboard.myHorses");
 	const photoUrl = firstPhotoUrl(horse.photos);
@@ -55,7 +60,12 @@ export function HorseFollowCard({
 		: null;
 
 	return (
-		<div className="gap-4 border-outline p-4 bg-white flex rounded-xl border">
+		<div
+			className={cn(
+				"gap-4 border-outline p-4 bg-white relative flex rounded-xl border",
+				href && "hover:border-ink/30 hover:shadow-md transition-[border-color,box-shadow]",
+			)}
+		>
 			<div className="bg-cream min-h-[146px] w-[86px] shrink-0 overflow-hidden rounded-lg">
 				{photoUrl ? <img src={photoUrl} alt="" className="size-full object-cover" /> : null}
 			</div>
@@ -63,7 +73,13 @@ export function HorseFollowCard({
 			<div className="min-w-0 gap-4 flex flex-1 flex-col justify-between">
 				<div className="gap-2 flex flex-col">
 					<h3 className="text-2xl leading-tight text-ink line-clamp-2 font-display">
-						{horse.name}
+						{href ? (
+							<Link href={href} className={STRETCH}>
+								{horse.name}
+							</Link>
+						) : (
+							horse.name
+						)}
 					</h3>
 					{horse.profileLine ? (
 						<p className="text-sm text-ink-variant">{horse.profileLine}</p>
@@ -97,7 +113,7 @@ export function HorseFollowCard({
 							onClick={() => onToggle(!horse.isFollowing)}
 							className={cn(
 								PILL,
-								"press border-ink border disabled:opacity-60",
+								"press border-ink relative z-10 border disabled:opacity-60",
 								horse.isFollowing
 									? "bg-ink text-white"
 									: "bg-white text-ink hover:bg-cream",

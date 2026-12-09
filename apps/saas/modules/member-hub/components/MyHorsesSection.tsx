@@ -1,5 +1,6 @@
 "use client";
 
+import { useActiveOrganization } from "@organizations/hooks/use-active-organization";
 import { toastError } from "@repo/ui/components/toast";
 import { orpc } from "@shared/lib/orpc-query-utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -31,6 +32,7 @@ interface MyHorsesSectionProps {
 export function MyHorsesSection({ organizationId }: MyHorsesSectionProps) {
 	const t = useTranslations();
 	const queryClient = useQueryClient();
+	const { activeOrganization } = useActiveOrganization();
 
 	const listQueryOptions = orpc.horses.list.queryOptions({ input: { organizationId } });
 	const { data: horses, isLoading } = useQuery({
@@ -128,6 +130,11 @@ export function MyHorsesSection({ organizationId }: MyHorsesSectionProps) {
 					<HorseFollowCard
 						key={horse.id}
 						horse={horse as HorseFollowCardHorse}
+						href={
+							activeOrganization
+								? `/${activeOrganization.slug}/horses/${horse.id}`
+								: undefined
+						}
 						isNextRun={isNextRunForHorse(nextRun, horse.id)}
 						followsEnabled={followsEnabled}
 						toggleDisabled={

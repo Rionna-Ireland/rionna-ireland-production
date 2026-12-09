@@ -49,4 +49,16 @@ describe("HorseFollowCard", () => {
 	it("hides Follow when follows are switched off", () => {
 		expect(render({ followsEnabled: false })).not.toContain("<button");
 	});
+
+	it("links the whole card to the horse page, with Follow outside the link", () => {
+		const html = render({ href: "/rionna/horses/h1" });
+		expect(html).toMatch(/<a[^>]*href="\/rionna\/horses\/h1"[^>]*>Shadowfax<\/a>/);
+		expect(html).toMatch(/<button[^>]*class="[^"]*relative z-10/);
+		// The anchor closes before the button opens: Follow isn't nested in the link.
+		expect(html.indexOf("</a>")).toBeLessThan(html.indexOf("<button"));
+	});
+
+	it("renders the name as plain text without an href", () => {
+		expect(render()).not.toContain("<a");
+	});
 });

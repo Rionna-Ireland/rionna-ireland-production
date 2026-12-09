@@ -1281,6 +1281,46 @@
 					"SOLD": "Sold"
 				}
 			}
+		},
+		"horse": {
+			"back": "Back to home",
+			"declaredOn": "Declared · {date}",
+			"storyLabel": "Story & pedigree",
+			"pedigree": {
+				"sire": "Sire",
+				"dam": "Dam",
+				"damsire": "Dam's sire",
+				"foaled": "Foaled"
+			},
+			"racingLabel": "Racing",
+			"racingNext": "Next: {race}",
+			"declared": "Declared",
+			"result": "{race}, finished {position}",
+			"resultOfField": "{race}, finished {position} of {field}",
+			"updatesLabel": "Updates",
+			"updateTypes": {
+				"trainer": "Trainer",
+				"wellbeing": "Wellbeing",
+				"general": "General",
+				"race": "Race notes"
+			},
+			"wellbeingLabel": "Wellbeing",
+			"vetCheck": "Vet check: {status}",
+			"vetStatus": {
+				"ALL_CLEAR": "all clear",
+				"MONITORING": "monitoring",
+				"TREATMENT": "in treatment"
+			},
+			"trainingLoad": "Training load: {load}",
+			"load": {
+				"RESTING": "resting",
+				"LIGHT": "light",
+				"BUILDING": "building",
+				"FULL": "full"
+			},
+			"unfollowPrivateConfirm": "{name} is private. If you unfollow, you'll need an invite from the club to see them again.",
+			"appNudge": "There's more in the app: race-day alerts, photos and the trainer's posts.",
+			"appNudgeLink": "Get the app"
 		}
 	},
 	"auth": {
