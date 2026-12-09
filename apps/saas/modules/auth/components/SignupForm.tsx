@@ -118,12 +118,15 @@ export function SignupForm({
 	const signedUpRef = useRef(false);
 	const userRef = useRef(user);
 	userRef.current = user;
+	const intervalRef = useRef(interval);
+	intervalRef.current = interval;
 	useEffect(() => {
 		const onPageShow = (event: PageTransitionEvent) => {
 			if (!event.persisted) return;
 			submittingRef.current = false;
 			setRedirecting(false);
-			if (signedUpRef.current || userRef.current) router.replace("/subscribe");
+			if (signedUpRef.current || userRef.current)
+				router.replace(`/subscribe?interval=${intervalRef.current}`);
 		};
 		window.addEventListener("pageshow", onPageShow);
 		return () => window.removeEventListener("pageshow", onPageShow);
@@ -181,7 +184,7 @@ export function SignupForm({
 					window.location.href = url;
 				} catch {
 					// CONFLICT / pre-launch gate / network: /subscribe shows the right notice.
-					router.push("/subscribe");
+					router.push(`/subscribe?interval=${interval}`);
 				}
 				return;
 			}
