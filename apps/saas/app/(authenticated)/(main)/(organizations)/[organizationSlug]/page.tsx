@@ -7,6 +7,7 @@ import { logger } from "@repo/logs";
 import { getStripeClient } from "@repo/payments";
 import { PageHeader } from "@shared/components/PageHeader";
 import { getServerQueryClient } from "@shared/lib/server";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({
@@ -36,6 +37,7 @@ export default async function OrganizationPage({
 		return notFound();
 	}
 
+	const t = await getTranslations("app.memberHub.home");
 	const session = await getSession();
 	const queryClient = getServerQueryClient();
 
@@ -57,7 +59,10 @@ export default async function OrganizationPage({
 
 	return (
 		<div>
-			<PageHeader title="Your membership" />
+			<PageHeader
+				title={t("title", { club: activeOrganization.name })}
+				subtitle={t("subtitle")}
+			/>
 
 			<MemberDashboard organizationId={activeOrganization.id} />
 		</div>

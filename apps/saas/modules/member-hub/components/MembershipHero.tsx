@@ -101,7 +101,7 @@ export function MembershipHero() {
 	const eyebrow = isCanceling
 		? "CANCELLATION SCHEDULED"
 		: isHealthy
-			? "WELCOME"
+			? "YOUR MEMBERSHIP"
 			: "MEMBERSHIP NEEDS ATTENTION";
 	const body = isCanceling
 		? accessEndLabel === "—"

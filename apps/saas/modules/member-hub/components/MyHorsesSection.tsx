@@ -113,7 +113,9 @@ export function MyHorsesSection({ organizationId }: MyHorsesSectionProps) {
 
 	return (
 		<section className="@container">
-			<h2 className="font-display text-2xl text-foreground">{t("app.dashboard.myHorses.title")}</h2>
+			<h2 className="text-2xl font-display text-foreground">
+				{t("app.dashboard.myHorses.title")}
+			</h2>
 
 			{!isLoading && followingCount === 0 ? (
 				<p className="mt-1 text-sm text-muted-foreground">
@@ -121,7 +123,7 @@ export function MyHorsesSection({ organizationId }: MyHorsesSectionProps) {
 				</p>
 			) : null}
 
-			<div className="mt-4 grid grid-cols-1 gap-4 @2xl:grid-cols-2 @4xl:grid-cols-3">
+			<div className="mt-4 gap-4 @2xl:grid-cols-2 @4xl:grid-cols-3 grid grid-cols-1">
 				{(horses ?? []).map((horse) => (
 					<HorseFollowCard
 						key={horse.id}

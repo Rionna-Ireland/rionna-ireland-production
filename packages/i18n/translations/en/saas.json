@@ -1163,15 +1163,22 @@
 			"billingPortalRetry": "We couldn't open the billing portal. Please try again in a moment.",
 			"membershipIssue": "There's an issue with your membership. Let's get it sorted.",
 			"installApp": {
-				"eyebrow": "Get the app",
-				"title": "Our Stables, Pulse and Community live in the app.",
+				"eyebrow": "Start here",
+				"title": "Get the Rionna app",
 				"altIos": "Download on the App Store",
 				"altAndroid": "Get it on Google Play",
 				"comingSoon": "Coming soon",
-				"howTitle": "How it works",
+				"howTitle": "Your first five minutes",
 				"step1": "Download the Rionna app from the App Store or Google Play.",
-				"step2": "Log in with the same email and password you use here.",
-				"step3": "You're in. No extra setup."
+				"step2": "Sign in with {email} and the password you just created.",
+				"step3": "Turn on notifications so you hear about declarations, runners and results.",
+				"subtitle": "Our Stables, Pulse and the community all live in the app. This website is for your membership and billing.",
+				"step4": "Follow your horses in Our Stables.",
+				"notLiveYet": "The app isn't in the stores yet. The download links will appear here as soon as it is."
+			},
+			"home": {
+				"title": "Welcome to {club}",
+				"subtitle": "You're a member. Here's how to get started."
 			}
 		},
 		"community": {
