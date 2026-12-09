@@ -1169,14 +1169,18 @@
 				"altAndroid": "Get it on Google Play",
 				"comingSoon": "Coming soon",
 				"howTitle": "Your first five minutes",
-				"step1": "Download the Rionna app from the App Store or Google Play.",
-				"step2": "Sign in with {email} and the password you just created.",
-				"step3": "Turn on notifications so you hear about declarations, runners and results.",
+				"step1": "Get Rionna from the App Store or Google Play.",
+				"step2": "Use <strong>{email}</strong> and the password you just created.",
+				"step3": "Hear about declarations, runners and results the moment they happen.",
 				"subtitle": "Our Stables, Pulse and the community all live in the app. This website is for your membership and billing.",
-				"step4": "Follow your horses in Our Stables."
+				"step4": "Pick the horses you want in your feed from Our Stables.",
+				"step1Title": "Download the app",
+				"step2Title": "Sign in",
+				"step3Title": "Turn on alerts",
+				"step4Title": "Follow your horses"
 			},
 			"home": {
-				"title": "Welcome to {club}",
+				"title": "Welcome to {club}, {name}",
 				"subtitle": "You're a member. Here's how to get started."
 			},
 			"feedLink": {

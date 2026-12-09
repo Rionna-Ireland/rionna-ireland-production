@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@repo/ui";
+import { MaskedText } from "@repo/ui/components/motion/MaskedText";
 import { toastError } from "@repo/ui/components/toast";
 import { orpc } from "@shared/lib/orpc-query-utils";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -55,7 +56,7 @@ export function HorseDetail({ horse, organizationId, homeHref, followsEnabled }:
 							key={url}
 							src={url}
 							alt=""
-							className="aspect-square w-full rounded-lg object-cover"
+							className="unmask unmask-up aspect-square w-full rounded-lg object-cover"
 						/>
 					))}
 				</div>
@@ -269,15 +270,22 @@ function Hero({
 	return (
 		<section className="bg-ink md:min-h-[440px] relative isolate min-h-[360px] overflow-hidden rounded-xl">
 			{photo ? (
-				<img src={photo} alt="" className="inset-0 absolute -z-10 size-full object-cover" />
+				<img
+					src={photo}
+					alt=""
+					className="unmask unmask-up unmask-now inset-0 absolute -z-10 size-full object-cover"
+				/>
 			) : null}
 			<div className="inset-0 from-ink/90 via-ink/40 absolute -z-10 bg-gradient-to-t to-transparent" />
 
 			<div className="p-5 md:p-8 gap-6 text-white flex min-h-[inherit] flex-col justify-end">
 				<div className="gap-2 flex flex-col">
-					<h1 className="text-4xl md:text-5xl leading-tight font-display">
-						{horse.name}
-					</h1>
+					<MaskedText
+						immediate
+						as="h1"
+						text={horse.name}
+						className="text-4xl md:text-5xl leading-tight font-display"
+					/>
 					{horse.profileLine ? <p>{horse.profileLine}</p> : null}
 					{horse.trainerLine ? <p>{horse.trainerLine}</p> : null}
 					{horse.inviteOnly ? (

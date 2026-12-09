@@ -3,8 +3,16 @@
 import { useSession } from "@auth/hooks/use-session";
 import { useActiveOrganization } from "@organizations/hooks/use-active-organization";
 import { parseOrgMetadata } from "@repo/database/types";
+import { BellRingIcon, DownloadIcon, HeartIcon, LogInIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+
+const STEPS = [
+	{ key: "step1", Icon: DownloadIcon, gesture: "gesture-download" },
+	{ key: "step2", Icon: LogInIcon, gesture: "gesture-signin" },
+	{ key: "step3", Icon: BellRingIcon, gesture: "gesture-bell" },
+	{ key: "step4", Icon: HeartIcon, gesture: "gesture-heart" },
+] as const;
 
 export function InstallAppCard() {
 	const t = useTranslations("app.memberHub.installApp");
@@ -58,11 +66,43 @@ export function InstallAppCard() {
 				<p className="text-xs tracking-wider text-lilac font-mono uppercase">
 					{t("howTitle")}
 				</p>
-				<ol className="mt-3 space-y-2 text-cream/90 list-inside list-decimal">
-					<li>{t("step1")}</li>
-					<li>{t("step2", { email: user?.email ?? "" })}</li>
-					<li>{t("step3")}</li>
-					<li>{t("step4")}</li>
+				<ol className="mt-4 gap-3 sm:grid-cols-2 lg:grid-cols-4 grid">
+					{STEPS.map(({ key, Icon, gesture }, i) => (
+						<li
+							key={key}
+							className="wl-rise gap-3 p-5 border-cream/15 bg-cream/5 flex flex-col rounded-lg border"
+							style={
+								{
+									"--d": `${i * 120}ms`,
+								} as CSSProperties
+							}
+						>
+							<div className="flex items-start justify-between">
+								<span
+									aria-hidden
+									className="text-4xl text-lilac font-display leading-none"
+								>
+									{String(i + 1).padStart(2, "0")}
+								</span>
+								<Icon
+									aria-hidden
+									className={`${gesture} size-6 text-lilac`}
+									strokeWidth={1.5}
+								/>
+							</div>
+							<p className="text-lg leading-tight font-display">{t(`${key}Title`)}</p>
+							<p className="text-sm text-cream/80 break-words">
+								{t.rich(key, {
+									email: user?.email ?? "",
+									strong: (chunks) => (
+										<strong className="font-semibold text-lilac-light break-all">
+											{chunks}
+										</strong>
+									),
+								})}
+							</p>
+						</li>
+					))}
 				</ol>
 			</div>
 		</section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActiveOrganization } from "@organizations/hooks/use-active-organization";
+import { Reveal } from "@repo/ui/components/motion/Reveal";
 import { orpc } from "@shared/lib/orpc-query-utils";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRightIcon } from "lucide-react";
@@ -27,9 +28,16 @@ export function MemberDashboard({ organizationId }: MemberDashboardProps) {
 
 	return (
 		<div className="gap-6 md:gap-8 flex flex-col">
-			{needsAttention && <MembershipHero />}
-			<InstallAppCard />
+			{needsAttention && (
+				<Reveal immediate delayMs={150}>
+					<MembershipHero />
+				</Reveal>
+			)}
+			<Reveal immediate delayMs={250}>
+				<InstallAppCard />
+			</Reveal>
 			{activeOrganization ? (
+				<Reveal>
 				<Link
 					href={`/${activeOrganization.slug}/feed`}
 					className="press group gap-4 p-6 md:p-8 bg-page flex items-center justify-between rounded-xl border"
@@ -42,10 +50,19 @@ export function MemberDashboard({ organizationId }: MemberDashboardProps) {
 					</span>
 					<ArrowRightIcon className="size-5 text-plum group-hover:translate-x-1 shrink-0 transition-transform" />
 				</Link>
+				</Reveal>
 			) : null}
-			<WhatsInTheAppStrip />
-			{!needsAttention && <MembershipHero />}
-			<MyHorsesSection organizationId={organizationId} />
+			<Reveal>
+				<WhatsInTheAppStrip />
+			</Reveal>
+			{!needsAttention && (
+				<Reveal>
+					<MembershipHero />
+				</Reveal>
+			)}
+			<Reveal>
+				<MyHorsesSection organizationId={organizationId} />
+			</Reveal>
 		</div>
 	);
 }

@@ -67,7 +67,13 @@ export function HorseFollowCard({
 			)}
 		>
 			<div className="bg-cream min-h-[146px] w-[86px] shrink-0 overflow-hidden rounded-lg">
-				{photoUrl ? <img src={photoUrl} alt="" className="size-full object-cover" /> : null}
+				{photoUrl ? (
+					<img
+						src={photoUrl}
+						alt=""
+						className="unmask unmask-up size-full object-cover"
+					/>
+				) : null}
 			</div>
 
 			<div className="min-w-0 gap-4 flex flex-1 flex-col justify-between">

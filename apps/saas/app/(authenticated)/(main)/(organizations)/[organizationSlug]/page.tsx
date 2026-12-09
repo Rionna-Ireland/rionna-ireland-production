@@ -60,7 +60,10 @@ export default async function OrganizationPage({
 	return (
 		<div>
 			<PageHeader
-				title={t("title", { club: activeOrganization.name })}
+				title={t("title", {
+					club: activeOrganization.name,
+					name: session?.user.name?.split(" ")[0] ?? "",
+				})}
 				subtitle={t("subtitle")}
 			/>
 
