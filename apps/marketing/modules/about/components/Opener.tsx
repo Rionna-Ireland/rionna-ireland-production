@@ -1,10 +1,10 @@
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
+import type { Colourway, TileKind } from "@repo/ui/components/pattern/tiles";
 import { MaskedText } from "@shared/components/motion/MaskedText";
 import { PinnedStage } from "@shared/components/motion/PinnedStage";
 import { PlayWhenVisible } from "@shared/components/motion/PlayWhenVisible";
 import { Reveal } from "@shared/components/motion/Reveal";
 import { SectionLabel } from "@shared/components/motion/SectionLabel";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
-import type { Colourway, TileKind } from "@shared/components/pattern/tiles";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 

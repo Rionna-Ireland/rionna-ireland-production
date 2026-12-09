@@ -1329,14 +1329,9 @@
 				}
 			},
 			"loginWithPasskey": "Login with passkey",
-			"modes": {
-				"magicLink": "Magic link",
-				"password": "Password"
-			},
 			"submit": "Sign in",
 			"subtitle": "Please enter your credentials to sign in.",
-			"title": "Welcome back",
-			"sendMagicLink": "Send magic link"
+			"title": "Welcome back"
 		},
 		"resetPassword": {
 			"backToSignin": "Back to signin",
@@ -1351,6 +1346,7 @@
 		},
 		"signup": {
 			"alreadyHaveAccount": "Already have an account?",
+			"didYouMean": "Did you mean {email}?",
 			"email": "Email",
 			"hints": {
 				"signupFailed": "We are sorry, but we were unable to create your account. Please try again later.",
@@ -1378,6 +1374,11 @@
 		"description": "To continue, please select a plan."
 	},
 	"legal": {
+		"footer": {
+			"privacyPolicy": "Privacy policy",
+			"termsAndConditions": "Terms and conditions",
+			"cookiePolicy": "Cookie policy"
+		},
 		"termsCheckbox": "I agree to the <terms>Terms & Conditions</terms> and have read the <privacy>Privacy Policy</privacy>",
 		"termsRequired": "Please accept the Terms & Conditions to continue.",
 		"over18Checkbox": "I confirm I am 18 or over",
@@ -1796,6 +1797,9 @@
 		"loading": "Confirming your purchase, please wait..."
 	},
 	"subscribe": {
-		"membershipPending": "Your membership is being set up. If this doesn't change in a few minutes, email hello@rionna.com."
+		"membershipPending": "Your membership is being set up. If this doesn't change in a few minutes, email hello@rionna.com.",
+		"title": "Join {name}",
+		"description": "Get access to Our Stables, Pulse, the community and more.",
+		"submit": "Continue to payment"
 	}
 }

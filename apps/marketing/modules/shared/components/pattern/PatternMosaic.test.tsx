@@ -1,10 +1,9 @@
 import { createHash } from "node:crypto";
 
+import { dealDelay, PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
+import { COLOURWAYS, PatternTile, type TileKind } from "@repo/ui/components/pattern/tiles";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-
-import { dealDelay, PatternMosaic } from "./PatternMosaic";
-import { COLOURWAYS, PatternTile, type TileKind } from "./tiles";
 
 describe("dealDelay", () => {
 	it("steps diagonally", () => {

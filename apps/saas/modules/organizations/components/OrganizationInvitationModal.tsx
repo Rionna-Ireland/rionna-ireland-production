@@ -64,7 +64,7 @@ export function OrganizationInvitationModal({
 	return (
 		<div>
 			<h1 className="type-display-md">{t("organizations.invitationModal.title")}</h1>
-			<p className="mt-1 mb-6 text-ink-variant">
+			<p className="mt-1 mb-6 text-muted-foreground">
 				{t("organizations.invitationModal.description", {
 					organizationName,
 				})}

@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Alert, AlertTitle } from "@repo/ui/components/alert";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
 import { v2Button } from "@shared/components/ui/v2";
 import { MailIcon } from "lucide-react";
 import { useTranslations } from "next-intl";

@@ -1,6 +1,6 @@
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
+import type { Colourway, TileKind } from "@repo/ui/components/pattern/tiles";
 import { Reveal } from "@shared/components/motion/Reveal";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
-import type { Colourway, TileKind } from "@shared/components/pattern/tiles";
 import { useTranslations } from "next-intl";
 
 const FEATURE_KEYS = ["stables", "pulse", "community"] as const;

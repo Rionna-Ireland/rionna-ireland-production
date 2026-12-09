@@ -204,3 +204,14 @@ describe("auth hooks — terms acceptance at sign-up (S12-10)", () => {
 		expect(JSON.stringify(mockLogger.error.mock.calls)).not.toContain("new@example.com");
 	});
 });
+
+describe("auth hooks.before — invitation listing (S17-10 takeover guard)", () => {
+	it("refuses listing pending invitations, so only the emailed id proves the mailbox", async () => {
+		const outcome = await auth.api.listUserInvitations({ headers: new Headers() }).then(
+			() => null,
+			(error: unknown) => error,
+		);
+
+		expect(outcome).toMatchObject({ status: "FORBIDDEN" });
+	});
+});

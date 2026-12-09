@@ -12,7 +12,7 @@ import {
 	FormMessage,
 } from "@repo/ui/components/form";
 import { Input } from "@repo/ui/components/input";
-import { WAITLIST_JOINED_EVENT } from "@shared/components/pattern/PatternMosaic";
+import { WAITLIST_JOINED_EVENT } from "@repo/ui/components/pattern/PatternMosaic";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";

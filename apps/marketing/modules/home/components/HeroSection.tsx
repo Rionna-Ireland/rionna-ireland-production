@@ -1,6 +1,6 @@
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
 import { JoinCtaLink } from "@shared/components/JoinCtaLink";
 import { MaskedText } from "@shared/components/motion/MaskedText";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
 import { v2Button } from "@shared/components/ui/v2";
 import { getClubEvents, type PublicClubEvent } from "@shared/lib/club";
 import { getSiteJoinCta, getWebsiteContent } from "@shared/lib/website";

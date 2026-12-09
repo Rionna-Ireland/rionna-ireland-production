@@ -4,7 +4,6 @@ import { requireTermsAccepted } from "@auth/lib/terms-gate";
 import { listPurchases } from "@payments/lib/server";
 import { canCheckoutBeforeLaunch } from "@repo/api/modules/payments/lib/checkout-eligibility";
 import { db } from "@repo/database";
-import { config as paymentsConfig } from "@repo/payments/config";
 import { createPurchasesHelper } from "@repo/payments/lib/helper";
 import { AuthWrapper } from "@shared/components/AuthWrapper";
 import { getTranslations } from "next-intl/server";
@@ -23,7 +22,7 @@ export default async function SubscribePage() {
 		redirect("/login");
 	}
 
-	// Already subscribed — skip to onboarding or app
+	// Already subscribed: go to the app (or create-organization if there is no club yet)
 	const purchases = await listPurchases();
 	const { activePlan } = createPurchasesHelper(purchases);
 
@@ -61,35 +60,13 @@ export default async function SubscribePage() {
 		);
 	}
 
-	// Read price from the payments config
-	const membershipPlan = paymentsConfig.plans.membership;
-	const price =
-		membershipPlan && "prices" in membershipPlan ? membershipPlan.prices[0] : undefined;
-
+	const t = await getTranslations("subscribe");
 	return (
 		<AuthWrapper>
-			<div className="text-center">
-				<h1 className="font-bold text-2xl lg:text-3xl">Join {organization.name}</h1>
-				<p className="mt-2 text-muted-foreground">
-					Get access to Our Stables, Pulse dashboard, community, and more.
-				</p>
-			</div>
+			<h1 className="type-display-md">{t("title", { name: organization.name })}</h1>
+			<p className="mt-1 mb-6 text-muted-foreground">{t("description")}</p>
 
-			{price && (
-				<div className="mt-6 text-center">
-					<p className="font-medium text-3xl">
-						&euro;{price.amount}
-						<span className="font-normal text-base text-muted-foreground">
-							{" "}
-							/ month
-						</span>
-					</p>
-				</div>
-			)}
-
-			<div className="mt-6">
-				<SubscribeButton organizationId={organization.id} />
-			</div>
+			<SubscribeButton organizationId={organization.id} />
 		</AuthWrapper>
 	);
 }

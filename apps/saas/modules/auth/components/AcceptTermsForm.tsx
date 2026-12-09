@@ -73,7 +73,7 @@ export function AcceptTermsForm({ redirectTo }: { redirectTo: string }) {
 	return (
 		<div>
 			<h1 className="type-display-md">{t("legal.acceptTerms.title")}</h1>
-			<p className="mt-1 mb-6 text-ink-variant">{t("legal.acceptTerms.message")}</p>
+			<p className="mt-1 mb-6 text-muted-foreground">{t("legal.acceptTerms.message")}</p>
 
 			<Form {...form}>
 				<form className="gap-4 flex flex-col items-stretch" onSubmit={onSubmit}>
@@ -108,7 +108,7 @@ export function AcceptTermsForm({ redirectTo }: { redirectTo: string }) {
 				<button
 					type="button"
 					onClick={onLogout}
-					className="text-foreground/60 underline underline-offset-4 hover:text-foreground"
+					className="text-muted-foreground underline underline-offset-4 hover:text-foreground"
 				>
 					{t("app.userMenu.logout")}
 				</button>

@@ -56,7 +56,7 @@ export function OtpForm() {
 	return (
 		<>
 			<h1 className="type-display-md">{t("auth.verify.title")}</h1>
-			<p className="mt-1 mb-4 text-foreground/60">{t("auth.verify.message")}</p>
+			<p className="mt-1 mb-4 text-muted-foreground">{t("auth.verify.message")}</p>
 
 			<Form {...form}>
 				<form className="gap-4 flex flex-col items-stretch" onSubmit={onSubmit}>

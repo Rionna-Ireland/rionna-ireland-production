@@ -1,7 +1,7 @@
 import { config } from "@config";
 import { LocaleLink } from "@i18n/routing";
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
 import { Wordmark } from "@shared/components/brand/Wordmark";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
 import { getClubOrganization } from "@shared/lib/club";
 import { getTranslations } from "next-intl/server";
 

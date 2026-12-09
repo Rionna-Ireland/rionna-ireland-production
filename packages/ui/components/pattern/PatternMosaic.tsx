@@ -1,10 +1,10 @@
 "use client";
 
-import { cn } from "@repo/ui";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
-import { useInView } from "../motion/useInView";
+import { cn } from "../../lib";
 import { type Colourway, type TileKind, CELEBRATION_TILE, PatternTile, QUILT_TILE } from "./tiles";
+import { useInView } from "./useInView";
 
 /** Fired by WaitlistForm on a successful join: the quilt's spurs light up. */
 export const WAITLIST_JOINED_EVENT = "rionna:waitlist-joined";

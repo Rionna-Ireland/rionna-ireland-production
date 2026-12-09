@@ -35,7 +35,10 @@ export function Over18Checkbox({
 						className="mt-0.5 size-5 shrink-0 cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 					/>
 				</FormControl>
-				<FormLabel className="font-normal text-sm leading-relaxed text-muted-foreground">
+				<FormLabel
+					data-slot="checkbox-label"
+					className="font-normal text-sm leading-relaxed text-foreground"
+				>
 					{t("legal.over18Checkbox")}
 				</FormLabel>
 			</div>

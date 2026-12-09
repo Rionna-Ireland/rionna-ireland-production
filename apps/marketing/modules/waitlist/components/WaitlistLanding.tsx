@@ -1,21 +1,10 @@
 import { LocaleLink } from "@i18n/routing";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
+import { LogoMark } from "@repo/ui/components/logo";
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 
 import { WaitlistForm } from "./WaitlistForm";
-
-// The Rionna horse-head mark (from @repo/ui Logo), used huge like the poster.
-const MARK_PATH =
-	"M1.57812 0C4.70988 12.3766 11.7725 20.0574 22.7227 24.2617V0H24.3018C28.0894 14.9685 37.6252 23.0699 52.8359 26.457C67.2212 27.0339 140.861 38.0695 140.861 123.354H50.4004V82C39.6035 110.044 27.9169 124.977 0 126.6V0H1.57812Z";
-
-function Mark({ className }: { className?: string }) {
-	return (
-		<svg viewBox="0 0 141 127" className={className} aria-hidden="true">
-			<path d={MARK_PATH} fill="currentColor" />
-		</svg>
-	);
-}
 
 function rise(delayMs: number): CSSProperties {
 	return { "--d": `${delayMs}ms` } as CSSProperties;
@@ -40,7 +29,7 @@ export async function WaitlistLanding({ source }: { source?: string }) {
 				className="wl-panel relative isolate flex flex-col overflow-hidden"
 			>
 				{/* Poster move: the mark, blown up and bleeding off the panel. */}
-				<Mark className="wl-mark pointer-events-none absolute bottom-[-6%] left-[-4%] -z-10 w-[108%] text-[#3A243C]" />
+				<LogoMark className="wl-mark pointer-events-none absolute bottom-[-6%] left-[-4%] -z-10 w-[108%] text-[#3A243C]" />
 
 				<div className="px-6 pt-10 pb-10 sm:px-12 lg:px-16 xl:px-20 lg:pt-12 max-w-2xl gap-10 flex w-full flex-1 flex-col">
 					<header
@@ -50,7 +39,7 @@ export async function WaitlistLanding({ source }: { source?: string }) {
 						<p className="font-mono text-[11px] tracking-[0.24em] text-muted-foreground uppercase">
 							{t("waitlist.eyebrow")}
 						</p>
-						<Mark className="h-7 w-auto text-[#CCA1D0]" />
+						<LogoMark className="h-7 w-auto text-[#CCA1D0]" />
 					</header>
 
 					<div className="lg:my-auto">

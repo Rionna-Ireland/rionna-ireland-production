@@ -25,6 +25,14 @@
 		"trialPeriod": "{days} {days, plural, one {day} other {days}} free trial",
 		"year": "{count, plural, one {year} other {{count} years}}",
 		"yearly": "Yearly",
-		"perSeat": "seat"
+		"perSeat": "seat",
+		"membershipInterval": {
+			"legend": "Billing",
+			"monthly": "Monthly",
+			"annual": "Annual",
+			"perMonth": "€{amount} / month",
+			"perYear": "€{amount} / year",
+			"save": "Save €{amount}"
+		}
 	}
 }

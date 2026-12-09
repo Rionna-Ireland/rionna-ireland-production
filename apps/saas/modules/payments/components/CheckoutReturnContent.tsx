@@ -28,7 +28,7 @@ export function CheckoutReturnContent() {
 	useEffect(() => {
 		if (activePlan) {
 			setPolling(false);
-			router.replace("/onboarding");
+			router.replace("/");
 		}
 	}, [activePlan, router]);
 

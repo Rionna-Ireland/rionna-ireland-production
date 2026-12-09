@@ -23,3 +23,12 @@ export function Logo({
 		</svg>
 	);
 }
+
+/** The horse-head mark on its own. Colour via `currentColor`. */
+export function LogoMark({ className }: { className?: string }) {
+	return (
+		<svg viewBox="0 0 141 127" className={className} fill="currentColor" aria-hidden="true">
+			<path d="M1.57812 0C4.70988 12.3766 11.7725 20.0574 22.7227 24.2617V0H24.3018C28.0894 14.9685 37.6252 23.0699 52.8359 26.457C67.2212 27.0339 140.861 38.0695 140.861 123.354H50.4004V82C39.6035 110.044 27.9169 124.977 0 126.6V0H1.57812Z" />
+		</svg>
+	);
+}

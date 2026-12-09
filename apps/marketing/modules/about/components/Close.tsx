@@ -1,7 +1,7 @@
+import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
 import { JoinCtaLink } from "@shared/components/JoinCtaLink";
 import { MaskedText } from "@shared/components/motion/MaskedText";
 import { Reveal } from "@shared/components/motion/Reveal";
-import { PatternMosaic } from "@shared/components/pattern/PatternMosaic";
 import { v2Button } from "@shared/components/ui/v2";
 import type { JoinCta } from "@shared/lib/join-url";
 import { ArrowRightIcon } from "lucide-react";
