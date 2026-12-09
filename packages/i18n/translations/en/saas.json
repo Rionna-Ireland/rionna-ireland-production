@@ -1367,7 +1367,9 @@
 			"submit": "Verify",
 			"backToSignin": "Back to login",
 			"message": "Enter the one-time password from your authenticator app to continue."
-		}
+		},
+		"signedInAs": "Signed in as {email}",
+		"signOut": "Sign out"
 	},
 	"choosePlan": {
 		"title": "Choose your plan",
