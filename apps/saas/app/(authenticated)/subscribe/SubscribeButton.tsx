@@ -8,11 +8,16 @@ import { startMembershipCheckout } from "@payments/lib/start-membership-checkout
 import { Button } from "@repo/ui/components/button";
 import { ArrowRightIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 export function SubscribeButton({ organizationId }: { organizationId: string }) {
 	const t = useTranslations("subscribe");
-	const [interval, setInterval] = useState<MembershipInterval>("month");
+	// Keeps the choice made on the signup form (?interval=year).
+	const searchParams = useSearchParams();
+	const [interval, setInterval] = useState<MembershipInterval>(
+		searchParams.get("interval") === "year" ? "year" : "month",
+	);
 	const [loading, setLoading] = useState(false);
 
 	const handleSubscribe = async () => {
