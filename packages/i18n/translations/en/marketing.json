@@ -72,9 +72,9 @@
 		"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor, ut labore et dolore magna aliqua enim.",
 		"plan": {
 			"title": "Full membership",
-			"price": "€45",
+			"price": "€49",
 			"interval": "per month",
-			"priceNote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed.",
+			"priceNote": "Or €450 a year, saving €138",
 			"features": {
 				"stables": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do",
 				"liveRaceData": "Sed do eiusmod tempor incididunt ut labore et dolore magna",
