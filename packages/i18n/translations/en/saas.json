@@ -1178,6 +1178,10 @@
 			"home": {
 				"title": "Welcome to {club}",
 				"subtitle": "You're a member. Here's how to get started."
+			},
+			"feedLink": {
+				"title": "Browse the club feed",
+				"body": "Catch up on news, horse updates and member posts here on the web. It looks better in the app."
 			}
 		},
 		"community": {
@@ -1230,7 +1234,8 @@
 			"retry": "Try again",
 			"loadMore": "Load more",
 			"loadingMore": "Loading…",
-			"loadMoreFailed": "Couldn't load more posts."
+			"loadMoreFailed": "Couldn't load more posts.",
+			"betterInApp": "The feed looks better in the app. Get the app"
 		},
 		"menu": {
 			"accountSettings": "Account settings",
@@ -1264,14 +1269,16 @@
 				"emptyHint": "Follow horses to see their updates in your feed.",
 				"followError": "Couldn't update your follow. Please try again.",
 				"toggleLabel": "Follow {name}",
-				"trainer": "Trainer: {name}",
 				"nextRun": "Next run declared",
-				"recentResults": "Recent results",
-				"noResults": "No runs yet",
-				"pedigree": {
-					"sire": "Sire",
-					"dam": "Dam",
-					"damsire": "Damsire"
+				"follow": "Follow",
+				"following": "Following",
+				"private": "Private",
+				"status": {
+					"IN_TRAINING": "In training",
+					"PRE_TRAINING": "Pre-training",
+					"REHAB": "Rehab",
+					"RETIRED": "Retired",
+					"SOLD": "Sold"
 				}
 			}
 		}

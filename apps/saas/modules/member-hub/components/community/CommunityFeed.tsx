@@ -8,6 +8,7 @@ import { orpcClient } from "@shared/lib/orpc-client";
 import { orpc } from "@shared/lib/orpc-query-utils";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 
 import {
@@ -173,8 +174,17 @@ export function CommunityFeed({
 
 	return (
 		<div className="gap-8 flex flex-col">
-			<header className="gap-5 flex flex-col">
-				<h1 className="type-display-lg">{t("title")}</h1>
+			{/* Same cream-to-lilac band as the app's feed header. */}
+			<header className="gap-5 p-6 md:p-8 bg-page flex flex-col rounded-xl">
+				<div className="gap-x-6 gap-y-2 flex flex-wrap items-end justify-between">
+					<h1 className="type-display-lg">{t("title")}</h1>
+					<Link
+						href={basePath}
+						className="text-sm text-plum underline underline-offset-4"
+					>
+						{t("betterInApp")}
+					</Link>
+				</div>
 				<FeedChips
 					chips={chips}
 					selectedId={selectedChip?.id ?? "all"}
