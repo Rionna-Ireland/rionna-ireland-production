@@ -41,9 +41,9 @@ function str(value: unknown): string | null {
 export function circleDocHasContent(doc: unknown): boolean {
 	return Boolean(
 		doc &&
-		typeof doc === "object" &&
-		Array.isArray((doc as TiptapNode).content) &&
-		(doc as TiptapNode).content!.length > 0,
+			typeof doc === "object" &&
+			Array.isArray((doc as TiptapNode).content) &&
+			(doc as TiptapNode).content!.length > 0,
 	);
 }
 
@@ -53,7 +53,7 @@ export function CirclePostBody({ doc, embeds }: CirclePostBodyProps) {
 	}
 	const root = doc as TiptapNode;
 	return (
-		<div className="prose prose-neutral dark:prose-invert mt-10 prose-headings:font-display prose-headings:font-medium max-w-none">
+		<div className="prose prose-neutral dark:prose-invert mt-10 max-w-none prose-headings:font-display prose-headings:font-medium">
 			{(root.content ?? []).map((node, i) => renderNode(node, String(i), embeds))}
 		</div>
 	);
@@ -103,14 +103,11 @@ function renderNode(node: TiptapNode, key: string, embeds: Record<string, unknow
 			const src = str(node.attrs?.url) ?? str(node.attrs?.src);
 			if (!src) return null;
 			// biome-ignore lint/a11y/useAltText: alt derived from attrs when present
-			return (
-				<img key={key} src={src} alt={str(node.attrs?.alt) ?? ""} className="rounded-xl" />
-			);
+			return <img key={key} src={src} alt={str(node.attrs?.alt) ?? ""} className="rounded-xl" />;
 		}
 		case "embed": {
 			const sgid = str(node.attrs?.sgid);
-			const embed =
-				sgid && typeof embeds[sgid] === "object" ? (embeds[sgid] as EmbedObject) : null;
+			const embed = sgid && typeof embeds[sgid] === "object" ? (embeds[sgid] as EmbedObject) : null;
 			// Never inject embed.html verbatim (stored-XSS surface, Kimi H3):
 			// rebuild the iframe from its validated https src instead.
 			const iframeSrc = extractEmbedIframeSrc(embed?.html ?? null);
