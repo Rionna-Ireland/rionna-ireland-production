@@ -101,18 +101,17 @@ export function SignupForm({
 		? `/organization-invitation/${invitationId}`
 		: (redirectTo ?? config.redirectAfterSignIn);
 
-	// Sign-up creates a session mid-submit; keep the already-logged-in redirect
-	// from racing the invitation accept / checkout navigation below.
-	const submittingRef = useRef(false);
+	// Already signed in: say so instead of silently redirecting (which looked like a bug).
+	// isSubmitted: a fresh sign-up creates a session and navigates on its own.
+	const alreadySignedIn = sessionLoaded && !!user && !form.formState.isSubmitted;
 
-	useEffect(() => {
-		if (sessionLoaded && user && !submittingRef.current) {
-			router.replace(redirectPath);
-		}
-	}, [user, sessionLoaded]); // oxlint-disable-line eslint-plugin-react-hooks/exhaustive-deps
+	const onLogout = async () => {
+		await authClient.signOut();
+		window.location.reload();
+	};
 
 	// Stripe Checkout has no cancel_url, so Back is the way out. A bfcache restore
-	// keeps the filled form with submittingRef stuck, and resubmitting would fail
+	// keeps the filled form, and resubmitting would fail
 	// with "user already exists": reset and send a signed-in user to /subscribe.
 	// The session query cache is not refreshed by signUp.email, so also track it here.
 	const signedUpRef = useRef(false);
@@ -123,7 +122,6 @@ export function SignupForm({
 	useEffect(() => {
 		const onPageShow = (event: PageTransitionEvent) => {
 			if (!event.persisted) return;
-			submittingRef.current = false;
 			setRedirecting(false);
 			if (signedUpRef.current || userRef.current)
 				router.replace(`/subscribe?interval=${intervalRef.current}`);
@@ -133,7 +131,6 @@ export function SignupForm({
 	}, [router]);
 
 	const onSubmit = form.handleSubmit(async ({ email, password, name }) => {
-		submittingRef.current = true;
 		try {
 			// Extra body field read by the server-side sign-up hook, which rejects
 			// the request without it and records the acceptance. Not in the client's
@@ -191,7 +188,6 @@ export function SignupForm({
 
 			router.push(redirectPath);
 		} catch (e) {
-			submittingRef.current = false;
 			form.setError("root", {
 				message: getAuthErrorMessage(
 					e && typeof e === "object" && "code" in e ? (e.code as string) : undefined,
@@ -205,7 +201,24 @@ export function SignupForm({
 			<h1 className="type-display-md">{t("auth.signup.title")}</h1>
 			<p className="mt-1 mb-6 text-muted-foreground">{t("auth.signup.message")}</p>
 
-			{awaitingVerification ? (
+			{alreadySignedIn ? (
+				<div className="gap-4 flex flex-col items-stretch">
+					<Alert variant="info">
+						<AlertTitle>
+							{t("auth.signup.alreadySignedIn.title", { email: user.email })}
+						</AlertTitle>
+						<AlertDescription>
+							{t("auth.signup.alreadySignedIn.message")}
+						</AlertDescription>
+					</Alert>
+					<Button variant="primary" onClick={() => router.push(redirectPath)}>
+						{t("auth.signup.alreadySignedIn.continue")}
+					</Button>
+					<Button variant="secondary" onClick={onLogout}>
+						{t("auth.signup.alreadySignedIn.signOut")}
+					</Button>
+				</div>
+			) : awaitingVerification ? (
 				<Alert variant="success">
 					<MailboxIcon />
 					<AlertTitle>{t("auth.signup.hints.verifyEmail")}</AlertTitle>
