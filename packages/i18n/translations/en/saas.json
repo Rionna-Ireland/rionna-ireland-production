@@ -1346,6 +1346,12 @@
 		},
 		"signup": {
 			"alreadyHaveAccount": "Already have an account?",
+			"alreadySignedIn": {
+				"continue": "Continue to my account",
+				"message": "To create a new account, sign out first. Otherwise, continue to your account.",
+				"signOut": "Sign out to create a new account",
+				"title": "You're already signed in as {email}"
+			},
 			"didYouMean": "Did you mean {email}?",
 			"email": "Email",
 			"hints": {
