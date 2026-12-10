@@ -75,6 +75,24 @@ describe("getHorseUpdatesProcedure", () => {
 		]);
 	});
 
+	it("uses the organizationId the web app passes when the session has no active org", async () => {
+		mockGetSession.mockResolvedValue({ user: MEMBER, session: { id: "s1" } });
+		mockFindFirst.mockResolvedValue({ id: "h-1", inviteOnly: false });
+		mockListPublishedHorseUpdates.mockResolvedValue([]);
+
+		await call(getHorseUpdatesProcedure, { horseId: "h-1", organizationId: "org-9" }, ctx);
+
+		expect(mockFindFirst).toHaveBeenCalledWith(
+			expect.objectContaining({
+				where: expect.objectContaining({ organizationId: "org-9" }),
+			}),
+		);
+		expect(mockListPublishedHorseUpdates).toHaveBeenCalledWith({
+			organizationId: "org-9",
+			horseId: "h-1",
+		});
+	});
+
 	it("throws NOT_FOUND for a horse not published in this org", async () => {
 		mockFindFirst.mockResolvedValue(null);
 

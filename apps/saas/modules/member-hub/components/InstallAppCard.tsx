@@ -1,12 +1,22 @@
 "use client";
 
+import { useSession } from "@auth/hooks/use-session";
 import { useActiveOrganization } from "@organizations/hooks/use-active-organization";
 import { parseOrgMetadata } from "@repo/database/types";
+import { BellRingIcon, DownloadIcon, HeartIcon, LogInIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+
+const STEPS = [
+	{ key: "step1", Icon: DownloadIcon, gesture: "gesture-download" },
+	{ key: "step2", Icon: LogInIcon, gesture: "gesture-signin" },
+	{ key: "step3", Icon: BellRingIcon, gesture: "gesture-bell" },
+	{ key: "step4", Icon: HeartIcon, gesture: "gesture-heart" },
+] as const;
 
 export function InstallAppCard() {
 	const t = useTranslations("app.memberHub.installApp");
+	const { user } = useSession();
 	const { activeOrganization } = useActiveOrganization();
 	const rawMetadata =
 		(activeOrganization?.metadata as unknown as string | null | undefined) ?? null;
@@ -15,17 +25,14 @@ export function InstallAppCard() {
 	const iosUrl = metadata.appLinks?.iosUrl?.trim();
 	const androidUrl = metadata.appLinks?.androidUrl?.trim();
 	const comingSoon = (
-		<span className="mt-2 type-label text-xs text-ink-variant">{t("comingSoon")}</span>
+		<span className="mt-2 type-label text-xs text-cream/70">{t("comingSoon")}</span>
 	);
 
 	return (
-		<section className="p-6 md:p-10 rounded-xl border bg-card">
-			<p className="text-xs tracking-wider font-mono text-muted-foreground uppercase">
-				{t("eyebrow")}
-			</p>
-			<h3 className="mt-3 text-2xl md:text-3xl leading-tight font-display text-foreground">
-				{t("title")}
-			</h3>
+		<section className="grain p-6 md:p-10 bg-plum text-cream relative isolate overflow-hidden rounded-xl">
+			<p className="text-xs tracking-wider text-lilac font-mono uppercase">{t("eyebrow")}</p>
+			<h2 className="mt-3 text-3xl md:text-5xl leading-tight font-display">{t("title")}</h2>
+			<p className="mt-3 md:text-lg max-w-2xl text-cream/80">{t("subtitle")}</p>
 
 			<div className="mt-6 gap-x-5 gap-y-3 flex flex-wrap items-start">
 				<div className="flex flex-col items-start">
@@ -56,13 +63,46 @@ export function InstallAppCard() {
 			</div>
 
 			<div className="mt-8">
-				<p className="text-xs tracking-wider font-mono text-muted-foreground uppercase">
+				<p className="text-xs tracking-wider text-lilac font-mono uppercase">
 					{t("howTitle")}
 				</p>
-				<ol className="mt-3 space-y-2 list-inside list-decimal text-foreground/85">
-					<li>{t("step1")}</li>
-					<li>{t("step2")}</li>
-					<li>{t("step3")}</li>
+				<ol className="mt-4 gap-3 sm:grid-cols-2 lg:grid-cols-4 grid">
+					{STEPS.map(({ key, Icon, gesture }, i) => (
+						<li
+							key={key}
+							className="wl-rise gap-3 p-5 border-cream/15 bg-cream/5 flex flex-col rounded-lg border"
+							style={
+								{
+									"--d": `${i * 120}ms`,
+								} as CSSProperties
+							}
+						>
+							<div className="flex items-start justify-between">
+								<span
+									aria-hidden
+									className="text-4xl text-lilac font-display leading-none"
+								>
+									{String(i + 1).padStart(2, "0")}
+								</span>
+								<Icon
+									aria-hidden
+									className={`${gesture} size-6 text-lilac`}
+									strokeWidth={1.5}
+								/>
+							</div>
+							<p className="text-lg leading-tight font-display">{t(`${key}Title`)}</p>
+							<p className="text-sm text-cream/80 break-words">
+								{t.rich(key, {
+									email: user?.email ?? "",
+									strong: (chunks) => (
+										<strong className="font-semibold text-lilac-light break-all">
+											{chunks}
+										</strong>
+									),
+								})}
+							</p>
+						</li>
+					))}
 				</ol>
 			</div>
 		</section>

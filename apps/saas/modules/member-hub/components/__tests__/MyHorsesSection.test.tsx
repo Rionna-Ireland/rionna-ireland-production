@@ -1,27 +1,31 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-interface SwitchSpyProps {
-	checked: boolean;
-	disabled?: boolean;
-	onCheckedChange: (checked: boolean) => void;
+interface CardSpyProps {
+	horse: { name: string; isFollowing: boolean };
+	followsEnabled: boolean;
+	onToggle: (checked: boolean) => void;
 }
 
-const switchPropsByLabel = new Map<string, SwitchSpyProps>();
+const cardPropsByName = new Map<string, CardSpyProps>();
 
-const { followMutate, unfollowMutate, invalidateQueries, toastError, setQueryData } = vi.hoisted(() => ({
-	followMutate: vi.fn(),
-	unfollowMutate: vi.fn(),
-	invalidateQueries: vi.fn(),
-	toastError: vi.fn(),
-	setQueryData: vi.fn(),
-}));
+const { followMutate, unfollowMutate, invalidateQueries, toastError, setQueryData } = vi.hoisted(
+	() => ({
+		followMutate: vi.fn(),
+		unfollowMutate: vi.fn(),
+		invalidateQueries: vi.fn(),
+		toastError: vi.fn(),
+		setQueryData: vi.fn(),
+	}),
+);
 
 // Overridden per-test to drive the `horses.followsEnabled` query's `data`,
 // and what the simulated `mutate()` resolves with. `vi.hoisted` so the
 // hoisted `vi.mock` factories below (which run before these would otherwise
 // be initialized) can close over live `let` bindings.
-const followsEnabledState = vi.hoisted(() => ({ data: { enabled: true } as { enabled: boolean } | undefined }));
+const followsEnabledState = vi.hoisted(() => ({
+	data: { enabled: true } as { enabled: boolean } | undefined,
+}));
 const mutationResolutionState = vi.hoisted(() => ({
 	value: { ok: true } as { ok: boolean; disabled?: boolean } | Error,
 }));
@@ -56,9 +60,9 @@ const mockHorses = [
 	},
 ];
 
-vi.mock("@repo/ui/components/switch", () => ({
-	Switch: (props: SwitchSpyProps & { "aria-label": string }) => {
-		switchPropsByLabel.set(props["aria-label"], props);
+vi.mock("../HorseFollowCard", () => ({
+	HorseFollowCard: (props: CardSpyProps) => {
+		cardPropsByName.set(props.horse.name, props);
 		return null;
 	},
 }));
@@ -70,10 +74,6 @@ vi.mock("@repo/ui/components/toast", () => ({
 vi.mock("next-intl", () => ({
 	useTranslations: () => (key: string, vars?: Record<string, unknown>) =>
 		vars ? `${key}:${JSON.stringify(vars)}` : key,
-}));
-
-vi.mock("next/image", () => ({
-	default: () => null,
 }));
 
 vi.mock("@tanstack/react-query", () => ({
@@ -146,7 +146,9 @@ vi.mock("@shared/lib/orpc-query-utils", () => ({
 				queryOptions: (input: unknown) => ({ queryKey: ["horses", "nextRun", input] }),
 			},
 			followsEnabled: {
-				queryOptions: (input: unknown) => ({ queryKey: ["horses", "followsEnabled", input] }),
+				queryOptions: (input: unknown) => ({
+					queryKey: ["horses", "followsEnabled", input],
+				}),
 			},
 			follow: {
 				mutationOptions: (opts: unknown) => {
@@ -169,7 +171,7 @@ vi.mock("@shared/lib/orpc-query-utils", () => ({
 import { MyHorsesSection } from "../MyHorsesSection";
 
 afterEach(() => {
-	switchPropsByLabel.clear();
+	cardPropsByName.clear();
 	followMutate.mockClear();
 	unfollowMutate.mockClear();
 	invalidateQueries.mockClear();
@@ -180,38 +182,17 @@ afterEach(() => {
 });
 
 describe("MyHorsesSection", () => {
-	it("renders each horse card with name, trainer, and results", () => {
-		const html = renderToStaticMarkup(<MyHorsesSection organizationId="org_1" />);
+	it("renders a card per horse with its follow state", () => {
+		renderToStaticMarkup(<MyHorsesSection organizationId="org_1" />);
 
-		expect(html).toContain("Shadowfax");
-		expect(html).toContain("Bucephalus");
-		expect(html).toContain("app.dashboard.myHorses.trainer:{&quot;name&quot;:&quot;Gandalf&quot;}");
-		expect(html).toContain("Gold Cup");
-		expect(html).toContain("R. Moore · 2m6f · Good to Soft");
-
-		const followedSwitch = switchPropsByLabel.get(
-			'app.dashboard.myHorses.toggleLabel:{"name":"Shadowfax"}',
-		);
-		const unfollowedSwitch = switchPropsByLabel.get(
-			'app.dashboard.myHorses.toggleLabel:{"name":"Bucephalus"}',
-		);
-		expect(followedSwitch?.checked).toBe(true);
-		expect(unfollowedSwitch?.checked).toBe(false);
-	});
-
-	it("shows the empty-results state for a horse with no runs yet", () => {
-		const html = renderToStaticMarkup(<MyHorsesSection organizationId="org_1" />);
-
-		expect(html).toContain("app.dashboard.myHorses.noResults");
+		expect(cardPropsByName.get("Shadowfax")?.horse.isFollowing).toBe(true);
+		expect(cardPropsByName.get("Bucephalus")?.horse.isFollowing).toBe(false);
 	});
 
 	it("toggling a followed horse off calls the unfollow mutation with its id", () => {
 		renderToStaticMarkup(<MyHorsesSection organizationId="org_1" />);
 
-		const followedSwitch = switchPropsByLabel.get(
-			'app.dashboard.myHorses.toggleLabel:{"name":"Shadowfax"}',
-		);
-		followedSwitch?.onCheckedChange(false);
+		cardPropsByName.get("Shadowfax")?.onToggle(false);
 
 		expect(unfollowMutate).toHaveBeenCalledWith({ horseId: "h1", organizationId: "org_1" });
 		expect(followMutate).not.toHaveBeenCalled();
@@ -220,21 +201,18 @@ describe("MyHorsesSection", () => {
 	it("toggling an unfollowed horse on calls the follow mutation with its id", () => {
 		renderToStaticMarkup(<MyHorsesSection organizationId="org_1" />);
 
-		const unfollowedSwitch = switchPropsByLabel.get(
-			'app.dashboard.myHorses.toggleLabel:{"name":"Bucephalus"}',
-		);
-		unfollowedSwitch?.onCheckedChange(true);
+		cardPropsByName.get("Bucephalus")?.onToggle(true);
 
 		expect(followMutate).toHaveBeenCalledWith({ horseId: "h2", organizationId: "org_1" });
 		expect(unfollowMutate).not.toHaveBeenCalled();
 	});
 
-	it("hides every follow switch when the org-level horseFollows kill-switch is off", () => {
+	it("tells every card to hide Follow when the org-level horseFollows kill-switch is off", () => {
 		followsEnabledState.data = { enabled: false };
 
 		renderToStaticMarkup(<MyHorsesSection organizationId="org_1" />);
 
-		expect(switchPropsByLabel.size).toBe(0);
+		expect([...cardPropsByName.values()].every((card) => !card.followsEnabled)).toBe(true);
 	});
 
 	it("rolls back the optimistic flip and toasts when the mutation resolves disabled (S8-04 §5)", () => {
@@ -245,10 +223,7 @@ describe("MyHorsesSection", () => {
 
 		renderToStaticMarkup(<MyHorsesSection organizationId="org_1" />);
 
-		const followedSwitch = switchPropsByLabel.get(
-			'app.dashboard.myHorses.toggleLabel:{"name":"Shadowfax"}',
-		);
-		followedSwitch?.onCheckedChange(false);
+		cardPropsByName.get("Shadowfax")?.onToggle(false);
 
 		expect(unfollowMutate).toHaveBeenCalledWith({ horseId: "h1", organizationId: "org_1" });
 		expect(setQueryData).toHaveBeenCalledWith(
@@ -263,10 +238,7 @@ describe("MyHorsesSection", () => {
 
 		renderToStaticMarkup(<MyHorsesSection organizationId="org_1" />);
 
-		const followedSwitch = switchPropsByLabel.get(
-			'app.dashboard.myHorses.toggleLabel:{"name":"Shadowfax"}',
-		);
-		followedSwitch?.onCheckedChange(false);
+		cardPropsByName.get("Shadowfax")?.onToggle(false);
 
 		expect(toastError).not.toHaveBeenCalled();
 	});

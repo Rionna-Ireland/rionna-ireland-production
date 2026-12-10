@@ -1163,15 +1163,30 @@
 			"billingPortalRetry": "We couldn't open the billing portal. Please try again in a moment.",
 			"membershipIssue": "There's an issue with your membership. Let's get it sorted.",
 			"installApp": {
-				"eyebrow": "Get the app",
-				"title": "Our Stables, Pulse and Community live in the app.",
+				"eyebrow": "Start here",
+				"title": "Get the Rionna app",
 				"altIos": "Download on the App Store",
 				"altAndroid": "Get it on Google Play",
 				"comingSoon": "Coming soon",
-				"howTitle": "How it works",
-				"step1": "Download the Rionna app from the App Store or Google Play.",
-				"step2": "Log in with the same email and password you use here.",
-				"step3": "You're in. No extra setup."
+				"howTitle": "Your first five minutes",
+				"step1": "Get Rionna from the App Store or Google Play.",
+				"step2": "Use <strong>{email}</strong> and the password you just created.",
+				"step3": "Hear about declarations, runners and results the moment they happen.",
+				"subtitle": "Our Stables, Pulse and the community all live in the app. This website is for your membership and billing.",
+				"step4": "Pick the horses you want in your feed from Our Stables.",
+				"step1Title": "Download the app",
+				"step2Title": "Sign in",
+				"step3Title": "Turn on alerts",
+				"step4Title": "Follow your horses"
+			},
+			"home": {
+				"title": "Welcome to {club}, {name}",
+				"subtitle": "You're a member. Here's how to get started.",
+				"titleNoName": "Welcome to {club}"
+			},
+			"feedLink": {
+				"title": "Browse the club feed",
+				"body": "Catch up on news, horse updates and member posts here on the web. It looks better in the app."
 			}
 		},
 		"community": {
@@ -1224,7 +1239,8 @@
 			"retry": "Try again",
 			"loadMore": "Load more",
 			"loadingMore": "Loading…",
-			"loadMoreFailed": "Couldn't load more posts."
+			"loadMoreFailed": "Couldn't load more posts.",
+			"betterInApp": "The feed looks better in the app. Get the app"
 		},
 		"menu": {
 			"accountSettings": "Account settings",
@@ -1258,16 +1274,58 @@
 				"emptyHint": "Follow horses to see their updates in your feed.",
 				"followError": "Couldn't update your follow. Please try again.",
 				"toggleLabel": "Follow {name}",
-				"trainer": "Trainer: {name}",
 				"nextRun": "Next run declared",
-				"recentResults": "Recent results",
-				"noResults": "No runs yet",
-				"pedigree": {
-					"sire": "Sire",
-					"dam": "Dam",
-					"damsire": "Damsire"
+				"follow": "Follow",
+				"following": "Following",
+				"private": "Private",
+				"status": {
+					"IN_TRAINING": "In training",
+					"PRE_TRAINING": "Pre-training",
+					"REHAB": "Rehab",
+					"RETIRED": "Retired",
+					"SOLD": "Sold"
 				}
 			}
+		},
+		"horse": {
+			"back": "Back to home",
+			"declaredOn": "Declared · {date}",
+			"storyLabel": "Story & pedigree",
+			"pedigree": {
+				"sire": "Sire",
+				"dam": "Dam",
+				"damsire": "Dam's sire",
+				"foaled": "Foaled"
+			},
+			"racingLabel": "Racing",
+			"racingNext": "Next: {race}",
+			"declared": "Declared",
+			"result": "{race}, finished {position}",
+			"resultOfField": "{race}, finished {position} of {field}",
+			"updatesLabel": "Updates",
+			"updateTypes": {
+				"trainer": "Trainer",
+				"wellbeing": "Wellbeing",
+				"general": "General",
+				"race": "Race notes"
+			},
+			"wellbeingLabel": "Wellbeing",
+			"vetCheck": "Vet check: {status}",
+			"vetStatus": {
+				"ALL_CLEAR": "all clear",
+				"MONITORING": "monitoring",
+				"TREATMENT": "in treatment"
+			},
+			"trainingLoad": "Training load: {load}",
+			"load": {
+				"RESTING": "resting",
+				"LIGHT": "light",
+				"BUILDING": "building",
+				"FULL": "full"
+			},
+			"unfollowPrivateConfirm": "{name} is private. If you unfollow, you'll need an invite from the club to see them again.",
+			"appNudge": "There's more in the app: race-day alerts, photos and the trainer's posts.",
+			"appNudgeLink": "Get the app"
 		}
 	},
 	"auth": {
