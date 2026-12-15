@@ -22,13 +22,11 @@ test.describe("member dashboard (S2-08 v1)", () => {
 		"TEST_MEMBER_SLUG and TEST_MEMBER_FIRST_NAME must be set to run this test against seeded data.",
 	);
 
-	test("hero renders and Manage billing redirects to Stripe portal", async ({
-		page,
-	}) => {
+	test("hero renders and Manage billing redirects to Stripe portal", async ({ page }) => {
 		await page.goto(`/${slug}`);
 
 		await expect(
-			page.getByRole("heading", { name: "Your membership" }),
+			page.getByRole("heading", { name: new RegExp(`^Welcome to .+, ${firstName}$`) }),
 		).toBeVisible();
 		await expect(page.getByRole("heading", { name: `${firstName}.` })).toBeVisible();
 		await expect(page.getByText(/Active/i)).toBeVisible();

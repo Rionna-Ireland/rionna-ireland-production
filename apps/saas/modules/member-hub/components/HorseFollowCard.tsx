@@ -1,150 +1,135 @@
 "use client";
 
-import { Switch } from "@repo/ui/components/switch";
+import { cn } from "@repo/ui";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+import Link from "next/link";
 
-import {
-	firstPhotoUrl,
-	formatResultDetail,
-	getOrdinal,
-	pedigreeLines,
-	recentResults,
-	type NextRunEntry,
-	type RaceResultEntry,
-} from "./my-horses-section-logic";
+import { STRETCH } from "./community/FeedCards";
+import { firstPhotoUrl } from "./my-horses-section-logic";
+
+type HorseStatus = "IN_TRAINING" | "PRE_TRAINING" | "REHAB" | "RETIRED" | "SOLD";
 
 export interface HorseFollowCardHorse {
 	id: string;
 	name: string;
 	isFollowing: boolean;
+	status?: HorseStatus | null;
+	profileLine?: string | null;
+	inviteOnly?: boolean;
 	photos?: unknown;
-	pedigree?: unknown;
-	trainer?: { id: string; name: string } | null;
-	entries?: RaceResultEntry[];
+	trainer?: { id: string; name: string; location?: string | null } | null;
 }
 
 interface HorseFollowCardProps {
 	horse: HorseFollowCardHorse;
-	nextRun: NextRunEntry | undefined;
 	isNextRun: boolean;
-	/**
-	 * S8-04 §5 org-level kill-switch. When `false`, the follow switch is
-	 * hidden entirely — the spec requires the control to be hidden/greyed,
-	 * and a disabled org's mutation would otherwise silently no-op.
-	 */
+	/** S8-04 §5 org-level kill-switch: when `false` the Follow button is hidden. */
 	followsEnabled: boolean;
 	toggleDisabled: boolean;
 	onToggle: (checked: boolean) => void;
+	/** The horse page; the name link stretches over the whole card. */
+	href?: string;
 }
 
-/**
- * One "My horses" dashboard card (S8-03 §4): photo, trainer/pedigree, the
- * follow toggle, an optional next-run badge, and up to 3 recent results.
- * Modelled on mobile Stables' `horse-card.tsx` + `result-row.tsx`.
- */
+/** Mirrors the app's status pill colours (rionna-mobile status-pill.tsx). */
+const STATUS_CLASS: Record<HorseStatus, string> = {
+	IN_TRAINING: "border border-forest/25 bg-sage/60 text-forest",
+	PRE_TRAINING: "border border-plum/30 bg-lilac-light/60 text-plum",
+	REHAB: "bg-cream text-ink",
+	RETIRED: "bg-cream text-ink-muted",
+	SOLD: "bg-cream text-ink-muted",
+};
+
+const PILL =
+	"h-[30px] flex-1 truncate rounded-md px-3 text-sm font-semibold inline-flex items-center justify-center";
+
+/** Stables card as in the app (S13-04 §3): photo left; name, profile, trainer; status + Follow below. */
 export function HorseFollowCard({
 	horse,
-	nextRun,
 	isNextRun,
 	followsEnabled,
 	toggleDisabled,
 	onToggle,
+	href,
 }: HorseFollowCardProps) {
-	const t = useTranslations();
+	const t = useTranslations("app.dashboard.myHorses");
 	const photoUrl = firstPhotoUrl(horse.photos);
-	const pedigree = pedigreeLines(horse.pedigree);
-	const results = recentResults(horse.entries, 3);
+	const status = horse.status ?? "IN_TRAINING";
+	const trainerLine = horse.trainer
+		? [horse.trainer.name, horse.trainer.location?.trim()].filter(Boolean).join(", ")
+		: null;
 
 	return (
-		<div className="overflow-hidden rounded-xl border bg-card">
-			{photoUrl ? (
-				<div className="relative aspect-[3/2] w-full">
-					<Image
+		<div
+			className={cn(
+				"gap-4 border-outline p-4 bg-white relative flex rounded-xl border",
+				href && "hover:border-ink/30 hover:shadow-md transition-[border-color,box-shadow]",
+			)}
+		>
+			<div className="bg-cream min-h-[146px] w-[86px] shrink-0 overflow-hidden rounded-lg">
+				{photoUrl ? (
+					<img
 						src={photoUrl}
-						alt={horse.name}
-						fill
-						className="object-cover"
-						unoptimized
+						alt=""
+						className="unmask unmask-up size-full object-cover"
 					/>
-				</div>
-			) : null}
+				) : null}
+			</div>
 
-			<div className="gap-3 p-6 flex flex-col">
-				<div className="gap-3 flex items-start justify-between">
-					<div>
-						<h3 className="text-xl font-display text-foreground">{horse.name}</h3>
-						{horse.trainer ? (
-							<p className="mt-1 text-sm text-muted-foreground">
-								{t("app.dashboard.myHorses.trainer", { name: horse.trainer.name })}
-							</p>
-						) : null}
-					</div>
-					{followsEnabled ? (
-						<Switch
-							checked={horse.isFollowing}
-							disabled={toggleDisabled}
-							aria-label={t("app.dashboard.myHorses.toggleLabel", {
-								name: horse.name,
-							})}
-							onCheckedChange={onToggle}
-						/>
+			<div className="min-w-0 gap-4 flex flex-1 flex-col justify-between">
+				<div className="gap-2 flex flex-col">
+					<h3 className="text-2xl leading-tight text-ink line-clamp-2 font-display">
+						{href ? (
+							<Link href={href} className={STRETCH}>
+								{horse.name}
+							</Link>
+						) : (
+							horse.name
+						)}
+					</h3>
+					{horse.profileLine ? (
+						<p className="text-sm text-ink-variant">{horse.profileLine}</p>
+					) : null}
+					{trainerLine ? (
+						<p className="text-sm font-semibold text-label">{trainerLine}</p>
+					) : null}
+					{horse.inviteOnly ? (
+						<span className="type-label px-2.5 py-1.5 bg-ice text-ink self-start rounded-[5px]">
+							{t("private")}
+						</span>
 					) : null}
 				</div>
 
-				{pedigree.length > 0 ? (
-					<p className="text-xs text-muted-foreground">
-						{pedigree
-							.map(
-								(line) =>
-									`${t(`app.dashboard.myHorses.pedigree.${line.label}`)}: ${line.name}`,
-							)
-							.join(" · ")}
-					</p>
-				) : null}
-
-				{isNextRun && nextRun ? (
-					<div className="px-3 py-2 rounded-lg bg-muted">
-						<p className="font-bold tracking-widest font-mono text-[10px] text-primary uppercase">
-							{t("app.dashboard.myHorses.nextRun")}
-						</p>
-					</div>
-				) : null}
-
-				<div>
-					<p className="text-xs tracking-wider font-mono text-muted-foreground uppercase">
-						{t("app.dashboard.myHorses.recentResults")}
-					</p>
-					{results.length === 0 ? (
-						<p className="mt-1 text-sm text-muted-foreground">
-							{t("app.dashboard.myHorses.noResults")}
-						</p>
+				<div className="gap-1 flex">
+					{isNextRun ? (
+						<span className={cn(PILL, "border-ice bg-white text-ink border")}>
+							{t("nextRun")}
+						</span>
 					) : (
-						<ul className="mt-2 gap-2 flex flex-col">
-							{results.map((entry, index) => (
-								<HorseResultRow key={index} entry={entry} />
-							))}
-						</ul>
+						<span className={cn(PILL, STATUS_CLASS[status])}>
+							{t(`status.${status}`)}
+						</span>
 					)}
+					{followsEnabled ? (
+						<button
+							type="button"
+							aria-pressed={horse.isFollowing}
+							aria-label={t("toggleLabel", { name: horse.name })}
+							disabled={toggleDisabled}
+							onClick={() => onToggle(!horse.isFollowing)}
+							className={cn(
+								PILL,
+								"press border-ink relative z-10 border disabled:opacity-60",
+								horse.isFollowing
+									? "bg-ink text-white"
+									: "bg-white text-ink hover:bg-cream",
+							)}
+						>
+							{horse.isFollowing ? t("following") : t("follow")}
+						</button>
+					) : null}
 				</div>
 			</div>
 		</div>
-	);
-}
-
-function HorseResultRow({ entry }: { entry: RaceResultEntry }) {
-	const raceName = entry.race?.name ?? entry.race?.meeting?.course?.name ?? null;
-	const detail = formatResultDetail(entry);
-
-	return (
-		<li className="text-sm">
-			<div className="gap-2 flex items-baseline justify-between">
-				<span className="font-medium text-foreground">
-					{entry.finishingPosition != null ? getOrdinal(entry.finishingPosition) : "—"}
-					{raceName ? ` · ${raceName}` : ""}
-				</span>
-			</div>
-			{detail ? <p className="text-xs text-muted-foreground">{detail}</p> : null}
-		</li>
 	);
 }

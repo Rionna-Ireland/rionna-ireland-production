@@ -23,7 +23,7 @@ const CARD = "relative rounded-xl border border-outline bg-white p-5 md:p-6";
 const TITLE = "font-display text-2xl font-medium leading-tight";
 const PILL = "type-label inline-flex max-w-full rounded-[5px] px-2.5 py-1.5";
 /** Stretched-link: the title link covers the card; interactive children sit above with z-10. */
-const STRETCH =
+export const STRETCH =
 	"after:absolute after:inset-0 after:content-[''] focus-visible:outline-none after:focus-visible:rounded-xl after:focus-visible:ring-2 after:focus-visible:ring-ring";
 
 function RelativeTime({ value }: { value: string | null }) {

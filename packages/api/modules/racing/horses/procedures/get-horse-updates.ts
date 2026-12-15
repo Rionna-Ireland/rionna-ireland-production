@@ -21,16 +21,24 @@ export const getHorseUpdatesProcedure = memberProcedure
 		description:
 			"Published horse updates (trainer/wellbeing/general/race), newest first, visible to members",
 	})
-	.input(z.object({ horseId: z.string() }))
+	.input(
+		z.object({
+			horseId: z.string(),
+			// The saas web app passes the org it resolved from the URL slug (its
+			// sessions carry no activeOrganizationId); mobile omits it.
+			organizationId: z.string().optional(),
+		}),
+	)
 	.handler(async ({ input, context }) => {
-		if (!context.session.activeOrganizationId) {
+		const organizationId = input.organizationId ?? context.session.activeOrganizationId;
+		if (!organizationId) {
 			throw new ORPCError("BAD_REQUEST", { message: "No active organization" });
 		}
 
 		const horse = await db.horse.findFirst({
 			where: {
 				id: input.horseId,
-				organizationId: context.session.activeOrganizationId,
+				organizationId,
 				publishedAt: { not: null },
 			},
 			select: { id: true, inviteOnly: true },
@@ -43,7 +51,7 @@ export const getHorseUpdatesProcedure = memberProcedure
 		// from a nonexistent one — same error, no existence leak.
 		if (
 			!(await canAccessHorse({
-				organizationId: context.session.activeOrganizationId,
+				organizationId,
 				userId: context.user.id,
 				horse,
 			}))
@@ -52,7 +60,7 @@ export const getHorseUpdatesProcedure = memberProcedure
 		}
 
 		const posts = await listPublishedHorseUpdates({
-			organizationId: context.session.activeOrganizationId,
+			organizationId,
 			horseId: input.horseId,
 		});
 

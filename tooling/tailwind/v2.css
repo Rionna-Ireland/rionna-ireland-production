@@ -396,3 +396,213 @@
 .auth-panel h1 {
 	font-family: var(--font-display);
 }
+
+/*
+ * Step-tile icons each loop their own gesture (member home "first five
+ * minutes"). Child indexes follow lucide's path order: download = stem,
+ * tray, head; log-in = head, shaft, door. Still when Reduce Motion is on.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	.gesture-download path:nth-child(1),
+	.gesture-download path:nth-child(3) {
+		animation: gesture-drop 2.4s var(--ease-out-editorial) infinite;
+	}
+
+	.gesture-signin path:nth-child(1),
+	.gesture-signin path:nth-child(2) {
+		animation: gesture-enter 2.8s var(--ease-out-editorial) infinite;
+	}
+
+	.gesture-bell {
+		transform-origin: 50% 15%;
+		animation: gesture-ring 3.2s ease-in-out infinite;
+	}
+
+	.gesture-heart {
+		animation: gesture-beat 2.6s ease-in-out infinite;
+	}
+}
+
+@keyframes gesture-drop {
+	0%,
+	20% {
+		transform: translateY(-3px);
+		opacity: 0;
+	}
+	45%,
+	80% {
+		transform: none;
+		opacity: 1;
+	}
+	100% {
+		transform: none;
+		opacity: 0;
+	}
+}
+
+@keyframes gesture-enter {
+	0%,
+	15% {
+		transform: translateX(-4px);
+		opacity: 0;
+	}
+	45%,
+	85% {
+		transform: none;
+		opacity: 1;
+	}
+	100% {
+		transform: none;
+		opacity: 0;
+	}
+}
+
+@keyframes gesture-ring {
+	0%,
+	55%,
+	100% {
+		transform: none;
+	}
+	62% {
+		transform: rotate(14deg);
+	}
+	69% {
+		transform: rotate(-12deg);
+	}
+	76% {
+		transform: rotate(8deg);
+	}
+	83% {
+		transform: rotate(-4deg);
+	}
+}
+
+@keyframes gesture-beat {
+	0%,
+	40%,
+	100% {
+		transform: none;
+	}
+	12% {
+		transform: scale(1.18);
+	}
+	24% {
+		transform: scale(0.96);
+	}
+	32% {
+		transform: scale(1.1);
+	}
+}
+
+/*
+ * S17: marketing's reveal motion, shared so the member app gets the same
+ * moments (Reveal, MaskedText, PhotoUnmask in @repo/ui/components/motion).
+ * shortcut: apps/marketing/app/globals.css still carries identical copies of
+ * these rules; delete them there next time that file is touched.
+ */
+.reveal {
+	transition:
+		opacity var(--dur-reveal) var(--ease-out-editorial) var(--reveal-delay, 0ms),
+		transform var(--dur-reveal) var(--ease-out-editorial) var(--reveal-delay, 0ms);
+}
+
+.mask-word {
+	display: inline-block;
+	overflow: hidden;
+	vertical-align: top;
+	padding-bottom: 0.4em;
+	margin-bottom: -0.4em;
+	padding-inline: 0.15em;
+	margin-inline: -0.15em;
+}
+
+.mask-word > span {
+	display: inline-block;
+	transition: transform var(--dur-rise) var(--ease-out-editorial)
+		calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--step-rise));
+}
+
+.unmask-up {
+	--unmask-from: inset(100% 0 0 0);
+}
+
+.unmask-down {
+	--unmask-from: inset(0 0 100% 0);
+}
+
+.unmask-left {
+	--unmask-from: inset(0 0 0 100%);
+}
+
+/* Hidden-before-reveal only with JS and without Reduce Motion, so content is never lost. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+	.reveal:not([data-revealed]) {
+		opacity: 0;
+		transform: translate3d(0, 16px, 0);
+	}
+
+	.mask-word > span {
+		transform: translate3d(0, calc(100% + 0.5em), 0);
+	}
+
+	[data-revealed] .mask-word > span {
+		transform: none;
+	}
+
+	.ch-title .mask-word {
+		overflow: visible;
+	}
+
+	.ch-title .mask-word > span {
+		animation: ch-word var(--dur-reveal) var(--ease-out-editorial)
+			calc(var(--reveal-delay, 0ms) + var(--i, 0) * var(--step-rise)) both;
+	}
+
+	.ch-rise {
+		animation: ch-rise var(--dur-reveal) var(--ease-out-editorial)
+			calc(var(--reveal-delay, 0ms) + var(--n, 0) * var(--step-rise)) both;
+	}
+
+	.unmask-now {
+		animation: unmask var(--dur-rise) var(--ease-out-editorial) both;
+	}
+}
+
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.unmask:not(.unmask-now) {
+			animation: unmask linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 60%;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal,
+	.mask-word > span {
+		transition: none;
+	}
+}
+
+@keyframes ch-word {
+	from {
+		transform: translate3d(0, 0.35em, 0);
+	}
+	to {
+		transform: none;
+	}
+}
+
+@keyframes ch-rise {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 40px, 0);
+	}
+}
+
+@keyframes unmask {
+	from {
+		clip-path: var(--unmask-from);
+	}
+}
