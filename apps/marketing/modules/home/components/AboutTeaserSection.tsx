@@ -17,9 +17,6 @@ export async function AboutTeaserSection() {
 
 	return (
 		<section className="gap-8 py-24 md:py-32 container flex flex-col">
-			<Reveal>
-				<span className="type-label text-plum">{t("eyebrow")}</span>
-			</Reveal>
 			{/* Each word fills ink-muted to ink as it scrolls through (CSS view timeline, static ink elsewhere). */}
 			<p className="max-w-5xl text-ink font-display text-[clamp(2rem,5.4vw,4.75rem)] leading-[1.08] tracking-[-0.015em]">
 				{statement

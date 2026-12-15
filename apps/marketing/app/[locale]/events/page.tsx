@@ -32,7 +32,6 @@ export default async function EventsListPage(props: { params: Promise<{ locale: 
 		<div data-nav-tone="light" className="under-nav bg-page">
 			<div className="gap-10 pb-14 md:pb-[56px] container flex flex-col">
 				<div className="max-w-3xl gap-3 flex flex-col">
-					<span className="type-label text-ink-variant">{t("eyebrow")}</span>
 					<h1 className="type-display-xl text-balance">{t("title")}</h1>
 					<p className="text-lg text-ink-variant leading-relaxed">{t("description")}</p>
 				</div>

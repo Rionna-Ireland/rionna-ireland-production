@@ -7,12 +7,10 @@ import type { JoinCta } from "@shared/lib/join-url";
 import { ArrowRightIcon } from "lucide-react";
 
 export function Close({
-	eyebrow,
 	title,
 	ctaLabel,
 	joinCta,
 }: {
-	eyebrow: string;
 	title: string;
 	ctaLabel: string;
 	joinCta: JoinCta;
@@ -32,9 +30,6 @@ export function Close({
 				className="relative"
 			/>
 			<div className="gap-8 py-20 md:py-28 relative container flex flex-col items-start">
-				<Reveal>
-					<span className="type-label text-lilac">{eyebrow}</span>
-				</Reveal>
 				<MaskedText
 					as="h2"
 					text={title}

@@ -32,9 +32,6 @@ export async function FinalCtaSection() {
 			/>
 			<div className="gap-10 py-20 md:py-28 md:grid-cols-[1.5fr_1fr] md:items-end relative container grid">
 				<div className="gap-5 flex flex-col">
-					<Reveal>
-						<span className="type-label text-lilac">{t("eyebrow")}</span>
-					</Reveal>
 					<MaskedText
 						as="h2"
 						text={t("title")}

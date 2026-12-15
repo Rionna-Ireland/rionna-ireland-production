@@ -81,9 +81,6 @@ export default async function AppPage(props: { params: Promise<{ locale: string 
 				/>
 				<div className="gap-12 pt-36 pb-16 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:pb-24 relative container grid">
 					<div className="gap-6 flex flex-col items-start">
-						<Reveal immediate>
-							<span className="type-label text-lilac">{t("hero.eyebrow")}</span>
-						</Reveal>
 						<MaskedText
 							immediate
 							as="h1"
@@ -122,9 +119,6 @@ export default async function AppPage(props: { params: Promise<{ locale: string 
 					className="relative"
 				/>
 				<div className="gap-10 py-20 md:py-28 relative container flex flex-col items-start">
-					<Reveal>
-						<span className="type-label text-lilac">{t("closing.eyebrow")}</span>
-					</Reveal>
 					<MaskedText
 						as="h2"
 						text={t("closing.title")}

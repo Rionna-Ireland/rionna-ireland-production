@@ -7,8 +7,8 @@ import { MembershipFaq } from "@shared/components/MembershipFaq";
 import { InViewStage } from "@shared/components/motion/InViewStage";
 import { MaskedText } from "@shared/components/motion/MaskedText";
 import { Reveal } from "@shared/components/motion/Reveal";
-import { SectionLabel } from "@shared/components/motion/SectionLabel";
 import { v2Button } from "@shared/components/ui/v2";
+import { annualSaving } from "@shared/lib/annual-saving";
 import { getSiteJoinCta, getWebsiteContent } from "@shared/lib/website";
 import { ArrowRightIcon } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -49,6 +49,9 @@ export default async function MembershipPage(props: { params: Promise<{ locale: 
 		getWebsiteContent(),
 	]);
 	const { membership } = content;
+	const monthlyPrice = membership.price ?? t("plan.price");
+	const annualPrice = membership.annualPrice ?? t("plan.annualPrice");
+	const saving = annualPrice ? annualSaving(monthlyPrice, annualPrice) : null;
 
 	const inclusions = pickItems(membership.inclusions, () =>
 		FEATURE_KEYS.map((key) => t(`plan.features.${key}`)),
@@ -79,9 +82,6 @@ export default async function MembershipPage(props: { params: Promise<{ locale: 
 					className="lg:hidden bottom-0 inset-x-0 absolute opacity-70"
 				/>
 				<div className="gap-6 pt-40 pb-28 lg:pb-32 relative container flex flex-col items-start">
-					<Reveal immediate>
-						<SectionLabel index={1} label={t("eyebrow")} className="text-lilac" />
-					</Reveal>
 					<MaskedText
 						immediate
 						as="h1"
@@ -99,7 +99,7 @@ export default async function MembershipPage(props: { params: Promise<{ locale: 
 					<div className="lg:w-5/12 lg:self-start lg:sticky lg:top-28 shrink-0">
 						<InViewStage className="ticket text-white">
 							<div className="bg-welcome-navy relative isolate overflow-hidden rounded-lg">
-								<div className="p-8 pr-24 md:p-10 md:pr-32 gap-3 relative flex flex-col">
+								<div className="p-8 md:p-10 gap-3 relative flex flex-col">
 									<PatternMosaic
 										colourway="navy"
 										columns={2}
@@ -107,16 +107,41 @@ export default async function MembershipPage(props: { params: Promise<{ locale: 
 										trigger="view"
 										className="inset-y-0 right-0 w-20 md:w-28 absolute -z-10 opacity-20"
 									/>
-									<span className="type-label text-lilac">{t("plan.title")}</span>
-									<div className="gap-3 flex flex-wrap items-baseline">
-										<span className="font-display text-[clamp(4rem,8vw,6rem)] leading-none">
-											{membership.price ?? t("plan.price")}
-										</span>
-										<span className="type-label text-white/70">
-											{membership.interval ?? t("plan.interval")}
-										</span>
-									</div>
-									<p className="type-label text-white/60">
+									<h2 className="text-2xl font-display">{t("plan.title")}</h2>
+									<dl
+										className={`mt-3 border-white/15 divide-white/15 grid divide-x rounded-md border ${annualPrice ? "grid-cols-2" : ""}`}
+									>
+										<div className="gap-1 p-4 md:p-5 flex flex-col">
+											<dt className="text-sm text-white/70">
+												{t("plan.monthly")}
+											</dt>
+											<dd className="font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-none">
+												{monthlyPrice}
+											</dd>
+											<dd className="text-sm text-white/70">
+												{membership.interval ?? t("plan.interval")}
+											</dd>
+										</div>
+										{annualPrice && (
+											<div className="gap-1 p-4 md:p-5 flex flex-col">
+												<dt className="text-sm text-white/70">
+													{t("plan.yearly")}
+												</dt>
+												<dd className="font-display text-[clamp(2.25rem,4vw,3.25rem)] leading-none">
+													{annualPrice}
+												</dd>
+												<dd className="text-sm text-white/70">
+													{t("plan.perYear")}
+												</dd>
+												{saving && (
+													<dd className="mt-2 bg-lilac px-2 py-0.5 text-xs font-medium text-plum self-start rounded-full">
+														{t("plan.save", { amount: saving })}
+													</dd>
+												)}
+											</div>
+										)}
+									</dl>
+									<p className="text-sm text-white/60">
 										{membership.note ?? t("plan.priceNote")}
 									</p>
 								</div>

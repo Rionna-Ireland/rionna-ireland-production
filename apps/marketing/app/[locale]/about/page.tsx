@@ -55,44 +55,31 @@ export default async function AboutPage(props: { params: Promise<{ locale: strin
 			<ChapterRail chapters={railChapters} />
 			{story && (
 				<Opener
-					label={label(story.id)}
-					index={story.index}
 					title={about.storyTitle ?? t("title")}
 					intro={t("intro")}
 					photoUrl={about.photoUrl}
 				/>
 			)}
-			{why && <StoryBeats text={aboutText} label={label(why.id)} index={why.index} />}
+			{why && <StoryBeats text={aboutText} label={label(why.id)} />}
 			{club_ && (
 				<GrowPhoto
-					label={label(club_.id)}
-					index={club_.index}
 					caption={t("caption")}
 					photoUrl={about.photoUrl}
 					videoUrl={about.videoUrl}
 				/>
 			)}
-			{people && (
-				<People founders={about.founders} label={label(people.id)} index={people.index} />
-			)}
+			{people && <People founders={about.founders} label={label(people.id)} />}
 			{believe && (
 				<Values
 					label={label(believe.id)}
-					index={believe.index}
 					cards={VALUE_KEYS.map((key) => ({
 						key,
-						eyebrow: t(`values.${key}.eyebrow`),
 						title: t(`values.${key}.title`),
 						description: t(`values.${key}.description`),
 					}))}
 				/>
 			)}
-			<Close
-				eyebrow={t("close.eyebrow")}
-				title={t("close.title")}
-				ctaLabel={t("cta")}
-				joinCta={joinCta}
-			/>
+			<Close title={t("close.title")} ctaLabel={t("cta")} joinCta={joinCta} />
 		</div>
 	);
 }

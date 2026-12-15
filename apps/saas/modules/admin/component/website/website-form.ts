@@ -31,6 +31,7 @@ export type WebsiteFormValues = {
 	membership: {
 		price: string;
 		interval: string;
+		annualPrice: string;
 		note: string;
 		inclusions: string[];
 		faq: { question: string; answer: string }[];
@@ -83,14 +84,16 @@ export function toWebsitePayload(v: WebsiteFormValues): OrganizationWebsiteMetad
 		}))
 		.filter((f) => f.name);
 
-	const { price, interval, note } = pick({
+	const { price, interval, annualPrice, note } = pick({
 		price: v.membership.price,
 		interval: v.membership.interval,
+		annualPrice: v.membership.annualPrice,
 		note: v.membership.note,
 	}) as Record<string, string | undefined>;
 	const membership = nonEmpty({
 		...(price && { price }),
 		...(interval && { interval }),
+		...(annualPrice && { annualPrice }),
 		...(note && { note }),
 		...(inclusions.length && { inclusions }),
 		...(faq.length && { faq }),
@@ -129,6 +132,7 @@ export function fromWebsite(w: OrganizationWebsiteMetadata | undefined): Website
 		membership: {
 			price: w?.membership?.price ?? "",
 			interval: w?.membership?.interval ?? "",
+			annualPrice: w?.membership?.annualPrice ?? "",
 			note: w?.membership?.note ?? "",
 			inclusions: w?.membership?.inclusions ?? [],
 			faq: w?.membership?.faq ?? [],

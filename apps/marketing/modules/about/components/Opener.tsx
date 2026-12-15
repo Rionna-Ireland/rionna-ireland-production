@@ -4,7 +4,6 @@ import { MaskedText } from "@shared/components/motion/MaskedText";
 import { PinnedStage } from "@shared/components/motion/PinnedStage";
 import { PlayWhenVisible } from "@shared/components/motion/PlayWhenVisible";
 import { Reveal } from "@shared/components/motion/Reveal";
-import { SectionLabel } from "@shared/components/motion/SectionLabel";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 
@@ -100,14 +99,10 @@ const CARDS: {
 ];
 
 export function Opener({
-	label,
-	index,
 	title,
 	intro,
 	photoUrl,
 }: {
-	label: string;
-	index: number;
 	title: string;
 	intro: string;
 	photoUrl?: string | null;
@@ -170,7 +165,6 @@ export function Opener({
 					</div>
 				))}
 				<div className="ch-headline gap-6 px-6 relative z-10 flex w-full flex-col items-center text-center">
-					<SectionLabel index={index} label={label} />
 					<MaskedText
 						as="h1"
 						text={title}

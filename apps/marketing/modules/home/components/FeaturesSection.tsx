@@ -17,9 +17,6 @@ export function FeaturesSection() {
 	return (
 		<section id="features" className="bg-cream py-20 md:py-28">
 			<div className="gap-8 container flex flex-col">
-				<Reveal>
-					<span className="type-label text-ink-variant">{t("whyJoin.eyebrow")}</span>
-				</Reveal>
 				<div className="gap-4 md:grid-cols-3 grid items-start">
 					{FEATURE_KEYS.map((key, i) => (
 						<Reveal key={key} delayMs={i * 80} className={i === 1 ? "md:mt-12" : ""}>

@@ -32,13 +32,7 @@ export async function WaitlistLanding({ source }: { source?: string }) {
 				<LogoMark className="wl-mark pointer-events-none absolute bottom-[-6%] left-[-4%] -z-10 w-[108%] text-[#3A243C]" />
 
 				<div className="px-6 pt-10 pb-10 sm:px-12 lg:px-16 xl:px-20 lg:pt-12 max-w-2xl gap-10 flex w-full flex-1 flex-col">
-					<header
-						className="wl-rise gap-4 flex items-center justify-between"
-						style={rise(0)}
-					>
-						<p className="font-mono text-[11px] tracking-[0.24em] text-muted-foreground uppercase">
-							{t("waitlist.eyebrow")}
-						</p>
+					<header className="wl-rise gap-4 flex items-center justify-end" style={rise(0)}>
 						<LogoMark className="h-7 w-auto text-[#CCA1D0]" />
 					</header>
 

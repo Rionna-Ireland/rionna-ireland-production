@@ -28,10 +28,7 @@ export default async function WaitlistUnsubscribePage(props: {
 	return (
 		<section className="theme-estate-night min-h-svh bg-background text-foreground">
 			<div className="max-w-xl px-6 py-20 md:py-28 mx-auto w-full">
-				<p className="text-xs font-mono tracking-[0.22em] text-muted-foreground uppercase">
-					{t("eyebrow")}
-				</p>
-				<h1 className="mt-6 font-medium text-5xl md:text-6xl font-display leading-[1.02] text-primary">
+				<h1 className="font-medium text-5xl md:text-6xl font-display leading-[1.02] text-primary">
 					{t("title")}
 				</h1>
 
