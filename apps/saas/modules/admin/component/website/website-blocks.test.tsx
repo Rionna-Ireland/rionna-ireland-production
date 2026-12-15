@@ -94,6 +94,7 @@ describe("caps match the server schema", () => {
 		v.membership = {
 			price: x(CAP.membershipShort),
 			interval: x(CAP.membershipShort),
+			annualPrice: x(CAP.membershipShort),
 			note: x(CAP.membershipShort),
 			inclusions: [x(CAP.inclusion)],
 			faq: [{ question: x(CAP.question), answer: x(CAP.answer) }],

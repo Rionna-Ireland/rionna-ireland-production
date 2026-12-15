@@ -7,11 +7,11 @@ export const PAGE_COPY_MAX_LENGTH = 3000;
 
 // Owned by Admin → Website (its value wins over the message), so not editable here.
 const WEBSITE_FORM_KEYS = [
-	"home.hero.eyebrow",
 	"home.hero.title",
 	"home.hero.subtitle",
 	"about.title",
 	"membership.plan.price",
+	"membership.plan.annualPrice",
 	"membership.plan.interval",
 	"membership.plan.priceNote",
 ];
@@ -23,7 +23,9 @@ const WEBSITE_FORM_PREFIXES = [
 ];
 
 export function isEditableKey(key: string): boolean {
-	return !WEBSITE_FORM_KEYS.includes(key) && !WEBSITE_FORM_PREFIXES.some((p) => key.startsWith(p));
+	return (
+		!WEBSITE_FORM_KEYS.includes(key) && !WEBSITE_FORM_PREFIXES.some((p) => key.startsWith(p))
+	);
 }
 
 export function flattenMessages(obj: unknown, prefix = ""): PageCopy {

@@ -1029,7 +1029,6 @@
 			"removeMedia": "Remove",
 			"hero": {
 				"title": "Hero",
-				"eyebrow": "Eyebrow",
 				"heading": "Title",
 				"subtitle": "Subtitle",
 				"image": "Image (JPEG, PNG or WebP, up to 10MB)",
@@ -1049,6 +1048,7 @@
 				"title": "Membership",
 				"price": "Price",
 				"interval": "Interval",
+				"annualPrice": "Yearly price",
 				"note": "Note",
 				"inclusions": "Inclusions",
 				"addInclusion": "Add inclusion",
@@ -1077,10 +1077,10 @@
 				"hint": "Has no effect while public signup is closed."
 			},
 			"placeholder": {
-				"heroEyebrow": "Lorem ipsum dolor sit amet",
 				"heroTitle": "Open the gates",
 				"heroSubtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis nostrud.",
 				"membershipPrice": "€45",
+				"membershipAnnualPrice": "€450",
 				"membershipInterval": "per month",
 				"membershipNote": "Billed monthly. Cancel any time from your account.",
 				"storyTitle": "Lorem ipsum dolor sit amet."

@@ -323,7 +323,6 @@ export function useWebsiteBlocks() {
 	const blocks = {
 		hero: (
 			<>
-				{field("hero.eyebrow", t("admin.website.hero.eyebrow"), "heroEyebrow", CAP.eyebrow)}
 				{field("hero.title", t("admin.website.hero.heading"), "heroTitle", CAP.title)}
 				{field(
 					"hero.subtitle",
@@ -438,6 +437,12 @@ export function useWebsiteBlocks() {
 					"membership.interval",
 					t("admin.website.membership.interval"),
 					"membershipInterval",
+					CAP.membershipShort,
+				)}
+				{field(
+					"membership.annualPrice",
+					t("admin.website.membership.annualPrice"),
+					"membershipAnnualPrice",
 					CAP.membershipShort,
 				)}
 				{field(

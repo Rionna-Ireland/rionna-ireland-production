@@ -1,6 +1,5 @@
 import type { Founder } from "@shared/components/FoundersSection";
 import { PinnedStage } from "@shared/components/motion/PinnedStage";
-import { SectionLabel } from "@shared/components/motion/SectionLabel";
 import Image from "next/image";
 
 const initials = (name: string) =>
@@ -11,15 +10,7 @@ const initials = (name: string) =>
 		.join("");
 
 /** Founders as a vertical-scroll-driven horizontal track (native snap row elsewhere). Caller skips it when empty. */
-export function People({
-	founders,
-	label,
-	index,
-}: {
-	founders: Founder[];
-	label: string;
-	index: number;
-}) {
+export function People({ founders, label }: { founders: Founder[]; label: string }) {
 	return (
 		<section id="people" data-chapter data-nav-tone="light" className="bg-page">
 			<PinnedStage
@@ -27,7 +18,6 @@ export function People({
 				heightSvh={100 + founders.length * 70}
 				stageClassName="gap-8 py-16 flex flex-col justify-center"
 			>
-				<SectionLabel index={index} label={label} className="container" />
 				<div className="people-view" role="region" tabIndex={0} aria-label={label}>
 					<ul className="people-track gap-5 px-6 flex w-max items-start">
 						{founders.map((f, i) => (

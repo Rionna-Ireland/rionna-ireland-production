@@ -26,6 +26,8 @@ export interface OrganizationWebsiteMetadata {
 	membership?: {
 		price?: string;
 		interval?: string;
+		/** Yearly price, shown beside the monthly one. */
+		annualPrice?: string;
 		note?: string;
 		/** Max 8. */
 		inclusions?: string[];

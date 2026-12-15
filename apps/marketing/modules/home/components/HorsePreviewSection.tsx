@@ -34,7 +34,6 @@ export async function HorsePreviewSection() {
 
 	return (
 		<section id="horses" className="scroll-mt-20 gap-6 py-20 container flex flex-col">
-			<span className="type-label text-ink-variant">{t("eyebrow")}</span>
 			<MaskedText
 				as="h2"
 				text={t("title")}

@@ -1,6 +1,5 @@
 {
 	"contact": {
-		"eyebrow": "Get in touch",
 		"title": "Say hello",
 		"hello": "Say hello.",
 		"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore. Ut enim ad minim veniam, quis nostrud exercitation.",
@@ -23,7 +22,6 @@
 		}
 	},
 	"about": {
-		"eyebrow": "About Rionna",
 		"title": "Lorem ipsum dolor sit amet.",
 		"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.",
 		"intro": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -31,17 +29,14 @@
 		"fallbackAbout": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat, duis aute irure dolor in reprehenderit.\n\nVoluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem.\n\nNemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet.",
 		"values": {
 			"openGates": {
-				"eyebrow": "Open the gates",
 				"title": "Lorem ipsum dolor.",
 				"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis."
 			},
 			"leadWithCare": {
-				"eyebrow": "Lead with care",
 				"title": "Consectetur adipiscing elit.",
 				"description": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur, excepteur sint occaecat cupidatat."
 			},
 			"findJoy": {
-				"eyebrow": "Find the joy in it",
 				"title": "Sed do eiusmod.",
 				"description": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip. Ex ea commodo consequat, duis aute irure dolor in reprehenderit."
 			}
@@ -56,7 +51,6 @@
 		},
 		"caption": "Lorem ipsum dolor sit amet, consectetur adipiscing.",
 		"close": {
-			"eyebrow": "Join us",
 			"title": "Open the gates"
 		},
 		"storyLabel": "Our story",
@@ -67,14 +61,18 @@
 		}
 	},
 	"membership": {
-		"eyebrow": "Membership",
 		"title": "Lorem ipsum dolor.",
 		"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor, ut labore et dolore magna aliqua enim.",
 		"plan": {
 			"title": "Full membership",
 			"price": "€49",
 			"interval": "per month",
-			"priceNote": "Or €450 a year, saving €138",
+			"monthly": "Monthly",
+			"yearly": "Yearly",
+			"annualPrice": "€450",
+			"perYear": "per year",
+			"save": "Save {amount}",
+			"priceNote": "Cancel any time from your account.",
 			"features": {
 				"stables": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do",
 				"liveRaceData": "Sed do eiusmod tempor incididunt ut labore et dolore magna",
@@ -132,7 +130,6 @@
 		"excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."
 	},
 	"events": {
-		"eyebrow": "Club calendar",
 		"title": "Events",
 		"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
 		"empty": "No upcoming events right now. Check back soon.",
@@ -149,7 +146,6 @@
 			"tagline": "Open the gates"
 		},
 		"hero": {
-			"eyebrow": "Lorem ipsum dolor sit amet",
 			"title": "Open the gates",
 			"subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis nostrud.",
 			"joinCta": "Become a member",
@@ -161,14 +157,12 @@
 			"signInLink": "Sign in"
 		},
 		"horses": {
-			"eyebrow": "Our stable",
 			"title": "Lorem ipsum dolor.",
 			"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.",
 			"trainerLabel": "Trained by {name}",
 			"ctaMembership": "See the full stable"
 		},
 		"features": {
-			"eyebrow": "Inside the club",
 			"title": "Lorem ipsum dolor sit.",
 			"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.",
 			"stables": {
@@ -189,19 +183,14 @@
 			}
 		},
 		"news": {
-			"eyebrow": "Latest news",
 			"title": "Lorem ipsum dolor.",
 			"viewAll": "View all"
 		},
-		"whyJoin": {
-			"eyebrow": "Why join"
-		},
+		"whyJoin": {},
 		"aboutTeaser": {
-			"eyebrow": "About Rionna",
 			"more": "More about us"
 		},
 		"finalCta": {
-			"eyebrow": "Join the club",
 			"title": "Lorem ipsum dolor sit.",
 			"description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.",
 			"cta": "Become a member"
@@ -266,7 +255,6 @@
 			"title": "Join the waitlist",
 			"description": "Rionna is a racing club for a new generation. Leave your details and we'll email you when the app launches."
 		},
-		"eyebrow": "Rionna · Coming soon",
 		"headline": "Be first <em>through the gate</em>.",
 		"body": "The Rionna app is nearly ready. Leave your details and we'll email you the day it launches.",
 		"backHome": "Back to the waitlist",
@@ -297,7 +285,6 @@
 			"meta": {
 				"title": "Unsubscribe from the waitlist"
 			},
-			"eyebrow": "Rionna · Waitlist",
 			"title": "Unsubscribe",
 			"body": "Stop receiving the Rionna launch email. You can join again any time.",
 			"confirm": "Unsubscribe",
@@ -314,7 +301,6 @@
 			"description": "The Rionna app puts your club in your pocket: horses, events, community and the paddock in one place."
 		},
 		"hero": {
-			"eyebrow": "The Rionna app",
 			"title": "Lorem ipsum dolor sit amet.",
 			"subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod."
 		},
@@ -355,7 +341,6 @@
 			"paddockCharity": "Rionna app paddock charity screen"
 		},
 		"closing": {
-			"eyebrow": "Join the club",
 			"title": "Lorem ipsum dolor sit.",
 			"cta": "Become a member"
 		}
