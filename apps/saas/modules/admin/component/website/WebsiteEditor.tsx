@@ -9,21 +9,33 @@ import { Button } from "@repo/ui/components/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@repo/ui/components/card";
 import { Input } from "@repo/ui/components/input";
 import { Label } from "@repo/ui/components/label";
+import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectLabel,
+	SelectTrigger,
+	SelectValue,
+} from "@repo/ui/components/select";
 import { Textarea } from "@repo/ui/components/textarea";
 import { toastError, toastSuccess } from "@repo/ui/components/toast";
 import { orpc } from "@shared/lib/orpc-query-utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ExternalLinkIcon, RotateCcwIcon, SearchIcon } from "lucide-react";
+import { ChevronDownIcon, ExternalLinkIcon, RotateCcwIcon, SearchIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 
 import {
+	fieldLabel,
 	groupCopy,
-	humanize,
+	isAdvancedSection,
 	layoutPage,
 	PAGES,
 	type PageId,
 	type PageSection,
+	sectionId,
+	sectionTitle,
 } from "./page-sections";
 import { useWebsiteBlocks, type WebsiteBlockId } from "./website-blocks";
 
@@ -48,6 +60,8 @@ export function WebsiteEditor() {
 	const [values, setValues] = useState<Copy>(saved);
 	const [page, setPage] = useState<PageId>("home");
 	const [query, setQuery] = useState("");
+	// Per-section open/closed once the admin has touched it; the first section of a page starts open.
+	const [opened, setOpened] = useState<Record<string, boolean>>({});
 
 	useEffect(() => setValues(saved), [saved]);
 
@@ -75,6 +89,9 @@ export function WebsiteEditor() {
 	const sections: PageSection[] = q
 		? groupCopy(keys).map((g) => ({ ...g, blocks: [] }))
 		: layoutPage(page, keys);
+	const isOpen = (id: string, i: number) => !!q || (opened[id] ?? i === 0);
+	const allOpen = sections.every((g, i) => isOpen(g.id, i));
+	const unsavedOn = (p: PageId) => unsaved.some((k) => k.startsWith(`${p}.`));
 	const editedOn = (p: PageId) =>
 		Object.keys(values).filter(
 			(k) => k.startsWith(`${p}.`) && values[k] !== marketingCopyDefaults[k],
@@ -83,6 +100,13 @@ export function WebsiteEditor() {
 	async function save() {
 		if (!organizationId) return;
 		if (broken.length > 0) {
+			// Reveal the broken fields: clear the search, go to their page, open their sections.
+			setQuery("");
+			setPage(broken[0].split(".")[0] as PageId);
+			setOpened((cur) => ({
+				...cur,
+				...Object.fromEntries(broken.map((k) => [sectionId(k), true])),
+			}));
 			toastError(t("brokenTitle"), t("brokenHint"));
 			return;
 		}
@@ -103,6 +127,11 @@ export function WebsiteEditor() {
 
 	if (!organizationId) return null;
 
+	const pageName = (id: PageId) => {
+		const n = editedOn(id);
+		return `${t(`page.${id}`)}${n > 0 ? ` (${n})` : ""}${unsavedOn(id) ? ` \u2022 ${t("unsavedBadge")}` : ""}`;
+	};
+
 	const pagePath = PAGES.find((p) => p.id === page)?.path;
 
 	return (
@@ -120,83 +149,178 @@ export function WebsiteEditor() {
 				/>
 			</div>
 
-			{!q && (
-				<div className="gap-2 flex flex-wrap" role="tablist" aria-label={t("pages")}>
-					{PAGES.map((p) => {
-						const n = editedOn(p.id);
+			<div className="gap-6 md:grid-cols-[14rem_1fr] grid grid-cols-1 items-start">
+				{!q && (
+					<>
+						<Select value={page} onValueChange={(v) => setPage(v as PageId)}>
+							<SelectTrigger className="md:hidden" aria-label={t("pages")}>
+								<SelectValue />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectGroup>
+									{PAGES.filter((p) => !("advanced" in p)).map((p) => (
+										<SelectItem key={p.id} value={p.id}>
+											{pageName(p.id)}
+										</SelectItem>
+									))}
+								</SelectGroup>
+								<SelectGroup>
+									<SelectLabel>{t("advanced")}</SelectLabel>
+									{PAGES.filter((p) => "advanced" in p).map((p) => (
+										<SelectItem key={p.id} value={p.id}>
+											{pageName(p.id)}
+										</SelectItem>
+									))}
+								</SelectGroup>
+							</SelectContent>
+						</Select>
+						<nav
+							aria-label={t("pages")}
+							className="gap-1 md:grid md:sticky md:top-4 hidden"
+						>
+							{PAGES.map((p, i) => (
+								<Fragment key={p.id}>
+									{"advanced" in p && !("advanced" in PAGES[i - 1]) && (
+										<p className="px-3 pt-4 text-xs font-medium text-muted-foreground">
+											{t("advanced")}
+										</p>
+									)}
+									<Button
+										type="button"
+										className="justify-start"
+										aria-current={page === p.id ? "page" : undefined}
+										variant={page === p.id ? "primary" : "ghost"}
+										onClick={() => setPage(p.id)}
+									>
+										{pageName(p.id)}
+									</Button>
+								</Fragment>
+							))}
+						</nav>
+					</>
+				)}
+
+				<div className={cn("gap-4 min-w-0 grid", q && "md:col-span-2")}>
+					{!q && (
+						<div className="gap-3 flex flex-wrap items-center justify-between">
+							<p className="text-sm text-muted-foreground">{t(`pageHint.${page}`)}</p>
+							<div className="gap-2 flex">
+								<Button
+									type="button"
+									variant="outline"
+									onClick={() =>
+										setOpened(
+											Object.fromEntries(
+												sections.map((g) => [g.id, !allOpen]),
+											),
+										)
+									}
+								>
+									{allOpen ? t("closeAll") : t("openAll")}
+								</Button>
+								{pagePath !== undefined && config.marketingUrl && (
+									<Button asChild variant="outline">
+										<a
+											href={`${config.marketingUrl}${pagePath}`}
+											target="_blank"
+											rel="noreferrer"
+										>
+											<ExternalLinkIcon className="size-4" /> {t("viewPage")}
+										</a>
+									</Button>
+								)}
+							</div>
+						</div>
+					)}
+
+					{q && keys.length === 0 && (
+						<p className="text-sm text-muted-foreground">{t("noResults")}</p>
+					)}
+
+					{sections.map((group, i) => {
+						const open = isOpen(group.id, i);
+						const unsavedHere = group.keys.filter((k) => unsaved.includes(k)).length;
+						const brokenHere = group.keys.some((k) => broken.includes(k));
+						const blocksDirty = group.blocks.length > 0 && website.isDirty;
+						const title = group.extra
+							? t(`sections.${group.id as "stats"}`)
+							: group.id.includes(".")
+								? sectionTitle(group.id)
+								: t("main");
 						return (
-							<Button
-								key={p.id}
-								type="button"
-								role="tab"
-								aria-selected={page === p.id}
-								variant={page === p.id ? "primary" : "outline"}
-								onClick={() => setPage(p.id)}
-							>
-								{t(`page.${p.id}`)}
-								{n > 0 && <span className="ml-1 opacity-70">({n})</span>}
-							</Button>
+							<Card key={group.id}>
+								<CardHeader className="p-0">
+									<CardTitle className="text-base">
+										<button
+											type="button"
+											className="gap-3 p-6 flex w-full items-center text-left"
+											aria-expanded={open}
+											aria-controls={`section-${group.id}`}
+											disabled={!!q}
+											onClick={() =>
+												setOpened((cur) => ({ ...cur, [group.id]: !open }))
+											}
+										>
+											<span className="mr-auto">
+												{q &&
+													`${pageName(group.id.split(".")[0] as PageId)} · `}
+												{title}
+											</span>
+											{isAdvancedSection(group.id) && (
+												<Badge status="info">{t("rarelyNeeded")}</Badge>
+											)}
+											{!open && brokenHere && (
+												<Badge status="error">{t("needsFixing")}</Badge>
+											)}
+											{!open &&
+												!brokenHere &&
+												(unsavedHere > 0 || blocksDirty) && (
+													<Badge status="warning">
+														{t("unsavedBadge")}
+													</Badge>
+												)}
+											{!q && (
+												<ChevronDownIcon
+													className={cn(
+														"size-4 shrink-0",
+														open && "rotate-180",
+													)}
+												/>
+											)}
+										</button>
+									</CardTitle>
+								</CardHeader>
+								{/* hidden, not unmounted: closed uploads and edits must survive */}
+								<CardContent
+									id={`section-${group.id}`}
+									hidden={!open}
+									className="gap-5 grid"
+								>
+									{group.blocks.map((b) => (
+										<div key={b} className="gap-4 grid">
+											{website.blocks[b as WebsiteBlockId]}
+										</div>
+									))}
+									{group.keys.map((key) => (
+										<CopyField
+											key={key}
+											id={key}
+											label={fieldLabel(key, group.id)}
+											value={values[key]}
+											original={marketingCopyDefaults[key]}
+											unsaved={values[key] !== saved[key]}
+											broken={broken.includes(key)}
+											onChange={(v) =>
+												setValues((cur) => ({ ...cur, [key]: v }))
+											}
+										/>
+									))}
+								</CardContent>
+							</Card>
 						);
 					})}
 				</div>
-			)}
-
-			{!q && (
-				<div className="gap-3 flex flex-wrap items-center justify-between">
-					<p className="text-sm text-muted-foreground">{t(`pageHint.${page}`)}</p>
-					{pagePath !== undefined && config.marketingUrl && (
-						<Button asChild variant="outline">
-							<a
-								href={`${config.marketingUrl}${pagePath}`}
-								target="_blank"
-								rel="noreferrer"
-							>
-								<ExternalLinkIcon className="size-4" /> {t("viewPage")}
-							</a>
-						</Button>
-					)}
-				</div>
-			)}
-
-			{q && keys.length === 0 && (
-				<p className="text-sm text-muted-foreground">{t("noResults")}</p>
-			)}
-
-			{sections.map((group) => (
-				<Card key={group.id}>
-					<CardHeader>
-						<CardTitle>
-							{q && `${t(`page.${group.id.split(".")[0] as PageId}`)} · `}
-							{group.extra
-								? t(`sections.${group.id as "stats"}`)
-								: group.id.endsWith(".meta")
-									? t("meta")
-									: group.id.includes(".")
-										? humanize(group.id.split(".")[1])
-										: t("main")}
-						</CardTitle>
-					</CardHeader>
-					<CardContent className="gap-5 grid">
-						{group.blocks.map((b) => (
-							<div key={b} className="gap-4 grid">
-								{website.blocks[b as WebsiteBlockId]}
-							</div>
-						))}
-						{group.keys.map((key) => (
-							<CopyField
-								key={key}
-								id={key}
-								label={humanize(key.slice(group.id.length + 1))}
-								value={values[key]}
-								original={marketingCopyDefaults[key]}
-								unsaved={values[key] !== saved[key]}
-								broken={broken.includes(key)}
-								onChange={(v) => setValues((cur) => ({ ...cur, [key]: v }))}
-							/>
-						))}
-					</CardContent>
-				</Card>
-			))}
+			</div>
 
 			<div
 				className={cn(
@@ -254,6 +378,7 @@ function CopyField({
 }) {
 	const t = useTranslations("admin.pageCopy");
 	const edited = value !== original;
+	const short = original.length <= 60 && !original.includes("\n");
 	// Same tokens copyTokens checks, but in reading order for the hint.
 	const tokens = original.match(/\{\s*\w+[^{}]*\}|<\/?[\w-]+\s*\/?>/g) ?? [];
 
@@ -278,15 +403,26 @@ function CopyField({
 					</Button>
 				)}
 			</div>
-			<Textarea
-				id={id}
-				rows={Math.min(6, Math.max(1, Math.ceil(original.length / 90)))}
-				maxLength={PAGE_COPY_MAX_LENGTH}
-				value={value}
-				aria-invalid={broken || undefined}
-				className={cn("resize-y", broken && "border-destructive")}
-				onChange={(e) => onChange(e.target.value)}
-			/>
+			{short ? (
+				<Input
+					id={id}
+					maxLength={PAGE_COPY_MAX_LENGTH}
+					value={value}
+					aria-invalid={broken || undefined}
+					className={cn(broken && "border-destructive")}
+					onChange={(e) => onChange(e.target.value)}
+				/>
+			) : (
+				<Textarea
+					id={id}
+					rows={Math.min(6, Math.max(2, Math.ceil(original.length / 70)))}
+					maxLength={PAGE_COPY_MAX_LENGTH}
+					value={value}
+					aria-invalid={broken || undefined}
+					className={cn("resize-y", broken && "border-destructive")}
+					onChange={(e) => onChange(e.target.value)}
+				/>
+			)}
 			{tokens.length > 0 && (
 				<p className={cn("text-xs", broken ? "text-destructive" : "text-muted-foreground")}>
 					{t("tokens", { tokens: [...new Set(tokens)].join("  ") })}
