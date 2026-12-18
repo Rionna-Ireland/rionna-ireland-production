@@ -7,6 +7,7 @@ export const websiteSchema = z.object({
 		.object({
 			eyebrow: text(60).optional(),
 			title: text(120).optional(),
+			smallerLine: text(120).optional(),
 			subtitle: text(280).optional(),
 			imageUrl: z.string().trim().optional(),
 			videoUrl: z.string().trim().optional(),

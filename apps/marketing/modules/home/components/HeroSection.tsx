@@ -62,7 +62,7 @@ export async function HeroSection() {
 					className="hero-rise mt-6 font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.15] text-balance"
 					style={{ "--n": 1 } as never}
 				>
-					{t("lead")}
+					{hero.smallerLine ?? t("smallerLine")}
 				</p>
 				<p
 					className="hero-rise mt-6 max-w-md text-lg text-white/80"

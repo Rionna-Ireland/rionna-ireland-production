@@ -13,6 +13,7 @@ export interface OrganizationWebsiteMetadata {
 	hero?: {
 		eyebrow?: string;
 		title?: string;
+		smallerLine?: string;
 		subtitle?: string;
 		/** mediaPublic public URL */
 		imageUrl?: string;

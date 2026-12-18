@@ -161,7 +161,7 @@
 		},
 		"hero": {
 			"title": "Be part of the movement.",
-			"lead": "A racing club for women, built around fillies and mares.",
+			"smallerLine": "A racing club for women, built around fillies and mares.",
 			"subtitle": "Opening up the world of horse racing to more women. Get closer to the horses, the people and the stories behind the sport. No experience needed. Just real access, meaningful connections, a community where you belong and a membership that gives back to charity.",
 			"joinCta": "Become a member",
 			"learnMoreCta": "Learn more",
@@ -317,7 +317,7 @@
 		},
 		"hero": {
 			"title": "All in one place.",
-			"lead": "The horses, your community and your impact.",
+			"smallerLine": "The horses, your community and your impact.",
 			"subtitle": "The Rionna app keeps you close to our fillies every week and brings you trackside, into a real community of horse lovers."
 		},
 		"badges": {
@@ -368,7 +368,7 @@
 		},
 		"closing": {
 			"title": "Follow our fillies.",
-			"lead": "Meet your community and see your impact, all from your phone.",
+			"smallerLine": "Meet your community and see your impact, all from your phone.",
 			"cta": "Become a member"
 		}
 	},

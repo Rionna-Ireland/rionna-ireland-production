@@ -325,6 +325,12 @@ export function useWebsiteBlocks() {
 			<>
 				{field("hero.title", t("admin.website.hero.heading"), "heroTitle", CAP.title)}
 				{field(
+					"hero.smallerLine",
+					t("admin.website.hero.smallerLine"),
+					"heroSmallerLine",
+					CAP.smallerLine,
+				)}
+				{field(
 					"hero.subtitle",
 					t("admin.website.hero.subtitle"),
 					"heroSubtitle",

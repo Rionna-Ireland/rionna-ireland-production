@@ -1030,6 +1030,7 @@
 			"hero": {
 				"title": "Hero",
 				"heading": "Title",
+				"smallerLine": "Smaller line under the title",
 				"subtitle": "Subtitle",
 				"image": "Image (JPEG, PNG or WebP, up to 10MB)",
 				"video": "Video (MP4, up to 25MB)"
@@ -1077,12 +1078,13 @@
 				"hint": "Has no effect while public signup is closed."
 			},
 			"placeholder": {
-				"heroTitle": "Open the gates",
-				"heroSubtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis nostrud.",
+				"heroTitle": "Be part of the movement.",
+				"heroSmallerLine": "A racing club for women, built around fillies and mares.",
+				"heroSubtitle": "Opening up the world of horse racing to more women. Get closer to the horses, the people and the stories behind the sport. No experience needed. Just real access, meaningful connections, a community where you belong and a membership that gives back to charity.",
 				"membershipPrice": "€45",
 				"membershipAnnualPrice": "€450",
 				"membershipInterval": "per month",
-				"membershipNote": "Billed monthly. Cancel any time from your account.",
+				"membershipNote": "One simple membership with no surprises",
 				"storyTitle": "Lorem ipsum dolor sit amet."
 			},
 			"moveUp": "Move up",

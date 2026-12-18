@@ -19,7 +19,11 @@ describe("normalizeWebsite", () => {
 	});
 
 	it("trims strings and drops blanks", () => {
-		expect(normalizeWebsite({ hero: { title: "   ", subtitle: " Hi " } }).hero).toEqual({
+		expect(
+			normalizeWebsite({ hero: { title: "   ", smallerLine: " Line ", subtitle: " Hi " } })
+				.hero,
+		).toEqual({
+			smallerLine: "Line",
 			subtitle: "Hi",
 		});
 	});

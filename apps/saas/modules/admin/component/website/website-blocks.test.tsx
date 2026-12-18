@@ -39,12 +39,15 @@ describe("website form helpers", () => {
 	it("submits the whole website object", () => {
 		const v = fromWebsite(undefined);
 		v.hero.title = "  Hello  ";
+		v.hero.smallerLine = " A racing club ";
 		v.stats = [
 			{ value: "340+", label: "Members" },
 			{ value: "", label: "blank" },
 		];
 		const w = toWebsitePayload(v);
 		expect(w.hero?.title).toBe("Hello");
+		expect(w.hero?.smallerLine).toBe("A racing club");
+		expect(fromWebsite(w).hero.smallerLine).toBe("A racing club");
 		expect(w.hero?.eyebrow).toBeUndefined();
 		expect(w.stats).toHaveLength(1);
 		expect(w.joinMode).toBe("signup");
@@ -86,6 +89,7 @@ describe("caps match the server schema", () => {
 		v.hero = {
 			eyebrow: x(CAP.eyebrow),
 			title: x(CAP.title),
+			smallerLine: x(CAP.smallerLine),
 			subtitle: x(CAP.subtitle),
 			imageUrl: "",
 			videoUrl: "",

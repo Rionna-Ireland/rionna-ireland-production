@@ -89,7 +89,7 @@ export default async function AppPage(props: { params: Promise<{ locale: string 
 						/>
 						<Reveal immediate delayMs={150}>
 							<p className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.15] text-balance">
-								{t("hero.lead")}
+								{t("hero.smallerLine")}
 							</p>
 						</Reveal>
 						<Reveal immediate delayMs={200}>
@@ -131,7 +131,7 @@ export default async function AppPage(props: { params: Promise<{ locale: string 
 					/>
 					<Reveal delayMs={150}>
 						<p className="max-w-2xl font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.15] text-balance">
-							{t("closing.lead")}
+							{t("closing.smallerLine")}
 						</p>
 					</Reveal>
 					<Reveal delayMs={200} className="gap-8 flex flex-wrap items-center">
