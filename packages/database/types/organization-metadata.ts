@@ -29,6 +29,9 @@ export interface OrganizationWebsiteMetadata {
 		interval?: string;
 		/** Yearly price, shown beside the monthly one. */
 		annualPrice?: string;
+		/** UK pair, shown in pounds to UK visitors. price/annualPrice stay the euro values. */
+		priceUk?: string;
+		annualPriceUk?: string;
 		note?: string;
 		/** Max 8. */
 		inclusions?: string[];

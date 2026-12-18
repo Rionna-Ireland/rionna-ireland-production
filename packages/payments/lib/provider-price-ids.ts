@@ -2,26 +2,12 @@ import { config } from "../config";
 import type { PaidPlan, PlanPrice } from "../types";
 import { findPriceByPlanId, type PlanId, type RecurringInterval } from "./plans";
 
-interface ProviderPriceMappingEntry {
-	planId: PlanId;
-	type: PlanPrice["type"];
-	interval?: RecurringInterval;
-	priceId?: string;
-}
-
-function getProviderPriceMappings(): ProviderPriceMappingEntry[] {
-	return Object.entries(config.plans).flatMap(([planId, plan]) => {
-		if (!("prices" in plan)) {
-			return [];
-		}
-
-		return (plan as PaidPlan).prices.map((price) => ({
-			planId: planId as PlanId,
-			type: price.type,
-			interval: price.type === "subscription" ? price.interval : undefined,
-			priceId: price.priceId,
-		}));
-	});
+function allPrices() {
+	return Object.entries(config.plans).flatMap(([planId, plan]) =>
+		"prices" in plan
+			? (plan as PaidPlan).prices.map((price) => ({ planId: planId as PlanId, price }))
+			: [],
+	);
 }
 
 export function getProviderPriceIdByPlanId(
@@ -29,46 +15,21 @@ export function getProviderPriceIdByPlanId(
 	selection: {
 		type: PlanPrice["type"];
 		interval?: RecurringInterval;
+		currency?: string;
 	},
 ) {
-	const price = findPriceByPlanId(planId, selection);
-
-	if (!price) {
-		return null;
-	}
-
-	return (
-		getProviderPriceMappings().find(
-			(entry) =>
-				entry.planId === planId &&
-				entry.type === selection.type &&
-				entry.interval === selection.interval,
-		)?.priceId ?? null
-	);
+	return findPriceByPlanId(planId, selection)?.priceId ?? null;
 }
 
 export function getPlanIdByProviderPriceId(priceId: string) {
-	return getProviderPriceMappings().find((entry) => entry.priceId === priceId)?.planId ?? null;
+	return getPlanPriceByProviderPriceId(priceId)?.planId ?? null;
 }
 
 export function getPlanPriceByProviderPriceId(priceId: string) {
-	const mapping = getProviderPriceMappings().find((entry) => entry.priceId === priceId);
-
-	if (!mapping) {
+	// Unset env price ids are undefined (or ""): never let them match anything.
+	if (!priceId) {
 		return null;
 	}
 
-	const price = findPriceByPlanId(mapping.planId, {
-		type: mapping.type,
-		interval: mapping.interval,
-	});
-
-	if (!price) {
-		return null;
-	}
-
-	return {
-		planId: mapping.planId,
-		price,
-	};
+	return allPrices().find((entry) => entry.price.priceId === priceId) ?? null;
 }
