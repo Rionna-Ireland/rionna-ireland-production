@@ -85,6 +85,7 @@ const FIELD_LABELS: Record<string, string> = {
 	"home.hero.membersNote": "Text before the sign in link",
 	"home.hero.signInLink": "Sign in link text",
 	"home.aboutTeaser.more": "Link text",
+	"home.finalCta.more": "Link to the full list",
 	"waitlist.form.honeypot": "Hidden spam-trap label",
 	"waitlist.unsubscribe.meta.title": "Browser tab title",
 	"membership.plan.currencyLegend": "Currency switch label",

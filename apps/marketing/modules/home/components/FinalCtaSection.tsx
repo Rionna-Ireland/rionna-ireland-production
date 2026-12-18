@@ -1,29 +1,11 @@
 import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
-import { JoinCtaLink } from "@shared/components/JoinCtaLink";
+import { MembershipCard } from "@shared/components/MembershipCard";
 import { MaskedText } from "@shared/components/motion/MaskedText";
 import { Reveal } from "@shared/components/motion/Reveal";
-import { v2Button } from "@shared/components/ui/v2";
-import { getVisitorCurrency, pickPrices } from "@shared/lib/currency";
-import { getSiteJoinCta, getWebsiteContent } from "@shared/lib/website";
-import { ArrowRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 export async function FinalCtaSection() {
-	const [t, tRoot, tPlan, { content }, joinCta, currency] = await Promise.all([
-		getTranslations("home.finalCta"),
-		getTranslations(),
-		getTranslations("membership.plan"),
-		getWebsiteContent(),
-		getSiteJoinCta(),
-		getVisitorCurrency(),
-	]);
-	const { interval, note } = content.membership;
-	const { monthly: price } = pickPrices(currency, content.membership, {
-		price: tPlan("price"),
-		annualPrice: tPlan("annualPrice"),
-		priceUk: tPlan("priceUk"),
-		annualPriceUk: tPlan("annualPriceUk"),
-	});
+	const t = await getTranslations("home.finalCta");
 
 	return (
 		<section
@@ -38,27 +20,18 @@ export async function FinalCtaSection() {
 				trigger="view"
 				className="relative"
 			/>
-			<div className="gap-10 py-20 md:py-28 md:grid-cols-[1.5fr_1fr] md:items-end relative container grid">
-				<div className="gap-5 flex flex-col">
+			<div className="gap-12 py-20 md:py-28 lg:grid-cols-[1.2fr_1fr] lg:gap-20 lg:items-center relative container grid">
+				<div className="gap-6 flex flex-col">
 					<MaskedText
 						as="h2"
 						text={t("title")}
 						className="font-display text-[clamp(2.75rem,7vw,6rem)] leading-[1.15] tracking-[-0.02em] text-balance"
 					/>
+					<Reveal delayMs={200}>
+						<p className="max-w-lg text-lg text-white/80">{t("description")}</p>
+					</Reveal>
 				</div>
-				<Reveal delayMs={200} className="gap-5 flex flex-col items-start">
-					<p className="text-lg text-lilac-light">
-						{price} {interval ?? tPlan("interval")}
-						{note ? ` · ${note}` : ""}
-					</p>
-					<JoinCtaLink
-						cta={joinCta}
-						className={`group ${v2Button({ variant: "onDark" })}`}
-					>
-						{joinCta.labelKey ? tRoot(joinCta.labelKey) : t("cta")}
-						<ArrowRightIcon className="ml-2 size-4 group-hover:translate-x-1 transition-transform duration-(--dur-hover)" />
-					</JoinCtaLink>
-				</Reveal>
+				<MembershipCard as="h3" limit={4} ctaText={t("cta")} />
 			</div>
 		</section>
 	);
