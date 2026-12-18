@@ -36,6 +36,17 @@ export const updateMemberPostDraft = adminProcedure
 			});
 		}
 
+		// S18-04: non-horse posts may carry only the Wellbeing tag.
+		if (
+			input.updateType &&
+			input.updateType !== "wellbeing" &&
+			existing.audienceType !== "horse"
+		) {
+			throw new ORPCError("BAD_REQUEST", {
+				message: "Only the Wellbeing tag can be used without a horse.",
+			});
+		}
+
 		const data: Parameters<typeof updateMemberPost>[1] = {};
 		if (input.title !== undefined) data.title = input.title;
 		if (input.updateType !== undefined) data.updateType = input.updateType;

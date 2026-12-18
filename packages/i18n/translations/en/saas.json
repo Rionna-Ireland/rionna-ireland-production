@@ -452,6 +452,8 @@
 				"postAsClub": "Rionna",
 				"notifyMembers": "Notify members",
 				"notifyMembersHint": "Send a push notification to all members.",
+				"wellbeingTag": "Tag as Wellbeing",
+				"wellbeingTagHint": "Shows under the Wellbeing filter in the app. Use for posts from the welfare lead or vets.",
 				"publish": "Post to all members",
 				"published": "Announcement posted to all members.",
 				"list": {
