@@ -24,7 +24,7 @@ import {
 	FormMessage,
 } from "@repo/ui/components/form";
 import { Input } from "@repo/ui/components/input";
-import { CURRENT_TERMS_VERSION, passwordSchema } from "@repo/utils";
+import { CURRENT_TERMS_VERSION, type MembershipCurrency, passwordSchema } from "@repo/utils";
 import { PasswordInput } from "@shared/components/PasswordInput";
 import { useQueryClient } from "@tanstack/react-query";
 import { AlertTriangleIcon, ArrowRightIcon, MailboxIcon } from "lucide-react";
@@ -56,9 +56,11 @@ function createFormSchema(termsRequiredMessage: string, over18RequiredMessage: s
 export function SignupForm({
 	prefillEmail,
 	organizationId,
+	initialCurrency = "EUR",
 }: {
 	prefillEmail?: string;
 	organizationId?: string;
+	initialCurrency?: MembershipCurrency;
 }) {
 	const t = useTranslations();
 	const router = useRouter();
@@ -74,6 +76,9 @@ export function SignupForm({
 	const [interval, setInterval] = useState<MembershipInterval>(
 		searchParams.get("interval") === "year" ? "year" : "month",
 	);
+
+	// Detected on the server (?currency= or country); the € / £ switch overrides it.
+	const [currency, setCurrency] = useState<MembershipCurrency>(initialCurrency);
 
 	const formSchema = useMemo(
 		() => createFormSchema(t("legal.termsRequired"), t("legal.over18Required")),
@@ -119,12 +124,16 @@ export function SignupForm({
 	userRef.current = user;
 	const intervalRef = useRef(interval);
 	intervalRef.current = interval;
+	const currencyRef = useRef(currency);
+	currencyRef.current = currency;
 	useEffect(() => {
 		const onPageShow = (event: PageTransitionEvent) => {
 			if (!event.persisted) return;
 			setRedirecting(false);
 			if (signedUpRef.current || userRef.current)
-				router.replace(`/subscribe?interval=${intervalRef.current}`);
+				router.replace(
+					`/subscribe?interval=${intervalRef.current}&currency=${currencyRef.current}`,
+				);
 		};
 		window.addEventListener("pageshow", onPageShow);
 		return () => window.removeEventListener("pageshow", onPageShow);
@@ -176,12 +185,12 @@ export function SignupForm({
 
 			if (organizationId) {
 				try {
-					const url = await startMembershipCheckout(organizationId, interval);
+					const url = await startMembershipCheckout(organizationId, interval, currency);
 					setRedirecting(true);
 					window.location.href = url;
 				} catch {
 					// CONFLICT / pre-launch gate / network: /subscribe shows the right notice.
-					router.push(`/subscribe?interval=${interval}`);
+					router.push(`/subscribe?interval=${interval}&currency=${currency}`);
 				}
 				return;
 			}
@@ -305,7 +314,12 @@ export function SignupForm({
 							/>
 
 							{organizationId && !invitationId && (
-								<MembershipIntervalPicker value={interval} onChange={setInterval} />
+								<MembershipIntervalPicker
+									value={interval}
+									onChange={setInterval}
+									currency={currency}
+									onCurrencyChange={setCurrency}
+								/>
 							)}
 
 							<FormField

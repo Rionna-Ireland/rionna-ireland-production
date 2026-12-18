@@ -7,7 +7,7 @@ import type { PaidPlan } from "@repo/payments/types";
 import { cn } from "@repo/ui";
 import { Button } from "@repo/ui/components/button";
 import { Tabs, TabsList, TabsTrigger } from "@repo/ui/components/tabs";
-import { useLocaleCurrency } from "@shared/hooks/locale-currency";
+import type { MembershipCurrency } from "@repo/utils";
 import { useRouter } from "@shared/hooks/router";
 import { orpc } from "@shared/lib/orpc-query-utils";
 import { useMutation } from "@tanstack/react-query";
@@ -27,16 +27,17 @@ export function PricingTable({
 	userId,
 	organizationId,
 	activePlanId,
+	currency = "EUR",
 }: {
 	className?: string;
 	userId?: string;
 	organizationId?: string;
 	activePlanId?: string;
+	currency?: MembershipCurrency;
 }) {
 	const t = useTranslations();
 	const format = useFormatter();
 	const router = useRouter();
-	const localeCurrency = useLocaleCurrency();
 	const [loading, setLoading] = useState<PlanId | false>(false);
 	const [interval, setInterval] = useState<"month" | "year">("month");
 
@@ -63,6 +64,7 @@ export function PricingTable({
 				planId,
 				type: selection.type,
 				interval: selection.interval,
+				currency,
 				organizationId,
 				redirectUrl: organizationId
 					? `${window.location.origin}/checkout-return?organizationId=${organizationId}`
@@ -126,7 +128,7 @@ export function PricingTable({
 						(price) =>
 							!hidden &&
 							(price.type === "one-time" || price.interval === interval) &&
-							price.currency === localeCurrency,
+							price.currency === currency,
 					);
 
 					if (!price && !isEnterprise) {

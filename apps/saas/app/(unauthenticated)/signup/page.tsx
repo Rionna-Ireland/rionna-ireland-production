@@ -1,5 +1,6 @@
 import { SignupForm } from "@auth/components/SignupForm";
 import { getInvitation } from "@auth/lib/server";
+import { getRequestCurrency } from "@payments/lib/request-currency";
 import { config } from "@repo/auth/config";
 import { db } from "@repo/database";
 import { hasPreviewAccessFromHeaders } from "@repo/utils";
@@ -52,5 +53,10 @@ export default async function SignupPage({
 	// Same single-club lookup as /subscribe.
 	const organizationId = (await db.organization.findFirst({ select: { id: true } }))?.id;
 
-	return <SignupForm organizationId={organizationId} />;
+	return (
+		<SignupForm
+			organizationId={organizationId}
+			initialCurrency={await getRequestCurrency(params.currency)}
+		/>
+	);
 }

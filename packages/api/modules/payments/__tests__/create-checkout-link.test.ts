@@ -20,7 +20,11 @@ const {
 	mockPurchaseFindFirst,
 	mockCreatePortalLinkFn,
 	mockLogger,
+	mockFindPrice,
+	mockGetPriceId,
 } = vi.hoisted(() => ({
+	mockFindPrice: vi.fn(),
+	mockGetPriceId: vi.fn(),
 	mockPurchaseFindFirst: vi.fn(),
 	mockCreatePortalLinkFn: vi.fn(),
 	mockLogger: { info: vi.fn(), error: vi.fn() },
@@ -51,9 +55,9 @@ vi.mock("@repo/logs", () => ({ logger: mockLogger }));
 vi.mock("@repo/payments", () => ({
 	createCheckoutLink: mockCreateCheckoutLinkFn,
 	createCustomerPortalLink: mockCreatePortalLinkFn,
-	findPriceByPlanId: vi.fn(() => ({ amount: 10 })),
+	findPriceByPlanId: mockFindPrice,
 	getCustomerIdFromEntity: vi.fn(async () => null),
-	getProviderPriceIdByPlanId: vi.fn(() => "price_1"),
+	getProviderPriceIdByPlanId: mockGetPriceId,
 }));
 
 import { createCheckoutLink } from "../procedures/create-checkout-link";
@@ -99,6 +103,8 @@ beforeEach(() => {
 	mockGetOrganizationById.mockResolvedValue({ id: ORG_ID, members: [] });
 	mockCreateCheckoutLinkFn.mockResolvedValue("https://checkout.example/1");
 	mockPurchaseFindFirst.mockResolvedValue(null);
+	mockFindPrice.mockReturnValue({ amount: 10 });
+	mockGetPriceId.mockReturnValue("price_1");
 });
 
 describe("createCheckoutLink — existing active subscription (W-10)", () => {
@@ -235,5 +241,50 @@ describe("createCheckoutLink — terms are required even for invitees while clos
 		await expect(call(createCheckoutLink, INPUT, ctx)).rejects.toMatchObject({
 			code: "PRECONDITION_FAILED",
 		});
+	});
+});
+
+describe("createCheckoutLink: currency", () => {
+	beforeEach(() => {
+		process.env.NEXT_PUBLIC_PUBLIC_SIGNUP_OPEN = "true";
+	});
+
+	it("defaults to EUR", async () => {
+		await call(createCheckoutLink, INPUT, ctx);
+		expect(mockGetPriceId).toHaveBeenCalledWith("membership", {
+			type: "subscription",
+			interval: "month",
+			currency: "EUR",
+		});
+		expect(mockFindPrice).toHaveBeenCalledWith(
+			"membership",
+			expect.objectContaining({ currency: "EUR" }),
+		);
+	});
+
+	it("picks the GBP price when asked", async () => {
+		mockGetPriceId.mockReturnValue("price_gbp");
+		await call(createCheckoutLink, { ...INPUT, currency: "GBP" as const }, ctx);
+		expect(mockGetPriceId).toHaveBeenCalledWith(
+			"membership",
+			expect.objectContaining({ currency: "GBP" }),
+		);
+		expect(mockCreateCheckoutLinkFn).toHaveBeenCalledWith(
+			expect.objectContaining({ priceId: "price_gbp" }),
+		);
+	});
+
+	it("fails loudly, without charging the other currency, when the price id is unset", async () => {
+		mockGetPriceId.mockReturnValue(null);
+		await expect(
+			call(createCheckoutLink, { ...INPUT, currency: "GBP" as const }, ctx),
+		).rejects.toMatchObject({ code: "INTERNAL_SERVER_ERROR" });
+		expect(mockCreateCheckoutLinkFn).not.toHaveBeenCalled();
+	});
+
+	it("rejects an unsupported currency", async () => {
+		await expect(
+			call(createCheckoutLink, { ...INPUT, currency: "USD" as never }, ctx),
+		).rejects.toBeDefined();
 	});
 });

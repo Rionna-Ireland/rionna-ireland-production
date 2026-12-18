@@ -22,6 +22,8 @@ export interface WebsiteContent {
 		price?: string;
 		interval?: string;
 		annualPrice?: string;
+		priceUk?: string;
+		annualPriceUk?: string;
 		note?: string;
 		inclusions: string[];
 		faq: { question: string; answer: string }[];
@@ -91,7 +93,14 @@ export function normalizeWebsite(raw: unknown): WebsiteContent {
 		featuredHorseIds: strings(w.featuredHorseIds),
 		stats: items(w.stats, ["value", "label"]),
 		membership: {
-			...pickStrings(membership, ["price", "interval", "annualPrice", "note"]),
+			...pickStrings(membership, [
+				"price",
+				"interval",
+				"annualPrice",
+				"priceUk",
+				"annualPriceUk",
+				"note",
+			]),
 			inclusions: strings(membership.inclusions),
 			faq: items(membership.faq, ["question", "answer"]),
 		},

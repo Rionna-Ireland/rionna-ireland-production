@@ -9,6 +9,7 @@ import { getStripeClient } from "@repo/payments";
  */
 export interface InvoiceLike {
 	amount_paid: number;
+	currency: string;
 	status: string | null;
 	parent?: {
 		type?: string;
@@ -22,11 +23,15 @@ export interface InvoiceLike {
  * Gross collected subscription revenue: `amount_paid` on paid invoices that belong
  * to a subscription. Refunds and Stripe fees are ignored by decision (S12-01 #2);
  * the admin override exists for the cases where that's wrong.
+ *
+ * shortcut: counts euro invoices only, so pence are never added as cents; convert GBP once S18-07 sets a rate.
  */
 export function sumPaidSubscriptionInvoices(invoices: InvoiceLike[]): number {
 	let total = 0;
 	for (const invoice of invoices) {
-		if (invoice.status !== "paid" || !invoice.parent?.subscription_details?.subscription) continue;
+		if (invoice.status !== "paid" || !invoice.parent?.subscription_details?.subscription)
+			continue;
+		if (invoice.currency.toLowerCase() !== "eur") continue;
 		total += invoice.amount_paid;
 	}
 	return total;

@@ -18,6 +18,16 @@ describe("getJoinCta (S12-09 / D39)", () => {
 		});
 	});
 
+	it("carries the visitor's currency into signup and the preview handoff", () => {
+		const open = { signupOpen: true, saasUrl: "https://app.rionna.test", wireframeMode: false };
+		expect(getJoinCta({ ...open, currency: "GBP" }).href).toBe(
+			"https://app.rionna.test/signup?currency=GBP",
+		);
+		expect(
+			getJoinCta({ ...open, signupOpen: false, previewToken: "tok", currency: "EUR" }).href,
+		).toBe("https://app.rionna.test/api/preview?token=tok&currency=EUR");
+	});
+
 	it("points at the /waitlist page when signup is closed", () => {
 		expect(
 			getJoinCta({

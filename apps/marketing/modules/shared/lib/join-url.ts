@@ -1,5 +1,5 @@
 import { config } from "@config";
-import { isPublicSignupOpen } from "@repo/utils";
+import { isPublicSignupOpen, type MembershipCurrency } from "@repo/utils";
 
 import type { JoinMode } from "./website-normalize";
 
@@ -25,7 +25,12 @@ export interface JoinCtaOptions {
 	joinMode?: JoinMode;
 	/** Client preview token: opens signup before launch, handed to SaaS `/api/preview`. */
 	previewToken?: string;
+	/** Passed to SaaS signup so it shows the same prices as the site. */
+	currency?: MembershipCurrency;
 }
+
+const suffix = (sep: "?" | "&", currency?: MembershipCurrency) =>
+	currency ? `${sep}currency=${currency}` : "";
 
 export function getJoinCta({
 	signupOpen = isPublicSignupOpen(),
@@ -33,6 +38,7 @@ export function getJoinCta({
 	wireframeMode = config.wireframeMode,
 	joinMode = "signup",
 	previewToken,
+	currency,
 }: JoinCtaOptions = {}): JoinCta {
 	if ((signupOpen || previewToken) && saasUrl && joinMode === "signup") {
 		const base = saasUrl.replace(/\/$/, "");
@@ -40,8 +46,8 @@ export function getJoinCta({
 			mode: "signup",
 			href:
 				previewToken && !signupOpen
-					? `${base}/api/preview?token=${encodeURIComponent(previewToken)}`
-					: `${base}/signup`,
+					? `${base}/api/preview?token=${encodeURIComponent(previewToken)}${suffix("&", currency)}`
+					: `${base}/signup${suffix("?", currency)}`,
 			external: true,
 			labelKey: null,
 		};

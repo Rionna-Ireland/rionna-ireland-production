@@ -23,6 +23,8 @@ export const websiteSchema = z.object({
 			price: text(40).optional(),
 			interval: text(40).optional(),
 			annualPrice: text(40).optional(),
+			priceUk: text(40).optional(),
+			annualPriceUk: text(40).optional(),
 			note: text(40).optional(),
 			inclusions: z.array(text(120)).max(8).optional(),
 			faq: z

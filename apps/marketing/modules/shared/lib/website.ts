@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 
 import { getClubHorses, getClubOrganization } from "./club";
+import { getVisitorCurrency } from "./currency";
 import { getJoinCta, type JoinCta } from "./join-url";
 import { hasPreviewAccess, PREVIEW_COOKIE } from "./preview-access";
 import { normalizeWebsite, pickFeaturedHorses } from "./website-normalize";
@@ -21,5 +22,6 @@ export const getSiteJoinCta = cache(async (): Promise<JoinCta> => {
 	return getJoinCta({
 		joinMode: normalizeWebsite((await getClubOrganization()).metadata?.website).joinMode,
 		previewToken: (await hasPreviewAccess(preview)) ? preview : undefined,
+		currency: await getVisitorCurrency(),
 	});
 });

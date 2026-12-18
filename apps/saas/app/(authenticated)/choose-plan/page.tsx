@@ -2,6 +2,7 @@ import { MembershipsClosedNotice } from "@auth/components/MembershipsClosedNotic
 import { getOrganizationList, getSession } from "@auth/lib/server";
 import { requireTermsAccepted } from "@auth/lib/terms-gate";
 import { PricingTable } from "@payments/components/PricingTable";
+import { getRequestCurrency } from "@payments/lib/request-currency";
 import { listPurchases } from "@payments/lib/server";
 import { canCheckoutBeforeLaunch } from "@repo/api/modules/payments/lib/checkout-eligibility";
 import { config as authConfig } from "@repo/auth/config";
@@ -23,7 +24,11 @@ export async function generateMetadata() {
 	};
 }
 
-export default async function ChoosePlanPage() {
+export default async function ChoosePlanPage({
+	searchParams,
+}: {
+	searchParams: Promise<{ currency?: string | string[] }>;
+}) {
 	const t = await getTranslations("choosePlan");
 	const session = await getSession();
 
@@ -70,6 +75,7 @@ export default async function ChoosePlanPage() {
 
 			<div>
 				<PricingTable
+					currency={await getRequestCurrency((await searchParams).currency)}
 					{...(organizationId
 						? {
 								organizationId,

@@ -452,6 +452,18 @@ export function useWebsiteBlocks() {
 					CAP.membershipShort,
 				)}
 				{field(
+					"membership.priceUk",
+					t("admin.website.membership.priceUk"),
+					"membershipPriceUk",
+					CAP.membershipShort,
+				)}
+				{field(
+					"membership.annualPriceUk",
+					t("admin.website.membership.annualPriceUk"),
+					"membershipAnnualPriceUk",
+					CAP.membershipShort,
+				)}
+				{field(
 					"membership.note",
 					t("admin.website.membership.note"),
 					"membershipNote",

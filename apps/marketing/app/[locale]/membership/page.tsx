@@ -1,6 +1,7 @@
 import { config } from "@config";
 import { WireframeMembership } from "@home/components/WireframeMembership";
 import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
+import { CurrencySwitch } from "@shared/components/CurrencySwitch";
 import { pickItems } from "@shared/components/faq-items";
 import { JoinCtaLink } from "@shared/components/JoinCtaLink";
 import { MembershipFaq } from "@shared/components/MembershipFaq";
@@ -9,6 +10,7 @@ import { MaskedText } from "@shared/components/motion/MaskedText";
 import { Reveal } from "@shared/components/motion/Reveal";
 import { v2Button } from "@shared/components/ui/v2";
 import { annualSaving } from "@shared/lib/annual-saving";
+import { getVisitorCurrency, pickPrices } from "@shared/lib/currency";
 import { getSiteJoinCta, getWebsiteContent } from "@shared/lib/website";
 import { ArrowRightIcon } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -52,15 +54,20 @@ export default async function MembershipPage(props: { params: Promise<{ locale: 
 		return <WireframeMembership />;
 	}
 
-	const [t, tRoot, joinCta, { content }] = await Promise.all([
+	const [t, tRoot, joinCta, { content }, currency] = await Promise.all([
 		getTranslations({ locale, namespace: "membership" }),
 		getTranslations({ locale }),
 		getSiteJoinCta(),
 		getWebsiteContent(),
+		getVisitorCurrency(),
 	]);
 	const { membership } = content;
-	const monthlyPrice = membership.price ?? t("plan.price");
-	const annualPrice = membership.annualPrice ?? t("plan.annualPrice");
+	const { monthly: monthlyPrice, yearly: annualPrice } = pickPrices(currency, membership, {
+		price: t("plan.price"),
+		annualPrice: t("plan.annualPrice"),
+		priceUk: t("plan.priceUk"),
+		annualPriceUk: t("plan.annualPriceUk"),
+	});
 	const saving = annualPrice ? annualSaving(monthlyPrice, annualPrice) : null;
 
 	const inclusions = pickItems(membership.inclusions, () =>
@@ -117,7 +124,10 @@ export default async function MembershipPage(props: { params: Promise<{ locale: 
 										trigger="view"
 										className="inset-y-0 right-0 w-20 md:w-28 absolute -z-10 opacity-20"
 									/>
-									<h2 className="text-2xl font-display">{t("plan.title")}</h2>
+									<div className="gap-3 flex items-center justify-between">
+										<h2 className="text-2xl font-display">{t("plan.title")}</h2>
+										<CurrencySwitch value={currency} />
+									</div>
 									<dl
 										className={`mt-3 border-white/15 divide-white/15 grid divide-x rounded-md border ${annualPrice ? "grid-cols-2" : ""}`}
 									>
