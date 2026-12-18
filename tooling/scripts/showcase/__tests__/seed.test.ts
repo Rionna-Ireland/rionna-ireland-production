@@ -310,3 +310,22 @@ describe("demo content rules (S18-09)", () => {
 		expect(copy).not.toMatch(/Naas Racecourse|Ardnagashel|Larchfield/);
 	});
 });
+
+describe("charity partners next to an existing programme (S18-09)", () => {
+	it("adds the partners to it, since only one programme can be current", async () => {
+		const { ctx, writes, ledger } = makeCtx({}, memoryLedger(), {
+			dbOverrides: { charityConfig: { findFirst: () => ({ id: "real-config" }) } },
+		});
+		await runSeed(ctx, options());
+
+		expect(writes.filter((w) => w.model === "charityConfig")).toHaveLength(0);
+		const partners = writes.filter((w) => w.model === "charity");
+		expect(partners.map((w) => w.args.data.charityConfigId)).toEqual(
+			CHARITY.partners.map(() => "real-config"),
+		);
+		expect((await ledger.list()).filter((e) => e.kind === "charity")).toHaveLength(
+			CHARITY.partners.length,
+		);
+		expect(WIPE_ORDER).toContain("charity");
+	});
+});

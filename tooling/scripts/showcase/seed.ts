@@ -891,6 +891,30 @@ async function seedPaddock(ctx: ShowcaseCtx, st: SeedState) {
 			}),
 		);
 	}
+	// Only one programme can be current (unique index). If a real one exists, add to it.
+	const seeded = await ctx.ledger.find("charity_config", "current");
+	const existing = seeded
+		? null
+		: await ctx.db.charityConfig.findFirst({
+				where: { organizationId: st.orgId, endedAt: null },
+				select: { id: true },
+			});
+	if (existing) {
+		for (const [i, p] of CHARITY.partners.entries()) {
+			await ensureDb(ctx, "charity", p.name, (id) =>
+				ctx.db.charity.create({
+					data: {
+						id,
+						...p,
+						charityConfigId: existing.id,
+						sortOrder: 100 + i,
+						active: true,
+					},
+				}),
+			);
+		}
+		return;
+	}
 	const charityPollKey = POLLS.find((p) => p.charity)?.key;
 	await ensureDb(ctx, "charity_config", "current", (id) =>
 		ctx.db.charityConfig.create({
@@ -902,7 +926,6 @@ async function seedPaddock(ctx: ShowcaseCtx, st: SeedState) {
 				logoUrl: CHARITY.logoUrl,
 				websiteUrl: CHARITY.websiteUrl,
 				percentage: CHARITY.percentage,
-				// Latest startDate wins as "current" if a real charity already exists.
 				startDate: at(ctx, -CHARITY.startedDaysAgo * DAY),
 				endedAt: null,
 				goalCents: CHARITY.goalCents,

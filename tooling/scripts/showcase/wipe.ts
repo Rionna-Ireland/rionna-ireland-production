@@ -80,6 +80,7 @@ export const WIPE_STEPS: WipeStep[] = [
 			}
 		},
 	},
+	{ kind: "charity", run: dbDelete((c) => c.db.charity) },
 	{ kind: "charity_config", run: dbDelete((c) => c.db.charityConfig) },
 	{ kind: "poll_vote", run: dbDelete((c) => c.db.pollVote) },
 	{ kind: "poll_option", run: dbDelete((c) => c.db.pollOption) },
