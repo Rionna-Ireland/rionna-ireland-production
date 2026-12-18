@@ -1614,7 +1614,7 @@ export const INSIDE_TRACK: InsideTrackFixture[] = [
 	{
 		key: "it-video-trainer",
 		topic: "training",
-		title: "Cormac explains: how a horse gets race-fit (video)",
+		title: "Cormac explains: getting race-fit (video)",
 		paragraphs: [
 			"Six weeks, a lot of canters and some very good hay. Cormac talks us through it.",
 		],
@@ -1636,7 +1636,7 @@ export const INSIDE_TRACK: InsideTrackFixture[] = [
 	{
 		key: "it-distances",
 		topic: "form",
-		title: "Short heads, necks and lengths: how a race is measured",
+		title: "Short heads, necks and lengths",
 		paragraphs: [
 			"When horses finish close together, the gaps are described in a set order. The smallest is a nose, then a short head, a head and a neck. After that the margins are measured in lengths, and a length is roughly the length of a horse.",
 			"Each horse's distance is given from the one in front of it, not from the winner. Winning distances of '2 1/2, 1/2' mean second was beaten two and a half lengths, and third was a further half length behind second.",
@@ -1672,7 +1672,7 @@ export const INSIDE_TRACK: InsideTrackFixture[] = [
 	{
 		key: "it-race-day",
 		topic: "raceDay",
-		title: "Race day, from the parade ring to the winning post",
+		title: "Race day, from parade ring to post",
 		paragraphs: [
 			"Before the race, the jockey weighs out, so that the weight carried matches what the racecard says. Meanwhile the horse is saddled and led around the parade ring so everyone can see it.",
 			"The jockey is given final instructions by the trainer, mounts, and the horses go down to the start.",
@@ -1696,7 +1696,7 @@ export const INSIDE_TRACK: InsideTrackFixture[] = [
 	{
 		key: "it-after-race",
 		topic: "welfare",
-		title: "How a horse is looked after once the race is run",
+		title: "After the race: how a horse is cared for",
 		paragraphs: [
 			"A race is hard work, and the care starts the moment the horse crosses the line. On course, a vet is on hand to check any horse that needs it.",
 			"The horse is walked until its breathing settles, washed down and given water. Back in the yard, the trainer or head lad checks it for any heat or swelling in the legs.",
