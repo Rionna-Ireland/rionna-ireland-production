@@ -26,6 +26,7 @@ interface HorseWellbeingCardProps {
 		vetCheckStatus: (typeof VET_STATUSES)[number] | null;
 		vetCheckedAt: Date | string | null;
 		trainingLoad: (typeof TRAINING_LOADS)[number] | null;
+		retirementPlan?: string | null;
 	} | null;
 }
 
@@ -42,12 +43,14 @@ export function HorseWellbeingCard({ horseId, wellbeing }: HorseWellbeingCardPro
 	const [vet, setVet] = useState<string>("");
 	const [checkedAt, setCheckedAt] = useState("");
 	const [load, setLoad] = useState<string>("");
+	const [plan, setPlan] = useState("");
 	const mutation = useMutation(orpc.admin.horses.updateWellbeing.mutationOptions());
 
 	useEffect(() => {
 		setVet(wellbeing?.vetCheckStatus ?? "");
 		setCheckedAt(toDateInput(wellbeing?.vetCheckedAt));
 		setLoad(wellbeing?.trainingLoad ?? "");
+		setPlan(wellbeing?.retirementPlan ?? "");
 	}, [wellbeing]);
 
 	const handleSave = async () => {
@@ -57,6 +60,7 @@ export function HorseWellbeingCard({ horseId, wellbeing }: HorseWellbeingCardPro
 				vetCheckStatus: (vet || null) as (typeof VET_STATUSES)[number] | null,
 				vetCheckedAt: checkedAt ? new Date(`${checkedAt}T00:00:00.000Z`) : null,
 				trainingLoad: (load || null) as (typeof TRAINING_LOADS)[number] | null,
+				retirementPlan: plan.trim() || null,
 			});
 			await queryClient.invalidateQueries({
 				queryKey: orpc.admin.horses.find.key({ input: { horseId } }),
@@ -111,6 +115,15 @@ export function HorseWellbeingCard({ horseId, wellbeing }: HorseWellbeingCardPro
 							</SelectContent>
 						</Select>
 					</div>
+				</div>
+				<div className="gap-1.5 flex flex-col">
+					<Label>{t("admin.horses.wellbeing.retirementPlan")}</Label>
+					<Input
+						value={plan}
+						maxLength={300}
+						onChange={(e) => setPlan(e.target.value)}
+						placeholder={t("admin.horses.wellbeing.retirementPlanPlaceholder")}
+					/>
 				</div>
 				<div>
 					<Button type="button" onClick={handleSave} loading={mutation.isPending}>

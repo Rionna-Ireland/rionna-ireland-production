@@ -299,6 +299,7 @@ export async function upsertHorseWellbeing(
 		vetCheckStatus: VetCheckStatus | null;
 		vetCheckedAt: Date | null;
 		trainingLoad: TrainingLoad | null;
+		retirementPlan: string | null;
 	},
 ) {
 	return db.horseWellbeing.upsert({

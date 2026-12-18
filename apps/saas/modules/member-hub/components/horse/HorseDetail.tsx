@@ -35,7 +35,10 @@ const LABEL = "type-label text-label";
 export function HorseDetail({ horse, organizationId, homeHref, followsEnabled }: HorseDetailProps) {
 	const t = useTranslations("app.horse");
 	const hasWellbeing =
-		!!horse.vetCheck || !!horse.trainingLoad || horse.wellbeingUpdates.length > 0;
+		!!horse.vetCheck ||
+		!!horse.trainingLoad ||
+		!!horse.retirementPlan ||
+		horse.wellbeingUpdates.length > 0;
 
 	return (
 		<div className="max-w-3xl gap-4 mx-auto flex flex-col">
@@ -172,6 +175,9 @@ export function HorseDetail({ horse, organizationId, homeHref, followsEnabled }:
 							<WellbeingRow>
 								{t("trainingLoad", { load: t(`load.${horse.trainingLoad}`) })}
 							</WellbeingRow>
+						) : null}
+						{horse.retirementPlan ? (
+							<WellbeingRow>{t("retirementPlan", { plan: horse.retirementPlan })}</WellbeingRow>
 						) : null}
 						{horse.wellbeingUpdates.map((u) => (
 							<li key={u.id}>

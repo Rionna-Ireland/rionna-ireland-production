@@ -52,6 +52,7 @@ describe("horse-detail-logic", () => {
 			updates: [],
 			vetCheck: null,
 			trainingLoad: null,
+			retirementPlan: null,
 			wellbeingUpdates: [],
 		});
 	});
@@ -106,6 +107,7 @@ describe("horse-detail-logic", () => {
 					vetCheckStatus: "ALL_CLEAR",
 					vetCheckedAt: "2026-07-01T10:00:00Z",
 					trainingLoad: "BUILDING",
+					retirementPlan: "  Retire to stud  ",
 				},
 			},
 			[
@@ -134,6 +136,7 @@ describe("horse-detail-logic", () => {
 		]);
 		expect(v.vetCheck).toEqual({ status: "ALL_CLEAR", date: "1 July" });
 		expect(v.trainingLoad).toBe("BUILDING");
+		expect(v.retirementPlan).toBe("Retire to stud");
 		expect(v.wellbeingUpdates).toEqual([{ id: "u1", title: "Sound", date: "5 July" }]);
 		expect(v.updates.map((u) => u.date)).toEqual(["5 July", "5 November 2025"]);
 	});

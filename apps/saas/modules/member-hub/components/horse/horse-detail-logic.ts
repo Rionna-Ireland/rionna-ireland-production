@@ -37,6 +37,7 @@ export interface HorseDetailSource {
 		vetCheckStatus?: VetStatus | null;
 		vetCheckedAt?: DateLike | null;
 		trainingLoad?: TrainingLoad | null;
+		retirementPlan?: string | null;
 	} | null;
 	entries?: Array<{
 		id: string;
@@ -88,6 +89,7 @@ export interface HorseDetailView {
 	}>;
 	vetCheck: { status: VetStatus; date: string | null } | null;
 	trainingLoad: TrainingLoad | null;
+	retirementPlan: string | null;
 	wellbeingUpdates: Array<{ id: string; title: string; date: string }>;
 }
 
@@ -267,6 +269,7 @@ export function buildHorseDetail(
 				}
 			: null,
 		trainingLoad: wb?.trainingLoad ?? null,
+		retirementPlan: wb?.retirementPlan?.trim() || null,
 		wellbeingUpdates: updates
 			.filter((u) => u.updateType === "wellbeing")
 			.slice(0, WELLBEING_ROW_LIMIT)

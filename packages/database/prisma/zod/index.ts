@@ -163,7 +163,7 @@ export type RaceEntryScalarFieldEnum = z.infer<typeof RaceEntryScalarFieldEnumSc
 
 // File: HorseWellbeingScalarFieldEnum.schema.ts
 
-export const HorseWellbeingScalarFieldEnumSchema = z.enum(['id', 'horseId', 'vetCheckStatus', 'vetCheckedAt', 'trainingLoad', 'createdAt', 'updatedAt'])
+export const HorseWellbeingScalarFieldEnumSchema = z.enum(['id', 'horseId', 'vetCheckStatus', 'vetCheckedAt', 'trainingLoad', 'retirementPlan', 'createdAt', 'updatedAt'])
 
 export type HorseWellbeingScalarFieldEnum = z.infer<typeof HorseWellbeingScalarFieldEnumSchema>;
 
@@ -857,6 +857,7 @@ export const HorseWellbeingSchema = z.object({
   vetCheckStatus: VetCheckStatusSchema.nullish(),
   vetCheckedAt: z.date().nullish(),
   trainingLoad: TrainingLoadSchema.nullish(),
+  retirementPlan: z.string().nullish(),
   createdAt: z.date(),
   updatedAt: z.date(),
 });

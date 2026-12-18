@@ -712,6 +712,7 @@ model HorseWellbeing {
   vetCheckStatus VetCheckStatus?
   vetCheckedAt   DateTime?
   trainingLoad   TrainingLoad?
+  retirementPlan String?         @db.VarChar(300)
   createdAt      DateTime        @default(now())
   updatedAt      DateTime        @updatedAt
 

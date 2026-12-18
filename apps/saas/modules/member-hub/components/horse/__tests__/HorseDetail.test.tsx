@@ -81,6 +81,12 @@ describe("HorseDetail", () => {
 		expect(html).toContain('id="update-u1"');
 	});
 
+	it("shows the wellbeing section for a retirement plan alone", () => {
+		const html = render({ ...empty, retirementPlan: "Retire to stud" });
+		expect(html).toContain('data-section="wellbeing"');
+		expect(html).toContain("retirementPlan");
+	});
+
 	it("hides Follow when follows are switched off", () => {
 		expect(render(empty, false)).not.toContain("<button");
 	});

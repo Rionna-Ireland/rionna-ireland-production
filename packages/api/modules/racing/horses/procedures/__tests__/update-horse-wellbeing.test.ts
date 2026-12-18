@@ -21,6 +21,7 @@ const input = {
 	vetCheckStatus: "ALL_CLEAR" as const,
 	vetCheckedAt: new Date("2026-07-10T00:00:00Z"),
 	trainingLoad: "BUILDING" as const,
+	retirementPlan: "Retire to the stud",
 };
 
 beforeEach(() => {
@@ -40,6 +41,7 @@ describe("updateHorseWellbeing", () => {
 			vetCheckStatus: "ALL_CLEAR",
 			vetCheckedAt: input.vetCheckedAt,
 			trainingLoad: "BUILDING",
+			retirementPlan: "Retire to the stud",
 		});
 	});
 
@@ -49,17 +51,26 @@ describe("updateHorseWellbeing", () => {
 		expect(mockUpsert).not.toHaveBeenCalled();
 	});
 
+	it("rejects a retirement plan over 300 characters", async () => {
+		mockGetHorseById.mockResolvedValue({ id: "h-1", organizationId: "org-1" });
+		await expect(
+			call(updateHorseWellbeing, { ...input, retirementPlan: "x".repeat(301) }, ctx),
+		).rejects.toThrow();
+		expect(mockUpsert).not.toHaveBeenCalled();
+	});
+
 	it("accepts nulls to clear fields", async () => {
 		mockGetHorseById.mockResolvedValue({ id: "h-1", organizationId: "org-1" });
 		await call(
 			updateHorseWellbeing,
-			{ horseId: "h-1", vetCheckStatus: null, vetCheckedAt: null, trainingLoad: null },
+			{ horseId: "h-1", vetCheckStatus: null, vetCheckedAt: null, trainingLoad: null, retirementPlan: null },
 			ctx,
 		);
 		expect(mockUpsert).toHaveBeenCalledWith("h-1", {
 			vetCheckStatus: null,
 			vetCheckedAt: null,
 			trainingLoad: null,
+			retirementPlan: null,
 		});
 	});
 });

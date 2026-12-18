@@ -12,7 +12,7 @@ export const updateHorseWellbeing = adminProcedure
 		tags: ["Horses"],
 		summary: "Set a horse's wellbeing",
 		description:
-			"Upserts the structured wellbeing row (vet check + training load). Pass nulls to clear a field.",
+			"Upserts the structured wellbeing row (vet check, training load, retirement plan). Pass nulls to clear a field.",
 	})
 	.input(
 		z.object({
@@ -20,6 +20,7 @@ export const updateHorseWellbeing = adminProcedure
 			vetCheckStatus: z.enum(["ALL_CLEAR", "MONITORING", "TREATMENT"]).nullable(),
 			vetCheckedAt: z.date().nullable(),
 			trainingLoad: z.enum(["RESTING", "LIGHT", "BUILDING", "FULL"]).nullable(),
+			retirementPlan: z.string().trim().max(300).nullable(),
 		}),
 	)
 	.handler(async ({ input, context }) => {
@@ -33,13 +34,14 @@ export const updateHorseWellbeing = adminProcedure
 			vetCheckStatus: input.vetCheckStatus,
 			vetCheckedAt: input.vetCheckedAt,
 			trainingLoad: input.trainingLoad,
+			retirementPlan: input.retirementPlan || null,
 		});
 		logger.info("Admin updated horse wellbeing", {
 			event: "admin_horse_wellbeing_updated",
 			actorUserId: context.user.id,
 			organizationId: horse.organizationId,
 			horseId: input.horseId,
-			changedFields: ["vetCheckStatus", "vetCheckedAt", "trainingLoad"],
+			changedFields: ["vetCheckStatus", "vetCheckedAt", "trainingLoad", "retirementPlan"],
 		});
 		return result;
 	});

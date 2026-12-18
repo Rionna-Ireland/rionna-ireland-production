@@ -719,6 +719,8 @@
 				"vetCheck": "Vet check",
 				"vetCheckedAt": "Vet checked on",
 				"trainingLoad": "Training load",
+				"retirementPlan": "Retirement plan",
+				"retirementPlanPlaceholder": "Optional, up to 300 characters. Shown on the member horse page.",
 				"vetStatuses": {
 					"ALL_CLEAR": "All clear",
 					"MONITORING": "Monitoring",
@@ -1314,6 +1316,7 @@
 				"race": "Race notes"
 			},
 			"wellbeingLabel": "Wellbeing",
+			"retirementPlan": "Retirement plan: {plan}",
 			"vetCheck": "Vet check: {status}",
 			"vetStatus": {
 				"ALL_CLEAR": "all clear",
