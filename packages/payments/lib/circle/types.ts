@@ -25,6 +25,8 @@ export interface ReactivateMemberParams {
 	email: string;
 	name: string;
 	ssoUserId: string;
+	/** Spaces to put the member back into; deactivating removed them from all. */
+	spaceIds?: string[];
 	idempotencyKey: string;
 }
 
