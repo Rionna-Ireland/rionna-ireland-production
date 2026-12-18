@@ -543,11 +543,33 @@ model CharityConfig {
   revenueSyncedAt     DateTime?
   currency            String    @default("EUR")
 
+  /// S18-08: the partners supported together. The four name/description/logo/website
+  /// columns above mirror the first active partner (older app builds, history, reports).
+  charities Charity[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([organizationId, endedAt])
   @@map("charity_config")
+}
+
+/// S18-08: one charity partner under a programme. Money stays on CharityConfig (raised together).
+model Charity {
+  id              String         @id @default(cuid())
+  charityConfigId String
+  charityConfig   CharityConfig  @relation(fields: [charityConfigId], references: [id], onDelete: Cascade)
+  name            String
+  description     String?
+  url             String?
+  logoUrl         String?
+  sortOrder       Int            @default(0)
+  active          Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([charityConfigId, active, sortOrder])
+  @@map("charity")
 }
 
 model Trainer {
