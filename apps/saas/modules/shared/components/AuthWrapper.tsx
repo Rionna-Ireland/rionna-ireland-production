@@ -5,6 +5,7 @@ import { PatternMosaic } from "@repo/ui/components/pattern/PatternMosaic";
 import { useTranslations } from "next-intl";
 import type { CSSProperties, PropsWithChildren } from "react";
 
+import { AuthSignOut } from "./AuthSignOut";
 import { LocaleSwitch } from "./LocaleSwitch";
 
 function rise(delayMs: number): CSSProperties {
@@ -45,7 +46,10 @@ export function AuthWrapper({
 								Rionna
 							</span>
 						</a>
-						<LocaleSwitch />
+						<div className="min-w-0 gap-3 flex items-center">
+							<AuthSignOut />
+							<LocaleSwitch />
+						</div>
 					</header>
 
 					<main className="wl-rise lg:my-auto" style={rise(150)}>
