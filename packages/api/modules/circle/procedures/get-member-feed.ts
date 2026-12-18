@@ -71,7 +71,7 @@ export const getMemberFeed = memberProcedure
 			// S12-02b: optional filter chips (Community tab), applied to the merged
 			// buffer inside `paginate` — before slicing, so pages stay consistent.
 			filterKind: z.enum(["poll", "story"]).optional(),
-			filterCategory: z.enum(["charity"]).optional(),
+			filterCategory: z.enum(["charity", "wellbeing"]).optional(),
 			filterSpaceIds: z
 				.preprocess(
 					(v) => (typeof v === "string" ? v.split(",").filter(Boolean) : v),
@@ -137,7 +137,33 @@ export const getMemberFeed = memberProcedure
 			spaceIds: input.filterSpaceIds,
 			charitySpaceId: orgMetadata.circle?.charitySpaceId,
 		};
-		const paginate = (merged: MemberFeedItem[]): MemberFeedResult => {
+		const paginate = async (merged: MemberFeedItem[]): Promise<MemberFeedResult> => {
+			// S18-04: the Wellbeing tag lives on our MemberPost rows, not in Circle.
+			// Only ids already in the member's buffer are looked up, so the filter can
+			// only narrow what they see. A failed lookup fails closed.
+			if (filter.category === "wellbeing") {
+				try {
+					const rows = await db.memberPost.findMany({
+						where: {
+							organizationId: input.organizationId,
+							updateType: "wellbeing",
+							status: "published",
+							circlePostId: { in: merged.map((item) => item.id) },
+						},
+						select: { circlePostId: true },
+					});
+					filter.wellbeingPostIds = new Set(
+						rows.map((r) => r.circlePostId).filter((id): id is string => Boolean(id)),
+					);
+				} catch (error) {
+					logger.warn("[MemberFeed] wellbeing tag lookup failed", {
+						organizationId: input.organizationId,
+						userId: user.id,
+						error: String(error),
+					});
+					return fail();
+				}
+			}
 			const visible = applyFeedFilter(merged, filter);
 			const start = (input.page - 1) * input.perPage;
 			return {

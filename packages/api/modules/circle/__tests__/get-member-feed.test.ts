@@ -15,6 +15,7 @@ const {
 	mockGetVisiblePolls,
 	mockBuildPollCards,
 	mockGetStoryFeedItems,
+	mockMemberPostFindMany,
 } = vi.hoisted(() => ({
 	mockGetSession: vi.fn(),
 	mockOrgFindUnique: vi.fn(),
@@ -29,6 +30,7 @@ const {
 	mockGetVisiblePolls: vi.fn(async (): Promise<unknown[]> => []),
 	mockBuildPollCards: vi.fn(async (): Promise<unknown[]> => []),
 	mockGetStoryFeedItems: vi.fn(async (): Promise<unknown[]> => []),
+	mockMemberPostFindMany: vi.fn(),
 }));
 
 vi.mock("@repo/auth", () => ({
@@ -40,6 +42,7 @@ vi.mock("@repo/database", () => ({
 		organization: { findUnique: mockOrgFindUnique },
 		member: { findFirst: mockMemberFindFirst },
 		horse: { findMany: mockHorseFindMany, findFirst: mockHorseFindFirst },
+		memberPost: { findMany: mockMemberPostFindMany },
 	},
 	parseOrgMetadata: mockParseOrgMetadata,
 	getVisiblePolls: mockGetVisiblePolls,
@@ -1150,5 +1153,59 @@ describe("getMemberFeed (total per-space failure — Kimi M1)", () => {
 			ctx,
 		);
 		expect(res).toMatchObject({ ok: true, items: [] });
+	});
+});
+
+describe("getMemberFeed (S18-04 Wellbeing category)", () => {
+	const input = { organizationId: ORG_ID, page: 1, perPage: 15, filterCategory: "wellbeing" } as const;
+	beforeEach(() => {
+		vi.clearAllMocks();
+		clearMemberFeedCache();
+		mockGetVisiblePolls.mockResolvedValue([]);
+		mockBuildPollCards.mockResolvedValue([]);
+		mockGetStoryFeedItems.mockResolvedValue([]);
+		mockHorseFindFirst.mockResolvedValue(null);
+		mockGetSession.mockResolvedValue({ user: USER, session: SESSION });
+		mockOrgFindUnique.mockResolvedValue({ id: ORG_ID, slug: "rionna", metadata: null });
+		mockMemberFindFirst.mockResolvedValue({ circleMemberId: "82236270" });
+		mockGetMemberToken.mockResolvedValue({ ok: true, data: { accessToken: "jwt" } });
+		mockHorseFindMany.mockResolvedValue([]);
+		mockGetFollowedHorseIds.mockResolvedValue(new Set());
+		vi.stubGlobal("fetch", routeFetch());
+	});
+
+	it("category alone returns only tagged posts, including a non-horse post", async () => {
+		mockMemberPostFindMany.mockResolvedValue([{ circlePostId: "2" }]);
+		const res = await call(getMemberFeed, input, ctx);
+		expect(res.items.map((i) => i.id)).toEqual(["2"]);
+		expect(mockMemberPostFindMany).toHaveBeenCalledWith(
+			expect.objectContaining({
+				where: expect.objectContaining({
+					organizationId: ORG_ID,
+					updateType: "wellbeing",
+					status: "published",
+				}),
+			}),
+		);
+	});
+
+	it("keeps a tagged post hidden when its invite-only horse is not followed", async () => {
+		mockHorseFindMany.mockResolvedValue([{ id: "horse-1", circleSpaceId: "9", inviteOnly: true }]);
+		mockMemberPostFindMany.mockResolvedValue([{ circlePostId: "1" }]);
+		const res = await call(getMemberFeed, input, ctx);
+		expect(res.items).toEqual([]);
+	});
+
+	it("keeps a tagged post hidden when its open horse is unfollowed", async () => {
+		mockHorseFindMany.mockResolvedValue([{ id: "horse-1", circleSpaceId: "9", inviteOnly: false }]);
+		mockMemberPostFindMany.mockResolvedValue([{ circlePostId: "1" }]);
+		const res = await call(getMemberFeed, input, ctx);
+		expect(res.items).toEqual([]);
+	});
+
+	it("fails closed when the tag lookup throws", async () => {
+		mockMemberPostFindMany.mockRejectedValue(new Error("db down"));
+		const res = await call(getMemberFeed, input, ctx);
+		expect(res).toMatchObject({ ok: false, items: [] });
 	});
 });

@@ -7,7 +7,7 @@ import type { FeedChip, MemberSpace } from "./types";
 /**
  * Derive the Community tab's filter chips from a member's Circle spaces
  * (S12-02b). Order: all, horses (omitted when the member is in no horse
- * space), news, charity, polls, then one `space` chip per non-horse
+ * space), news, charity, wellbeing, polls, then one `space` chip per non-horse
  * post-type space the member is a member of, in listing order, minus
  * admin-hidden chips.
  *
@@ -44,6 +44,7 @@ export function buildFeedChips(p: {
 		chips.push({ id: "news", kind: "news", label: "News", spaceIds: [] });
 		chips.push({ id: "charity", kind: "charity", label: "Charity", spaceIds: [] });
 	}
+	chips.push({ id: "wellbeing", kind: "wellbeing", label: "Wellbeing", spaceIds: [] });
 	if (pollsEnabled) {
 		chips.push({ id: "polls", kind: "polls", label: "Polls", spaceIds: [] });
 	}

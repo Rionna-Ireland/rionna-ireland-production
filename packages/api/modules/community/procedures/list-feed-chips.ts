@@ -12,6 +12,7 @@ const FIXED_CHIPS_FOR_NON_MEMBER: ListFeedChipsResult["chips"] = [
 	{ id: "all", kind: "all", label: "All", spaceIds: [] },
 	{ id: "news", kind: "news", label: "News", spaceIds: [] },
 	{ id: "charity", kind: "charity", label: "Charity", spaceIds: [] },
+	{ id: "wellbeing", kind: "wellbeing", label: "Wellbeing", spaceIds: [] },
 	{ id: "polls", kind: "polls", label: "Polls", spaceIds: [] },
 ];
 

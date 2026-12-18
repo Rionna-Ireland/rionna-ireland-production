@@ -63,4 +63,12 @@ describe("applyFeedFilter", () => {
 			applyFeedFilter(items, { kind: "story", charitySpaceId: "9" }).map((i) => i.id),
 		).toEqual(["s1", "s2"]);
 	});
+	it("wellbeing category alone keeps only tagged posts", () =>
+		expect(
+			applyFeedFilter(ITEMS, { category: "wellbeing", wellbeingPostIds: new Set(["a", "zzz"]) }).map(
+				(i) => i.id,
+			),
+		).toEqual(["a"]));
+	it("wellbeing category with no tag set matches nothing", () =>
+		expect(applyFeedFilter(ITEMS, { category: "wellbeing" })).toEqual([]));
 });
