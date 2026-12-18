@@ -301,8 +301,8 @@
 			"description": "The Rionna app puts your club in your pocket: horses, events, community and the paddock in one place."
 		},
 		"hero": {
-			"title": "Lorem ipsum dolor sit amet.",
-			"subtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod."
+			"title": "The horses, your community and your impact, in one place.",
+			"subtitle": "The Rionna app keeps you close to our fillies every week and brings you trackside, into a real community of horse lovers."
 		},
 		"badges": {
 			"ios": "Download on the App Store",
@@ -312,23 +312,33 @@
 		"features": {
 			"stables": {
 				"label": "Stables",
-				"title": "Lorem ipsum dolor sit.",
-				"body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor."
+				"title": "Follow the fillies",
+				"body": "Training updates, photos and short videos from the yard, every week."
 			},
 			"community": {
 				"label": "Community",
-				"title": "Consectetur adipiscing elit.",
-				"body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor."
+				"title": "Race day, together",
+				"body": "Chat with other members before, during and after race day."
 			},
 			"events": {
 				"label": "Events",
-				"title": "Sed do eiusmod tempor.",
-				"body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor."
+				"title": "Be there trackside",
+				"body": "See what's coming up, book your place and meet your host."
 			},
 			"paddock": {
 				"label": "The Paddock",
-				"title": "Ut enim ad minim veniam.",
-				"body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor."
+				"title": "Know your racing",
+				"body": "Short explainers on form, training, race days and welfare."
+			},
+			"perks": {
+				"label": "Member perks",
+				"title": "Offers from our partners",
+				"body": "Your partner offers, all in one place."
+			},
+			"impact": {
+				"label": "Your impact",
+				"title": "Give back together",
+				"body": "Vote on causes and watch the running total of what we've given."
 			}
 		},
 		"screens": {
@@ -338,10 +348,10 @@
 			"events": "Rionna app events screen",
 			"communityFeed": "Rionna app community feed",
 			"paddock": "Rionna app paddock screen",
-			"paddockCharity": "Rionna app paddock charity screen"
+			"paddockCharity": "Rionna app charity screen"
 		},
 		"closing": {
-			"title": "Lorem ipsum dolor sit.",
+			"title": "Follow our fillies, meet your community and see your impact, all from your phone.",
 			"cta": "Become a member"
 		}
 	},
