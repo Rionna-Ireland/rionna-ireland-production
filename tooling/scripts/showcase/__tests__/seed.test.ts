@@ -289,13 +289,15 @@ describe("demo content rules (S18-09)", () => {
 		expect(INSIDE_TRACK.length).toBeGreaterThanOrEqual(10);
 	});
 
-	it("gives every article its own image and key, and keeps one pinned start item", () => {
+	it("gives every article its own image and key, and does not repeat the ones already live", () => {
 		const images = INSIDE_TRACK.map((a) => a.imageUrl);
 		expect(images.every(Boolean)).toBe(true);
 		expect(new Set(images).size).toBe(images.length);
 		expect(new Set(INSIDE_TRACK.map((a) => a.key)).size).toBe(INSIDE_TRACK.length);
 		expect(new Set(OFFERS.map((o) => o.key)).size).toBe(OFFERS.length);
-		expect(INSIDE_TRACK.find((a) => a.key === "it-start")?.pinned).toBe(true);
+		expect(INSIDE_TRACK.map((a) => a.key)).not.toEqual(
+			expect.arrayContaining([expect.stringMatching(/^it-(start|racecard|declared|going)$/)]),
+		);
 	});
 
 	it("covers form, training, race days and welfare at least twice each", () => {

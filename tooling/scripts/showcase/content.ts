@@ -1600,50 +1600,9 @@ export interface InsideTrackFixture {
 	videoUrl?: string;
 }
 
+// Four articles are already live in Circle (created by hand 2026-08-27) and are left out here so they are
+// not posted twice: Welcome, How to read a racecard, What does 'declared' mean, Going explained.
 export const INSIDE_TRACK: InsideTrackFixture[] = [
-	{
-		key: "it-start",
-		pinned: true,
-		title: "Start here: welcome to the Inside Track",
-		paragraphs: [
-			"This is your home for everything educational at Rionna: short explainers, videos and guides that make racing make sense.",
-			"Start with the pinned pieces, then check back every week for something new.",
-		],
-		imageUrl: IMAGES.greenFields,
-	},
-	{
-		key: "it-racecard",
-		pinned: true,
-		topic: "form",
-		title: "How to read a racecard",
-		paragraphs: [
-			"A racecard packs a lot into a small space: the horse's number, its recent form, the weight it carries, the trainer and jockey.",
-			"Form figures read left to right with the most recent run last, so '3212' means the horse finished second last time out. F is a fall, P is pulled up, U is unseated.",
-			"Next time one of our horses is declared, open the racecard and see how much of it you can decode.",
-		],
-		imageUrl: IMAGES.jockey,
-	},
-	{
-		key: "it-declared",
-		pinned: true,
-		topic: "raceDay",
-		title: "What does 'declared' actually mean?",
-		paragraphs: [
-			"Entering and declaring are two different steps. An entry says a horse might run; trainers enter several races to keep their options open.",
-			"A declaration is the commitment, made 24 to 48 hours before the race: the horse is running, and it gets a number and a jockey.",
-		],
-		imageUrl: IMAGES.raceStart,
-	},
-	{
-		key: "it-going",
-		topic: "raceDay",
-		title: "Going explained: from firm to heavy",
-		paragraphs: [
-			"The 'going' describes the ground: firm, good to firm, good, good to soft, soft and heavy. It is measured with a GoingStick and reported before each meeting.",
-			"Some horses love fast ground, others need cut in it. Trainers often wait for the right going before they declare.",
-		],
-		imageUrl: IMAGES.raceClose,
-	},
 	{
 		key: "it-video-day",
 		topic: "training",
