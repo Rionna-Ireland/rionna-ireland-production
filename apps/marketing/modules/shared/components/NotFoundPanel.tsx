@@ -86,7 +86,7 @@ export function NotFoundPanel({
 				as="h1"
 				immediate
 				text={title}
-				className="mt-3 font-medium font-display text-[clamp(3.5rem,10vw,8rem)] leading-[0.95] text-balance"
+				className="mt-3 font-medium font-display text-[clamp(3.5rem,10vw,8rem)] leading-[1.15] text-balance"
 			/>
 			<Reveal immediate delayMs={500} className="mt-10">
 				<LocaleLink href="/" className={v2Button({ variant: "ghostOnDark" })}>

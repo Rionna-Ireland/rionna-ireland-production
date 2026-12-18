@@ -34,7 +34,15 @@ const FEATURE_KEYS = [
 	"experiences",
 ] as const;
 
-const FAQ_KEYS = ["newcomers", "ownHorse", "visits"] as const;
+const FAQ_KEYS = [
+	"newcomers",
+	"ownHorse",
+	"prizeMoney",
+	"charity",
+	"horseCare",
+	"visits",
+	"cancel",
+] as const;
 
 export default async function MembershipPage(props: { params: Promise<{ locale: string }> }) {
 	const { locale } = await props.params;
@@ -88,7 +96,7 @@ export default async function MembershipPage(props: { params: Promise<{ locale: 
 						immediate
 						as="h1"
 						text={t("title")}
-						className="font-display text-[clamp(3.25rem,8vw,7rem)] leading-[0.95] tracking-[-0.02em] text-balance"
+						className="font-display text-[clamp(3.25rem,8vw,7rem)] leading-[1.15] tracking-[-0.02em] text-balance"
 					/>
 					<Reveal immediate delayMs={200}>
 						<p className="max-w-xl text-lg text-white/80">{t("description")}</p>

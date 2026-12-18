@@ -85,8 +85,13 @@ export default async function AppPage(props: { params: Promise<{ locale: string 
 							immediate
 							as="h1"
 							text={t("hero.title")}
-							className="font-display text-[clamp(3.25rem,8vw,7rem)] leading-[0.95] tracking-[-0.02em] text-balance"
+							className="font-display text-[clamp(3.25rem,8vw,7rem)] leading-[1.15] tracking-[-0.02em] text-balance"
 						/>
+						<Reveal immediate delayMs={150}>
+							<p className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.15] text-balance">
+								{t("hero.lead")}
+							</p>
+						</Reveal>
 						<Reveal immediate delayMs={200}>
 							<p className="max-w-md text-lg text-white/80">{t("hero.subtitle")}</p>
 						</Reveal>
@@ -122,8 +127,13 @@ export default async function AppPage(props: { params: Promise<{ locale: string 
 					<MaskedText
 						as="h2"
 						text={t("closing.title")}
-						className="font-display text-[clamp(2.75rem,7vw,6rem)] leading-[0.98] tracking-[-0.02em] text-balance"
+						className="font-display text-[clamp(2.75rem,7vw,6rem)] leading-[1.15] tracking-[-0.02em] text-balance"
 					/>
+					<Reveal delayMs={150}>
+						<p className="max-w-2xl font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.15] text-balance">
+							{t("closing.lead")}
+						</p>
+					</Reveal>
 					<Reveal delayMs={200} className="gap-8 flex flex-wrap items-center">
 						<AppStoreButtons tone="dark" {...badges} />
 						<JoinCtaLink

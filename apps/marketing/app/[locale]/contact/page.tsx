@@ -48,7 +48,7 @@ export default async function ContactPage(props: { params: Promise<{ locale: str
 						as="h1"
 						immediate
 						text={t("hello")}
-						className="font-medium font-display text-[clamp(3.5rem,9vw,7rem)] leading-[0.95] text-balance"
+						className="font-medium font-display text-[clamp(3.5rem,9vw,7rem)] leading-[1.15] text-balance"
 					/>
 					<Reveal immediate delayMs={400}>
 						<p className="mt-6 text-lg text-white/70">{t("description")}</p>

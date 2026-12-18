@@ -42,7 +42,7 @@ export default async function NewsListPage(props: { params: Promise<{ locale: st
 						as="h1"
 						immediate
 						text={t("heading")}
-						className="font-display text-[clamp(4rem,12vw,9rem)] leading-[0.95] tracking-[-0.02em]"
+						className="font-display text-[clamp(4rem,12vw,9rem)] leading-[1.15] tracking-[-0.02em]"
 					/>
 					<Reveal immediate delayMs={300}>
 						<p className="max-w-xl text-lg text-ink-variant text-pretty">

@@ -96,9 +96,25 @@
 					"question": "Do I own a horse?",
 					"answer": "No. Membership gives you access and experiences. There are no cash calls, shares or financial returns."
 				},
+				"prizeMoney": {
+					"question": "What happens to prize money?",
+					"answer": "When our fillies win, 100% of our share of the prize money goes to our charity partners."
+				},
+				"charity": {
+					"question": "Where does my charity contribution go?",
+					"answer": "£5 from each membership goes directly to causes supporting women's health, education, empowerment and women's sport. Members vote in the app on how giving is shared, and we publish every euro each year."
+				},
+				"horseCare": {
+					"question": "How are the horses looked after?",
+					"answer": "Each filly has a named retirement plan, independent vets and a welfare lead on our board. You can follow her welfare record in the app."
+				},
 				"visits": {
 					"question": "Can I come to the races and the yard?",
 					"answer": "Yes. We plan race days, stable visits and socials across Ireland and the UK each year. Places depend on capacity."
+				},
+				"cancel": {
+					"question": "Can I cancel?",
+					"answer": "Annual members pay once a year. Monthly members commit to 12 months. Your cooling-off rights apply."
 				}
 			}
 		},
@@ -144,7 +160,8 @@
 			"tagline": "Open the gates"
 		},
 		"hero": {
-			"title": "Open the gates",
+			"title": "Be part of the movement.",
+			"lead": "A racing club for women, built around fillies and mares.",
 			"subtitle": "Opening up the world of horse racing to more women. Get closer to the horses, the people and the stories behind the sport. No experience needed. Just real access, meaningful connections, a community where you belong and a membership that gives back to charity.",
 			"joinCta": "Become a member",
 			"learnMoreCta": "Learn more",
@@ -299,7 +316,8 @@
 			"description": "The Rionna app puts your club in your pocket: horses, events, community and the paddock in one place."
 		},
 		"hero": {
-			"title": "The horses, your community and your impact, in one place.",
+			"title": "All in one place.",
+			"lead": "The horses, your community and your impact.",
 			"subtitle": "The Rionna app keeps you close to our fillies every week and brings you trackside, into a real community of horse lovers."
 		},
 		"badges": {
@@ -349,7 +367,8 @@
 			"paddockCharity": "Rionna app charity screen"
 		},
 		"closing": {
-			"title": "Follow our fillies, meet your community and see your impact, all from your phone.",
+			"title": "Follow our fillies.",
+			"lead": "Meet your community and see your impact, all from your phone.",
 			"cta": "Become a member"
 		}
 	},

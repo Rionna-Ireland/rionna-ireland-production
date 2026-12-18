@@ -67,7 +67,7 @@ export function FeatureScroller({ features }: { features: Feature[] }) {
 						>
 							<div className="gap-4 max-w-md flex flex-col">
 								<span className="type-label text-plum">{f.label}</span>
-								<h2 className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1] tracking-[-0.02em] text-balance">
+								<h2 className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1.15] tracking-[-0.02em] text-balance">
 									{f.title}
 								</h2>
 								<p className="text-lg text-ink-variant leading-relaxed">{f.body}</p>

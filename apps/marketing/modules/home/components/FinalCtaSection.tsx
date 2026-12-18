@@ -35,7 +35,7 @@ export async function FinalCtaSection() {
 					<MaskedText
 						as="h2"
 						text={t("title")}
-						className="font-display text-[clamp(2.75rem,7vw,6rem)] leading-[0.98] tracking-[-0.02em] text-balance"
+						className="font-display text-[clamp(2.75rem,7vw,6rem)] leading-[1.15] tracking-[-0.02em] text-balance"
 					/>
 				</div>
 				<Reveal delayMs={200} className="gap-5 flex flex-col items-start">
