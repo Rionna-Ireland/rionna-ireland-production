@@ -11,8 +11,19 @@ export interface CharityStoryTeaser {
 	publishedAt: string;
 }
 
+export interface CharityPartner {
+	id: string;
+	name: string;
+	description: string | null;
+	url: string | null;
+	logoUrl: string | null;
+}
+
 export interface CharityView {
+	/** First active partner's name; kept for older app builds. */
 	charityName: string;
+	/** Active partners in admin order; never empty (falls back to the config's own fields). */
+	charities: CharityPartner[];
 	description: string;
 	logoUrl: string | null;
 	websiteUrl: string | null;
@@ -39,6 +50,8 @@ export interface CharityConfigRecord {
 	manualOverrideCents: number | null;
 	stripeRevenueCents: number;
 	currency: string;
+	/** Rows come from the query in admin order. */
+	charities?: (CharityPartner & { active: boolean })[];
 }
 
 export function toPercentageNumber(value: PercentageLike): number {
@@ -76,8 +89,29 @@ export function toCharityView(args: {
 		percentage,
 		manualOverrideCents: config.manualOverrideCents,
 	});
+	const active = (config.charities ?? [])
+		.filter((c) => c.active)
+		.map(({ id, name, description, url, logoUrl }) => ({
+			id,
+			name,
+			description,
+			url,
+			logoUrl,
+		}));
+	const charities = active.length
+		? active
+		: [
+				{
+					id: "legacy",
+					name: config.charityName,
+					description: config.description,
+					url: config.websiteUrl,
+					logoUrl: config.logoUrl,
+				},
+			];
 	return {
-		charityName: config.charityName,
+		charityName: charities[0].name,
+		charities,
 		description: config.description,
 		logoUrl: config.logoUrl,
 		websiteUrl: config.websiteUrl,
