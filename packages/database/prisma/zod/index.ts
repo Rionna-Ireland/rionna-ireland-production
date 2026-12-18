@@ -125,6 +125,12 @@ export const CharityConfigScalarFieldEnumSchema = z.enum(['id', 'organizationId'
 
 export type CharityConfigScalarFieldEnum = z.infer<typeof CharityConfigScalarFieldEnumSchema>;
 
+// File: CharityScalarFieldEnum.schema.ts
+
+export const CharityScalarFieldEnumSchema = z.enum(['id', 'charityConfigId', 'name', 'description', 'url', 'logoUrl', 'sortOrder', 'active', 'createdAt', 'updatedAt'])
+
+export type CharityScalarFieldEnum = z.infer<typeof CharityScalarFieldEnumSchema>;
+
 // File: TrainerScalarFieldEnum.schema.ts
 
 export const TrainerScalarFieldEnumSchema = z.enum(['id', 'organizationId', 'providerEntityId', 'name', 'location', 'meta', 'userId', 'createdAt', 'updatedAt'])
@@ -733,6 +739,24 @@ export const CharityConfigSchema = z.object({
 });
 
 export type CharityConfigType = z.infer<typeof CharityConfigSchema>;
+
+
+// File: Charity.schema.ts
+
+export const CharitySchema = z.object({
+  id: z.string(),
+  charityConfigId: z.string(),
+  name: z.string(),
+  description: z.string().nullish(),
+  url: z.string().nullish(),
+  logoUrl: z.string().nullish(),
+  sortOrder: z.number().int(),
+  active: z.boolean().default(true),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+});
+
+export type CharityType = z.infer<typeof CharitySchema>;
 
 
 // File: Trainer.schema.ts

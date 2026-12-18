@@ -162,7 +162,11 @@ export function CharityPage() {
 							<TableBody>
 								{history.map((row) => (
 									<TableRow key={row.id}>
-										<TableCell>{row.charityName}</TableCell>
+										<TableCell>
+											{row.charities.length
+												? row.charities.map((c) => c.name).join(", ")
+												: row.charityName}
+										</TableCell>
 										<TableCell>
 											{new Date(row.startDate).toLocaleDateString()} –{" "}
 											{row.endedAt

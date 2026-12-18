@@ -378,7 +378,14 @@
 				"cancelChange": "Cancel"
 			},
 			"form": {
+				"partnersHelp": "Charities you support together. Members see the active ones, in this order, and one shared total. The first active charity is the headline name.",
 				"charityName": "Charity name",
+				"active": "Shown to members",
+				"moveUp": "Move up",
+				"moveDown": "Move down",
+				"addCharity": "Add a charity",
+				"removeCharity": "Remove",
+				"needOneActive": "Keep at least one charity switched on.",
 				"description": "What your membership supports",
 				"logo": "Logo",
 				"websiteUrl": "Website",

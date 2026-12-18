@@ -7,11 +7,16 @@ import { charityWriteInput, toCharityWriteData } from "./charity-input";
 
 /** Ends the current charity (history) and starts a new one (S12-01 decision 3). */
 export const changeCharity = adminProcedure
-	.route({ method: "POST", path: "/admin/charity/change", tags: ["Charity"], summary: "Change the current charity" })
+	.route({
+		method: "POST",
+		path: "/admin/charity/change",
+		tags: ["Charity"],
+		summary: "Change the current charity",
+	})
 	.input(charityWriteInput)
 	.handler(async ({ input, context }) => {
 		const { organizationId, ...rest } = input;
-		const data = toCharityWriteData(rest);
+		const { config: data, charities } = toCharityWriteData(rest);
 		const current = await getCurrentCharityConfig({ organizationId });
 
 		// End + create run in one transaction: two concurrent "change charity" calls
@@ -19,10 +24,13 @@ export const changeCharity = adminProcedure
 		// index on charity_config also backstops this at the DB level).
 		const result = await db.$transaction(async (tx) => {
 			if (current) {
-				const ended = await endCharityConfig({ organizationId, configId: current.id, endedAt: new Date() }, tx);
+				const ended = await endCharityConfig(
+					{ organizationId, configId: current.id, endedAt: new Date() },
+					tx,
+				);
 				if (!ended) return { ok: false as const, reason: "conflict" as const };
 			}
-			const config = await createCharityConfig({ organizationId, ...data }, tx);
+			const config = await createCharityConfig({ organizationId, ...data, charities }, tx);
 			return { ok: true as const, config };
 		});
 
