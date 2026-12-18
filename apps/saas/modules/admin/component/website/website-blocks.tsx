@@ -18,6 +18,7 @@ import { type FieldPath, useForm } from "react-hook-form";
 import {
 	atCap,
 	CAP,
+	changedBlocks,
 	fromWebsite,
 	MAX_FAQ,
 	MAX_FEATURED,
@@ -616,6 +617,7 @@ export function useWebsiteBlocks() {
 	return {
 		blocks,
 		isDirty,
+		changed: changedBlocks(fromWebsite(settings?.website), v),
 		saving: updateMutation.isPending,
 		save,
 		discard: () => form.reset(fromWebsite(settings?.website)),

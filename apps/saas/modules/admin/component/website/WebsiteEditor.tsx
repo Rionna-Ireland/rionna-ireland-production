@@ -36,6 +36,7 @@ import {
 	type PageSection,
 	sectionId,
 	sectionTitle,
+	startsOpen,
 } from "./page-sections";
 import { useWebsiteBlocks, type WebsiteBlockId } from "./website-blocks";
 
@@ -60,7 +61,7 @@ export function WebsiteEditor() {
 	const [values, setValues] = useState<Copy>(saved);
 	const [page, setPage] = useState<PageId>("home");
 	const [query, setQuery] = useState("");
-	// Per-section open/closed once the admin has touched it; the first section of a page starts open.
+	// Per-section open/closed once the admin has touched it; until then see startsOpen.
 	const [opened, setOpened] = useState<Record<string, boolean>>({});
 
 	useEffect(() => setValues(saved), [saved]);
@@ -89,9 +90,14 @@ export function WebsiteEditor() {
 	const sections: PageSection[] = q
 		? groupCopy(keys).map((g) => ({ ...g, blocks: [] }))
 		: layoutPage(page, keys);
-	const isOpen = (id: string, i: number) => !!q || (opened[id] ?? i === 0);
+	const isOpen = (id: string, i: number) => !!q || (opened[id] ?? startsOpen(id, i));
 	const allOpen = sections.every((g, i) => isOpen(g.id, i));
-	const unsavedOn = (p: PageId) => unsaved.some((k) => k.startsWith(`${p}.`));
+	const unsavedOn = (p: PageId) =>
+		unsaved.some((k) => k.startsWith(`${p}.`)) ||
+		layoutPage(
+			p,
+			Object.keys(marketingCopyDefaults).filter((k) => k.split(".")[0] === p),
+		).some((s) => s.blocks.some((b) => website.changed.includes(b)));
 	const editedOn = (p: PageId) =>
 		Object.keys(values).filter(
 			(k) => k.startsWith(`${p}.`) && values[k] !== marketingCopyDefaults[k],
@@ -129,7 +135,7 @@ export function WebsiteEditor() {
 
 	const pageName = (id: PageId) => {
 		const n = editedOn(id);
-		return `${t(`page.${id}`)}${n > 0 ? ` (${n})` : ""}${unsavedOn(id) ? ` \u2022 ${t("unsavedBadge")}` : ""}`;
+		return `${t(`page.${id}`)}${n > 0 ? ` (${n} ${t("edited").toLowerCase()})` : ""}${unsavedOn(id) ? ` \u2022 ${t("unsavedBadge")}` : ""}`;
 	};
 
 	const pagePath = PAGES.find((p) => p.id === page)?.path;
@@ -187,7 +193,7 @@ export function WebsiteEditor() {
 									)}
 									<Button
 										type="button"
-										className="justify-start"
+										className="min-h-9 h-auto justify-start text-left whitespace-normal"
 										aria-current={page === p.id ? "page" : undefined}
 										variant={page === p.id ? "primary" : "ghost"}
 										onClick={() => setPage(p.id)}
@@ -241,7 +247,7 @@ export function WebsiteEditor() {
 						const open = isOpen(group.id, i);
 						const unsavedHere = group.keys.filter((k) => unsaved.includes(k)).length;
 						const brokenHere = group.keys.some((k) => broken.includes(k));
-						const blocksDirty = group.blocks.length > 0 && website.isDirty;
+						const blocksDirty = group.blocks.some((b) => website.changed.includes(b));
 						const title = group.extra
 							? t(`sections.${group.id as "stats"}`)
 							: group.id.includes(".")
@@ -325,10 +331,13 @@ export function WebsiteEditor() {
 			<div
 				className={cn(
 					"bottom-0 -mx-4 px-4 py-3 sticky z-10 border-t bg-background",
-					"gap-3 flex items-center justify-end",
+					"gap-3 flex flex-wrap items-center justify-end",
 				)}
 			>
-				<span className="text-sm mr-auto text-muted-foreground" aria-live="polite">
+				<span
+					className="text-sm sm:w-auto mr-auto w-full text-muted-foreground"
+					aria-live="polite"
+				>
 					{website.isDirty
 						? t("unsavedSome")
 						: unsaved.length > 0

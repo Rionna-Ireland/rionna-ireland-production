@@ -1056,7 +1056,7 @@
 				"title": "Stats",
 				"value": "Value",
 				"label": "Label",
-				"add": "Add stat"
+				"add": "Add a number"
 			},
 			"membership": {
 				"title": "Membership",
@@ -1158,7 +1158,7 @@
 				"preview": "Password page (before launch)"
 			},
 			"pageHint": {
-				"home": "The homepage, from the intro animation down to the final call to action, including the hero photo or video, featured horses and stats.",
+				"home": "The home page, from top to bottom: main heading, photo or video, featured horses and key numbers.",
 				"about": "The About page: story photo and club video, values, chapters and the people behind the club.",
 				"membership": "The Membership page: price, what's included, the FAQ and the text around them.",
 				"appPage": "The page that shows off the app and links to the stores.",

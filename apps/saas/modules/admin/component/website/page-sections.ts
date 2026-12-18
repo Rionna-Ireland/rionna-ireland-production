@@ -25,6 +25,7 @@ export function humanize(path: string): string {
 		.toLowerCase()
 		.replace(/\bcta\b/g, "button text")
 		.replace(/\btitle\b/g, "heading")
+		.replace(/\bbody\b/g, "text")
 		.replace(/\baria\b/g, "screen reader labels");
 	return (words.charAt(0).toUpperCase() + words.slice(1)).replace(/\bfaq\b/gi, "FAQ");
 }
@@ -68,6 +69,9 @@ const FIELD_LABELS: Record<string, string> = {
 	"about.peopleLabel": "Label above the people",
 	"about.cta": "Sign-up button text",
 	"about.caption": "Photo caption",
+	"news.empty": "Message when there is no news",
+	"events.empty": "Message when there are no events",
+	"events.membersOnly": "Message on members' events",
 	"news.heading": "Page heading",
 	"news.byline": "Written by line",
 	"news.read": "Read more link",
@@ -109,6 +113,10 @@ const FIELD_LABELS: Record<string, string> = {
 	"preview.submit": "Button text",
 	"preview.error": "Message when the password is wrong",
 };
+
+/** The section a page starts with open: its first, or on Home the main heading. */
+export const startsOpen = (id: string, index: number) =>
+	id.startsWith("home.") ? id === "home.hero" : index === 0;
 
 /** Search results and sharing text, rarely needed: shown last and marked. */
 export const isAdvancedSection = (id: string) => id.endsWith(".meta") || id === "common.aria";

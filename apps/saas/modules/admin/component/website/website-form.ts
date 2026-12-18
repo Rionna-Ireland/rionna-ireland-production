@@ -1,4 +1,5 @@
 import type { OrganizationWebsiteMetadata } from "@repo/database/types";
+import { websiteCopyDefaults as SITE } from "@repo/i18n";
 
 // Caps mirror packages/api/modules/settings/procedures/website-schema.ts.
 export const MAX_FEATURED = 5;
@@ -68,7 +69,15 @@ export function moveItem<T>(list: T[], index: number, dir: -1 | 1): T[] {
 
 const clean = (s: string | undefined) => (s ?? "").trim();
 
-/** Trims, drops blank fields/items and empty sections. */
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Drops fields still showing the site's built-in text, so later copy updates reach them. */
+const withoutDefaults = <T extends Record<string, string>>(o: T, defaults: Partial<T>) =>
+	Object.fromEntries(
+		Object.entries(o).map(([k, val]) => [k, clean(val) === defaults[k] ? "" : val]),
+	) as T;
+
+/** Trims, drops blank fields/items, built-in text and empty sections. */
 export function toWebsitePayload(v: WebsiteFormValues): OrganizationWebsiteMetadata {
 	const pick = <T extends Record<string, string>>(o: T) =>
 		Object.fromEntries(
@@ -94,14 +103,11 @@ export function toWebsitePayload(v: WebsiteFormValues): OrganizationWebsiteMetad
 		}))
 		.filter((f) => f.name);
 
-	const { price, interval, annualPrice, priceUk, annualPriceUk, note } = pick({
-		price: v.membership.price,
-		interval: v.membership.interval,
-		annualPrice: v.membership.annualPrice,
-		priceUk: v.membership.priceUk,
-		annualPriceUk: v.membership.annualPriceUk,
-		note: v.membership.note,
-	}) as Record<string, string | undefined>;
+	const { inclusions: _inclusions, faq: _faq, ...plan } = v.membership;
+	const { price, interval, annualPrice, priceUk, annualPriceUk, note } = pick(
+		withoutDefaults(plan, SITE.membership as Partial<typeof plan>),
+	) as Record<string, string | undefined>;
+	const hero = pick(withoutDefaults(v.hero, SITE.hero));
 	const membership = nonEmpty({
 		...(price && { price }),
 		...(interval && { interval }),
@@ -109,12 +115,13 @@ export function toWebsitePayload(v: WebsiteFormValues): OrganizationWebsiteMetad
 		...(priceUk && { priceUk }),
 		...(annualPriceUk && { annualPriceUk }),
 		...(note && { note }),
-		...(inclusions.length && { inclusions }),
-		...(faq.length && { faq }),
+		...(inclusions.length && !same(inclusions, SITE.membership.inclusions) && { inclusions }),
+		...(faq.length && !same(faq, SITE.membership.faq) && { faq }),
 	});
 	const about = nonEmpty({
 		...pick({
-			storyTitle: v.about.storyTitle,
+			storyTitle:
+				clean(v.about.storyTitle) === SITE.about.storyTitle ? "" : v.about.storyTitle,
 			photoUrl: v.about.photoUrl,
 			videoUrl: v.about.videoUrl,
 		}),
@@ -122,7 +129,7 @@ export function toWebsitePayload(v: WebsiteFormValues): OrganizationWebsiteMetad
 	});
 
 	return {
-		...(nonEmpty(pick(v.hero)) && { hero: pick(v.hero) }),
+		...(nonEmpty(hero) && { hero }),
 		...(v.featuredHorseIds.length && { featuredHorseIds: v.featuredHorseIds }),
 		...(stats.length && { stats }),
 		...(membership && { membership }),
@@ -132,30 +139,52 @@ export function toWebsitePayload(v: WebsiteFormValues): OrganizationWebsiteMetad
 	};
 }
 
+/** The part of the form each Website editor block edits. */
+export const BLOCK_VALUES = {
+	hero: (v: WebsiteFormValues) => v.hero,
+	horses: (v: WebsiteFormValues) => v.featuredHorseIds,
+	stats: (v: WebsiteFormValues) => v.stats,
+	plan: ({ membership: { faq: _faq, ...plan } }: WebsiteFormValues) => plan,
+	faq: (v: WebsiteFormValues) => v.membership.faq,
+	aboutStory: ({ about: { founders: _founders, ...story } }: WebsiteFormValues) => story,
+	founders: (v: WebsiteFormValues) => v.about.founders,
+	share: (v: WebsiteFormValues) => v.shareImageUrl,
+	joinMode: (v: WebsiteFormValues) => v.joinMode,
+};
+
+/** Which blocks differ from what is saved. */
+export const changedBlocks = (saved: WebsiteFormValues, now: WebsiteFormValues): string[] =>
+	Object.entries(BLOCK_VALUES)
+		.filter(([, pick]) => JSON.stringify(pick(saved)) !== JSON.stringify(pick(now)))
+		.map(([id]) => id);
+
+/** Empty slots start with the text the site is really showing, so the admin edits it in place. */
 export function fromWebsite(w: OrganizationWebsiteMetadata | undefined): WebsiteFormValues {
 	return {
 		hero: {
 			eyebrow: w?.hero?.eyebrow ?? "",
-			title: w?.hero?.title ?? "",
-			smallerLine: w?.hero?.smallerLine ?? "",
-			subtitle: w?.hero?.subtitle ?? "",
+			title: w?.hero?.title || SITE.hero.title,
+			smallerLine: w?.hero?.smallerLine || SITE.hero.smallerLine,
+			subtitle: w?.hero?.subtitle || SITE.hero.subtitle,
 			imageUrl: w?.hero?.imageUrl ?? "",
 			videoUrl: w?.hero?.videoUrl ?? "",
 		},
 		featuredHorseIds: w?.featuredHorseIds ?? [],
 		stats: w?.stats ?? [],
 		membership: {
-			price: w?.membership?.price ?? "",
-			interval: w?.membership?.interval ?? "",
-			annualPrice: w?.membership?.annualPrice ?? "",
-			priceUk: w?.membership?.priceUk ?? "",
-			annualPriceUk: w?.membership?.annualPriceUk ?? "",
-			note: w?.membership?.note ?? "",
-			inclusions: w?.membership?.inclusions ?? [],
-			faq: w?.membership?.faq ?? [],
+			price: w?.membership?.price || SITE.membership.price,
+			interval: w?.membership?.interval || SITE.membership.interval,
+			annualPrice: w?.membership?.annualPrice || SITE.membership.annualPrice,
+			priceUk: w?.membership?.priceUk || SITE.membership.priceUk,
+			annualPriceUk: w?.membership?.annualPriceUk || SITE.membership.annualPriceUk,
+			note: w?.membership?.note || SITE.membership.note,
+			inclusions: w?.membership?.inclusions?.length
+				? w.membership.inclusions
+				: SITE.membership.inclusions,
+			faq: w?.membership?.faq?.length ? w.membership.faq : SITE.membership.faq,
 		},
 		about: {
-			storyTitle: w?.about?.storyTitle ?? "",
+			storyTitle: w?.about?.storyTitle || SITE.about.storyTitle,
 			photoUrl: w?.about?.photoUrl ?? "",
 			videoUrl: w?.about?.videoUrl ?? "",
 			founders: (w?.about?.founders ?? []).map((f) => ({ ...f, photoUrl: f.photoUrl ?? "" })),

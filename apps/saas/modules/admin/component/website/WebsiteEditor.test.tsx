@@ -28,6 +28,7 @@ vi.mock("./website-blocks", () => ({
 	useWebsiteBlocks: () => ({
 		blocks: { hero: <p>HERO BLOCK</p>, horses: <p>HORSES BLOCK</p> },
 		isDirty: false,
+		changed: [],
 		saving: false,
 		save: vi.fn(),
 		discard: vi.fn(),
@@ -39,7 +40,7 @@ import { WebsiteEditor } from "./WebsiteEditor";
 describe("WebsiteEditor", () => {
 	const html = renderToStaticMarkup(<WebsiteEditor />);
 
-	it("starts with the first section open and the rest closed but still in the page", () => {
+	it("starts with the main heading open and the rest closed but still in the page", () => {
 		expect(html).toContain("HERO BLOCK");
 		expect(html).toContain("HORSES BLOCK");
 		expect(html.match(/aria-expanded="true"/g)).toHaveLength(1);
