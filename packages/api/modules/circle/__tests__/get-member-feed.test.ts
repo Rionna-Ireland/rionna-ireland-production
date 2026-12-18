@@ -15,6 +15,7 @@ const {
 	mockGetVisiblePolls,
 	mockBuildPollCards,
 	mockGetStoryFeedItems,
+	mockMemberPostFindMany,
 } = vi.hoisted(() => ({
 	mockGetSession: vi.fn(),
 	mockOrgFindUnique: vi.fn(),
@@ -29,6 +30,7 @@ const {
 	mockGetVisiblePolls: vi.fn(async (): Promise<unknown[]> => []),
 	mockBuildPollCards: vi.fn(async (): Promise<unknown[]> => []),
 	mockGetStoryFeedItems: vi.fn(async (): Promise<unknown[]> => []),
+	mockMemberPostFindMany: vi.fn(),
 }));
 
 vi.mock("@repo/auth", () => ({
@@ -40,6 +42,7 @@ vi.mock("@repo/database", () => ({
 		organization: { findUnique: mockOrgFindUnique },
 		member: { findFirst: mockMemberFindFirst },
 		horse: { findMany: mockHorseFindMany, findFirst: mockHorseFindFirst },
+		memberPost: { findMany: mockMemberPostFindMany },
 	},
 	parseOrgMetadata: mockParseOrgMetadata,
 	getVisiblePolls: mockGetVisiblePolls,
@@ -69,6 +72,8 @@ vi.mock("@repo/payments/lib/circle", () => ({
 	buildCircleCommunityTargetUrl: vi.fn(() => "https://community.rionna.com/c/x/y"),
 }));
 
+import { clearCachedMemberToken } from "@repo/payments/lib/circle";
+
 import {
 	clearMemberFeedCache,
 	invalidateMemberFeedCache,
@@ -76,7 +81,6 @@ import {
 } from "../lib/member-feed-cache";
 import type { MemberFeedItem } from "../lib/parse-post";
 import { getMemberFeed } from "../procedures/get-member-feed";
-import { clearCachedMemberToken } from "@repo/payments/lib/circle";
 
 const ORG_ID = "org1";
 const USER = { id: "u1", email: "u1@test.com", name: "User One", role: "user" };
@@ -317,7 +321,10 @@ describe("getMemberFeed (spaces aggregation)", () => {
 	});
 
 	it("drops a cached member token Circle rejects with 401", async () => {
-		mockGetMemberToken.mockResolvedValue({ ok: true, data: { accessToken: "jwt", fromCache: true } });
+		mockGetMemberToken.mockResolvedValue({
+			ok: true,
+			data: { accessToken: "jwt", fromCache: true },
+		});
 		vi.stubGlobal("fetch", routeFetch({ ok: false, status: 401 }));
 		await call(getMemberFeed, { organizationId: ORG_ID, page: 1, perPage: 15 }, ctx);
 		expect(vi.mocked(clearCachedMemberToken)).toHaveBeenCalledWith("82236270");
@@ -798,7 +805,9 @@ describe("getMemberFeed (single-space feed — horse discussion)", () => {
 	});
 
 	it("does not include a club-scope poll in the space view", async () => {
-		mockGetVisiblePolls.mockResolvedValue([{ id: "p-club", scope: "club", circleSpaceId: null }]);
+		mockGetVisiblePolls.mockResolvedValue([
+			{ id: "p-club", scope: "club", circleSpaceId: null },
+		]);
 		vi.stubGlobal("fetch", routeFetch());
 		const res = await call(
 			getMemberFeed,
@@ -1150,5 +1159,179 @@ describe("getMemberFeed (total per-space failure — Kimi M1)", () => {
 			ctx,
 		);
 		expect(res).toMatchObject({ ok: true, items: [] });
+	});
+});
+
+describe("getMemberFeed (S18-04 Wellbeing category)", () => {
+	const input = {
+		organizationId: ORG_ID,
+		page: 1,
+		perPage: 2,
+		filterCategory: "wellbeing",
+	} as const;
+	const row = (postId: string, spaceId: string) => ({
+		circlePostId: postId,
+		circleSpaceId: spaceId,
+	});
+	// Single-post Circle responses by post id; missing ids 404, "boom" ids 500.
+	const SINGLE: Record<string, Record<string, unknown>> = {
+		"77": { id: 77, name: "Old tagged", created_at: "2025-01-01T08:00:00Z" },
+		"78": { id: 78, name: "Other tagged", created_at: "2025-02-01T08:00:00Z" },
+	};
+	const stubCircle = (failIds: string[] = []) => {
+		const fetchMock = vi.fn(async (url) => {
+			const u = String(url);
+			if (u.includes("/spaces?")) {
+				return { ok: true, status: 200, json: async () => ({ records: SPACES }) };
+			}
+			const m = u.match(/\/spaces\/(\d+)\/posts\/(\d+)/);
+			if (m) {
+				if (failIds.includes(m[2]))
+					return { ok: false, status: 500, json: async () => ({}) };
+				const post = SINGLE[m[2]];
+				return post
+					? { ok: true, status: 200, json: async () => post }
+					: { ok: false, status: 404, json: async () => ({}) };
+			}
+			return { ok: false, status: 404, json: async () => ({}) };
+		});
+		vi.stubGlobal("fetch", fetchMock);
+		return fetchMock;
+	};
+	beforeEach(() => {
+		vi.clearAllMocks();
+		clearMemberFeedCache();
+		mockGetVisiblePolls.mockResolvedValue([]);
+		mockBuildPollCards.mockResolvedValue([]);
+		mockGetStoryFeedItems.mockResolvedValue([]);
+		mockHorseFindFirst.mockResolvedValue(null);
+		mockGetSession.mockResolvedValue({ user: USER, session: SESSION });
+		mockOrgFindUnique.mockResolvedValue({ id: ORG_ID, slug: "rionna", metadata: null });
+		mockMemberFindFirst.mockResolvedValue({ circleMemberId: "82236270" });
+		mockGetMemberToken.mockResolvedValue({ ok: true, data: { accessToken: "jwt" } });
+		mockHorseFindMany.mockResolvedValue([]);
+		mockGetFollowedHorseIds.mockResolvedValue(new Set());
+		mockMemberPostFindMany.mockResolvedValue([]);
+	});
+
+	it("shows an old tagged post that is outside any recent buffer, one Circle call per post", async () => {
+		mockMemberPostFindMany.mockResolvedValue([row("77", "10")]);
+		const fetchMock = stubCircle();
+		const res = await call(getMemberFeed, input, ctx);
+		expect(res.items.map((i) => i.id)).toEqual(["77"]);
+		expect(res.items[0]).toMatchObject({ spaceId: "10", title: "Old tagged" });
+		// 1 spaces call + 1 post call; no per-space post lists.
+		expect(fetchMock).toHaveBeenCalledTimes(2);
+		expect(mockMemberPostFindMany).toHaveBeenCalledWith(
+			expect.objectContaining({
+				where: expect.objectContaining({
+					organizationId: ORG_ID,
+					updateType: "wellbeing",
+					status: "published",
+					circlePostId: { not: null },
+					circleSpaceId: { in: ["9", "10"] },
+				}),
+				orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
+				skip: 0,
+				take: 3,
+			}),
+		);
+	});
+
+	it("pages with skip/take and reports hasNextPage from the extra row", async () => {
+		mockMemberPostFindMany.mockResolvedValue([
+			row("77", "10"),
+			row("78", "10"),
+			row("79", "10"),
+		]);
+		stubCircle();
+		const res = await call(getMemberFeed, { ...input, page: 2 }, ctx);
+		expect(res.hasNextPage).toBe(true);
+		expect(res.items.map((i) => i.id)).toEqual(["77", "78"]);
+		expect(mockMemberPostFindMany).toHaveBeenCalledWith(
+			expect.objectContaining({ skip: 2, take: 3 }),
+		);
+	});
+
+	it("does not clear hasNextPage when a deleted (404) post is dropped from a full page", async () => {
+		mockMemberPostFindMany.mockResolvedValue([
+			row("77", "10"),
+			row("404", "10"),
+			row("79", "10"),
+		]);
+		stubCircle();
+		const res = await call(getMemberFeed, input, ctx);
+		expect(res.items.map((i) => i.id)).toEqual(["77"]);
+		expect(res.hasNextPage).toBe(true);
+	});
+
+	it("never queries spaces the member cannot see (unfollowed invite-only or open horse)", async () => {
+		mockHorseFindMany.mockResolvedValue([
+			{ id: "horse-1", circleSpaceId: "9", inviteOnly: true },
+		]);
+		stubCircle();
+		await call(getMemberFeed, input, ctx);
+		expect(mockMemberPostFindMany.mock.calls[0][0].where.circleSpaceId).toEqual({ in: ["10"] });
+
+		mockHorseFindMany.mockResolvedValue([
+			{ id: "horse-1", circleSpaceId: "9", inviteOnly: false },
+		]);
+		await call(getMemberFeed, input, ctx);
+		expect(mockMemberPostFindMany.mock.calls[1][0].where.circleSpaceId).toEqual({ in: ["10"] });
+	});
+
+	it("includes a followed invite-only space, and filterSpaceIds only narrows", async () => {
+		mockHorseFindMany.mockResolvedValue([
+			{ id: "horse-1", circleSpaceId: "9", inviteOnly: true },
+		]);
+		mockGetFollowedHorseIds.mockResolvedValue(new Set(["horse-1"]));
+		stubCircle();
+		await call(getMemberFeed, input, ctx);
+		expect(mockMemberPostFindMany.mock.calls[0][0].where.circleSpaceId).toEqual({
+			in: ["9", "10"],
+		});
+		await call(getMemberFeed, { ...input, filterSpaceIds: ["10", "555"] }, ctx);
+		expect(mockMemberPostFindMany.mock.calls[1][0].where.circleSpaceId).toEqual({ in: ["10"] });
+	});
+
+	it("returns nothing for filterKind (polls and stories are never tagged posts)", async () => {
+		stubCircle();
+		const res = await call(getMemberFeed, { ...input, filterKind: "poll" }, ctx);
+		expect(res).toMatchObject({ ok: true, items: [], hasNextPage: false });
+		expect(mockMemberPostFindMany).not.toHaveBeenCalled();
+	});
+
+	it("fails closed when the tag query throws", async () => {
+		mockMemberPostFindMany.mockRejectedValue(new Error("db down"));
+		stubCircle();
+		const res = await call(getMemberFeed, input, ctx);
+		expect(res).toMatchObject({ ok: false, items: [] });
+	});
+
+	it("fails when every Circle fetch on a non-empty page fails, but not when only some do", async () => {
+		mockMemberPostFindMany.mockResolvedValue([row("77", "10"), row("78", "10")]);
+		stubCircle(["77", "78"]);
+		expect(await call(getMemberFeed, input, ctx)).toMatchObject({ ok: false, items: [] });
+		stubCircle(["77"]);
+		const partial = await call(getMemberFeed, input, ctx);
+		expect(partial.ok).toBe(true);
+		expect(partial.items.map((i) => i.id)).toEqual(["78"]);
+	});
+
+	it("does not read the merged buffer", async () => {
+		writeMemberFeedBuffer("u1", ORG_ID, [
+			{ id: "buf", spaceId: "10", kind: "post", title: "Buffered" } as MemberFeedItem,
+		]);
+		mockMemberPostFindMany.mockResolvedValue([row("77", "10")]);
+		stubCircle();
+		const res = await call(getMemberFeed, input, ctx);
+		expect(res.items.map((i) => i.id)).toEqual(["77"]); // not the buffered item
+	});
+
+	it("leaves the normal feed untouched (no tag query)", async () => {
+		vi.stubGlobal("fetch", routeFetch());
+		const res = await call(getMemberFeed, { organizationId: ORG_ID }, ctx);
+		expect(res.items.map((i) => i.id)).toEqual(["2", "1"]);
+		expect(mockMemberPostFindMany).not.toHaveBeenCalled();
 	});
 });

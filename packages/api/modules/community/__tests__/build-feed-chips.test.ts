@@ -1,6 +1,5 @@
-import { describe, expect, it } from "vitest";
-
 import type { OrganizationMetadata } from "@repo/database";
+import { describe, expect, it } from "vitest";
 
 import { buildFeedChips } from "../lib/build-feed-chips";
 import type { MemberSpace } from "../lib/types";
@@ -46,6 +45,7 @@ describe("buildFeedChips", () => {
 			{ id: "horses", kind: "horses", label: "Horses", spaceIds: ["h1", "h2"] },
 			{ id: "news", kind: "news", label: "News", spaceIds: [] },
 			{ id: "charity", kind: "charity", label: "Charity", spaceIds: [] },
+			{ id: "wellbeing", kind: "wellbeing", label: "Wellbeing", spaceIds: [] },
 			{ id: "polls", kind: "polls", label: "Polls", spaceIds: [] },
 			{ id: "space:s1", kind: "space", label: "Announcements", spaceIds: ["s1"] },
 			{ id: "space:s3", kind: "space", label: "Networking", spaceIds: ["s3"] },
@@ -56,7 +56,15 @@ describe("buildFeedChips", () => {
 		const spaces = [ANNOUNCEMENTS, NETWORKING];
 		const chips = buildFeedChips({ spaces, metadata: {}, horseSpaceIds: new Set() });
 
-		expect(chips.map((c) => c.kind)).toEqual(["all", "news", "charity", "polls", "space", "space"]);
+		expect(chips.map((c) => c.kind)).toEqual([
+			"all",
+			"news",
+			"charity",
+			"wellbeing",
+			"polls",
+			"space",
+			"space",
+		]);
 	});
 
 	it("emits the space's own id in spaceIds for a space chip", () => {
@@ -82,7 +90,11 @@ describe("buildFeedChips", () => {
 	});
 
 	it("treats a space as a horse space via horseSpaceIds even when spaceGroupId doesn't match metadata", () => {
-		const driftedHorse = space({ id: "h3", name: "Drifted Horse", spaceGroupId: "other-group" });
+		const driftedHorse = space({
+			id: "h3",
+			name: "Drifted Horse",
+			spaceGroupId: "other-group",
+		});
 		const chips = buildFeedChips({
 			spaces: [driftedHorse],
 			metadata: METADATA,
@@ -101,7 +113,7 @@ describe("buildFeedChips", () => {
 			horseSpaceIds: new Set(),
 		});
 
-		expect(chips.map((c) => c.kind)).toEqual(["all", "polls", "space"]);
+		expect(chips.map((c) => c.kind)).toEqual(["all", "wellbeing", "polls", "space"]);
 	});
 
 	it("drops polls when features.polls is false", () => {
@@ -111,7 +123,7 @@ describe("buildFeedChips", () => {
 			horseSpaceIds: new Set(),
 		});
 
-		expect(chips.map((c) => c.kind)).toEqual(["all", "news", "charity", "space"]);
+		expect(chips.map((c) => c.kind)).toEqual(["all", "news", "charity", "wellbeing", "space"]);
 	});
 
 	it("excludes the Inside Track space from space chips (its feed is always empty)", () => {
@@ -161,6 +173,13 @@ describe("buildFeedChips", () => {
 			},
 			horseSpaceIds: new Set(),
 		});
-		expect(chips.map((c) => c.label)).toEqual(["All", "News", "Charity", "Polls", "Q&A"]);
+		expect(chips.map((c) => c.label)).toEqual([
+			"All",
+			"News",
+			"Charity",
+			"Wellbeing",
+			"Polls",
+			"Q&A",
+		]);
 	});
 });

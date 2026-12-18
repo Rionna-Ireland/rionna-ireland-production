@@ -2,44 +2,67 @@
 
 import { config as paymentsConfig } from "@repo/payments/config";
 import { cn } from "@repo/ui";
-import { useTranslations } from "next-intl";
+import type { MembershipCurrency } from "@repo/utils";
+import { useFormatter, useTranslations } from "next-intl";
+
+import { membershipFormatOptions, yearlySaving } from "../lib/format-membership-price";
+import { CurrencySwitch } from "./CurrencySwitch";
 
 export type MembershipInterval = "month" | "year";
 
-function membershipAmount(interval: MembershipInterval): number | undefined {
+function membershipAmount(
+	interval: MembershipInterval,
+	currency: MembershipCurrency,
+): number | undefined {
 	const plan = paymentsConfig.plans.membership;
 	if (!plan || !("prices" in plan)) return undefined;
-	return plan.prices.find((price) => price.type === "subscription" && price.interval === interval)
-		?.amount;
+	return plan.prices.find(
+		(price) =>
+			price.type === "subscription" &&
+			price.interval === interval &&
+			price.currency === currency,
+	)?.amount;
 }
 
 /** S17-11: Monthly / Annual choice for the membership checkout. Hidden if only one price exists. */
 export function MembershipIntervalPicker({
 	value,
 	onChange,
+	currency,
+	onCurrencyChange,
 }: {
 	value: MembershipInterval;
 	onChange: (value: MembershipInterval) => void;
+	currency: MembershipCurrency;
+	onCurrencyChange: (value: MembershipCurrency) => void;
 }) {
 	const t = useTranslations("pricing.membershipInterval");
-	const month = membershipAmount("month");
-	const year = membershipAmount("year");
+	const format = useFormatter();
+	const month = membershipAmount("month", currency);
+	const year = membershipAmount("year", currency);
 	if (month === undefined || year === undefined) return null;
-	const saving = month * 12 - year;
+	const saving = yearlySaving(month, year);
+	const money = (amount: number) =>
+		format.number(amount, membershipFormatOptions(amount, currency));
 
 	const options = [
-		{ id: "month" as const, label: t("monthly"), price: t("perMonth", { amount: month }) },
+		{
+			id: "month" as const,
+			label: t("monthly"),
+			price: t("perMonth", { amount: money(month) }),
+		},
 		{
 			id: "year" as const,
 			label: t("annual"),
-			price: t("perYear", { amount: year }),
-			note: saving > 0 ? t("save", { amount: saving }) : undefined,
+			price: t("perYear", { amount: money(year) }),
+			note: saving > 0 ? t("save", { amount: money(saving) }) : undefined,
 		},
 	];
 
 	return (
-		<fieldset>
+		<fieldset className="gap-2 flex flex-col">
 			<legend className="sr-only">{t("legend")}</legend>
+			<CurrencySwitch value={currency} onChange={onCurrencyChange} />
 			<div className="gap-3 grid grid-cols-2">
 				{options.map((option) => (
 					<label

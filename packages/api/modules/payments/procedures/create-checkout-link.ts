@@ -10,6 +10,7 @@ import {
 	type PlanId,
 } from "@repo/payments";
 import { ACTIVE_SUBSCRIPTION_STATUSES } from "@repo/payments/lib/helper";
+import { MEMBERSHIP_CURRENCIES } from "@repo/utils";
 import { z } from "zod";
 
 import { localeMiddleware } from "../../../orpc/middleware/locale-middleware";
@@ -32,13 +33,14 @@ export const createCheckoutLink = protectedProcedure
 			planId: z.string(),
 			type: z.enum(["one-time", "subscription"]),
 			interval: z.enum(["month", "year"]).optional(),
+			currency: z.enum(MEMBERSHIP_CURRENCIES).default("EUR"),
 			redirectUrl: z.string().optional(),
 			organizationId: z.string().optional(),
 		}),
 	)
 	.handler(
 		async ({
-			input: { planId, redirectUrl, type, interval, organizationId },
+			input: { planId, redirectUrl, type, interval, currency, organizationId },
 			context: { user, headers },
 		}) => {
 			const safeRedirectUrl = resolveSafeRedirectUrl(redirectUrl);
@@ -114,17 +116,19 @@ export const createCheckoutLink = protectedProcedure
 			});
 
 			const normalizedType = type === "subscription" ? "subscription" : "one-time";
-			const price = findPriceByPlanId(planId as PlanId, {
-				type: normalizedType,
-				interval,
-			});
-			const priceId = getProviderPriceIdByPlanId(planId as PlanId, {
-				type: normalizedType,
-				interval,
-			});
+			const selection = { type: normalizedType, interval, currency } as const;
+			const price = findPriceByPlanId(planId as PlanId, selection);
+			const priceId = getProviderPriceIdByPlanId(planId as PlanId, selection);
 
-			if (!price || !priceId) {
+			if (!price) {
 				throw new ORPCError("NOT_FOUND");
+			}
+			// Never fall back to the other currency: a missing Stripe id is a setup error.
+			if (!priceId) {
+				logger.error(`No Stripe price id configured for ${planId} ${interval} ${currency}`);
+				throw new ORPCError("INTERNAL_SERVER_ERROR", {
+					message: `No ${currency} price is configured for this plan.`,
+				});
 			}
 
 			const trialPeriodDays =

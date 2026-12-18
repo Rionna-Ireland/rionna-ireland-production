@@ -325,6 +325,12 @@ export function useWebsiteBlocks() {
 			<>
 				{field("hero.title", t("admin.website.hero.heading"), "heroTitle", CAP.title)}
 				{field(
+					"hero.smallerLine",
+					t("admin.website.hero.smallerLine"),
+					"heroSmallerLine",
+					CAP.smallerLine,
+				)}
+				{field(
 					"hero.subtitle",
 					t("admin.website.hero.subtitle"),
 					"heroSubtitle",
@@ -443,6 +449,18 @@ export function useWebsiteBlocks() {
 					"membership.annualPrice",
 					t("admin.website.membership.annualPrice"),
 					"membershipAnnualPrice",
+					CAP.membershipShort,
+				)}
+				{field(
+					"membership.priceUk",
+					t("admin.website.membership.priceUk"),
+					"membershipPriceUk",
+					CAP.membershipShort,
+				)}
+				{field(
+					"membership.annualPriceUk",
+					t("admin.website.membership.annualPriceUk"),
+					"membershipAnnualPriceUk",
 					CAP.membershipShort,
 				)}
 				{field(

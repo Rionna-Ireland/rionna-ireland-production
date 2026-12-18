@@ -27,6 +27,7 @@ Test file: `packages/api/modules/payments/__tests__/stripe-webhook.test.ts`
 - Stripe CLI installed and authenticated
 - Local dev server running (`pnpm dev`)
 - `.env.local` has `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`
+- `.env.local` has the four membership price ids (S18-01): `PRICE_ID_MEMBERSHIP_MONTHLY` and `PRICE_ID_MEMBERSHIP_YEARLY` (EUR), `PRICE_ID_MEMBERSHIP_MONTHLY_GBP` and `PRICE_ID_MEMBERSHIP_YEARLY_GBP` (GBP). A GBP checkout fails with an error if its ids are unset; it never charges euro instead
 
 ### 1. Test subscription.created
 

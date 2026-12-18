@@ -1,6 +1,7 @@
 import { MembershipsClosedNotice } from "@auth/components/MembershipsClosedNotice";
 import { getOrganizationList, getSession } from "@auth/lib/server";
 import { requireTermsAccepted } from "@auth/lib/terms-gate";
+import { getRequestCurrency } from "@payments/lib/request-currency";
 import { listPurchases } from "@payments/lib/server";
 import { canCheckoutBeforeLaunch } from "@repo/api/modules/payments/lib/checkout-eligibility";
 import { db } from "@repo/database";
@@ -15,7 +16,11 @@ import { SubscribeButton } from "./SubscribeButton";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export default async function SubscribePage() {
+export default async function SubscribePage({
+	searchParams,
+}: {
+	searchParams: Promise<{ currency?: string | string[] }>;
+}) {
 	const session = await getSession();
 
 	if (!session) {
@@ -66,7 +71,10 @@ export default async function SubscribePage() {
 			<h1 className="type-display-md">{t("title", { name: organization.name })}</h1>
 			<p className="mt-1 mb-6 text-muted-foreground">{t("description")}</p>
 
-			<SubscribeButton organizationId={organization.id} />
+			<SubscribeButton
+				organizationId={organization.id}
+				initialCurrency={await getRequestCurrency((await searchParams).currency)}
+			/>
 		</AuthWrapper>
 	);
 }

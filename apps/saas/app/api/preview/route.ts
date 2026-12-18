@@ -1,4 +1,4 @@
-import { hasPreviewAccess, PREVIEW_COOKIE, PREVIEW_MAX_AGE } from "@repo/utils";
+import { hasPreviewAccess, parseCurrency, PREVIEW_COOKIE, PREVIEW_MAX_AGE } from "@repo/utils";
 import { type NextRequest, NextResponse } from "next/server";
 
 /**
@@ -12,7 +12,11 @@ export async function GET(req: NextRequest) {
 		return NextResponse.redirect(new URL("/login", req.url), 303);
 	}
 
-	const res = NextResponse.redirect(new URL("/signup", req.url), 303);
+	// Keep the visitor's € / £ choice from the marketing site.
+	const currency = parseCurrency(req.nextUrl.searchParams.get("currency"));
+	const signup = new URL("/signup", req.url);
+	if (currency) signup.searchParams.set("currency", currency);
+	const res = NextResponse.redirect(signup, 303);
 	res.cookies.set(PREVIEW_COOKIE, token as string, {
 		httpOnly: true,
 		secure: process.env.NODE_ENV === "production",

@@ -19,11 +19,15 @@ vi.mock("@repo/api/modules/payments/lib/checkout-eligibility", () => ({
 }));
 vi.mock("@payments/lib/server", () => ({ listPurchases: mockListPurchases }));
 vi.mock("@repo/payments/lib/helper", () => ({
-	createPurchasesHelper: (purchases: unknown[]) => ({ activePlan: purchases.length ? "membership" : null }),
+	createPurchasesHelper: (purchases: unknown[]) => ({
+		activePlan: purchases.length ? "membership" : null,
+	}),
 }));
 vi.mock("@repo/database", () => ({ db: {} }));
 vi.mock("@repo/payments/config", () => ({ config: { plans: {} } }));
-vi.mock("@auth/components/MembershipsClosedNotice", () => ({ MembershipsClosedNotice: () => null }));
+vi.mock("@auth/components/MembershipsClosedNotice", () => ({
+	MembershipsClosedNotice: () => null,
+}));
 vi.mock("@shared/components/AuthWrapper", () => ({
 	AuthWrapper: ({ children }: { children: ReactNode }) => children,
 }));
@@ -44,13 +48,15 @@ describe("SubscribePage with an active plan", () => {
 	it("redirects to the app when the user has a club membership", async () => {
 		mockGetOrganizationList.mockResolvedValue([{ id: "org1" }]);
 
-		await expect(SubscribePage()).rejects.toThrow("REDIRECT:/");
+		await expect(SubscribePage({ searchParams: Promise.resolve({}) })).rejects.toThrow(
+			"REDIRECT:/",
+		);
 	});
 
 	it("shows the pending notice instead of redirecting when there is no Member row", async () => {
 		mockGetOrganizationList.mockResolvedValue([]);
 
-		const page = await SubscribePage();
+		const page = await SubscribePage({ searchParams: Promise.resolve({}) });
 
 		expect(redirectSpy).not.toHaveBeenCalled();
 		expect(JSON.stringify(page)).toContain("membershipPending");

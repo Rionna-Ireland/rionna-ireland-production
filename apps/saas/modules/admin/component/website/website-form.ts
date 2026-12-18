@@ -11,6 +11,7 @@ export const MAX_FOUNDERS = 6;
 export const CAP = {
 	eyebrow: 60,
 	title: 120,
+	smallerLine: 120,
 	subtitle: 280,
 	statValue: 12,
 	statLabel: 40,
@@ -25,13 +26,22 @@ export const CAP = {
 } as const;
 
 export type WebsiteFormValues = {
-	hero: { eyebrow: string; title: string; subtitle: string; imageUrl: string; videoUrl: string };
+	hero: {
+		eyebrow: string;
+		title: string;
+		smallerLine: string;
+		subtitle: string;
+		imageUrl: string;
+		videoUrl: string;
+	};
 	featuredHorseIds: string[];
 	stats: { value: string; label: string }[];
 	membership: {
 		price: string;
 		interval: string;
 		annualPrice: string;
+		priceUk: string;
+		annualPriceUk: string;
 		note: string;
 		inclusions: string[];
 		faq: { question: string; answer: string }[];
@@ -84,16 +94,20 @@ export function toWebsitePayload(v: WebsiteFormValues): OrganizationWebsiteMetad
 		}))
 		.filter((f) => f.name);
 
-	const { price, interval, annualPrice, note } = pick({
+	const { price, interval, annualPrice, priceUk, annualPriceUk, note } = pick({
 		price: v.membership.price,
 		interval: v.membership.interval,
 		annualPrice: v.membership.annualPrice,
+		priceUk: v.membership.priceUk,
+		annualPriceUk: v.membership.annualPriceUk,
 		note: v.membership.note,
 	}) as Record<string, string | undefined>;
 	const membership = nonEmpty({
 		...(price && { price }),
 		...(interval && { interval }),
 		...(annualPrice && { annualPrice }),
+		...(priceUk && { priceUk }),
+		...(annualPriceUk && { annualPriceUk }),
 		...(note && { note }),
 		...(inclusions.length && { inclusions }),
 		...(faq.length && { faq }),
@@ -123,6 +137,7 @@ export function fromWebsite(w: OrganizationWebsiteMetadata | undefined): Website
 		hero: {
 			eyebrow: w?.hero?.eyebrow ?? "",
 			title: w?.hero?.title ?? "",
+			smallerLine: w?.hero?.smallerLine ?? "",
 			subtitle: w?.hero?.subtitle ?? "",
 			imageUrl: w?.hero?.imageUrl ?? "",
 			videoUrl: w?.hero?.videoUrl ?? "",
@@ -133,6 +148,8 @@ export function fromWebsite(w: OrganizationWebsiteMetadata | undefined): Website
 			price: w?.membership?.price ?? "",
 			interval: w?.membership?.interval ?? "",
 			annualPrice: w?.membership?.annualPrice ?? "",
+			priceUk: w?.membership?.priceUk ?? "",
+			annualPriceUk: w?.membership?.annualPriceUk ?? "",
 			note: w?.membership?.note ?? "",
 			inclusions: w?.membership?.inclusions ?? [],
 			faq: w?.membership?.faq ?? [],

@@ -39,12 +39,19 @@ describe("website form helpers", () => {
 	it("submits the whole website object", () => {
 		const v = fromWebsite(undefined);
 		v.hero.title = "  Hello  ";
+		v.hero.smallerLine = " A racing club ";
+		v.membership.priceUk = " £16.99 ";
+		v.membership.annualPriceUk = "£169";
 		v.stats = [
 			{ value: "340+", label: "Members" },
 			{ value: "", label: "blank" },
 		];
 		const w = toWebsitePayload(v);
 		expect(w.hero?.title).toBe("Hello");
+		expect(w.hero?.smallerLine).toBe("A racing club");
+		expect(fromWebsite(w).hero.smallerLine).toBe("A racing club");
+		expect(w.membership?.priceUk).toBe("£16.99");
+		expect(fromWebsite(w).membership.annualPriceUk).toBe("£169");
 		expect(w.hero?.eyebrow).toBeUndefined();
 		expect(w.stats).toHaveLength(1);
 		expect(w.joinMode).toBe("signup");
@@ -86,6 +93,7 @@ describe("caps match the server schema", () => {
 		v.hero = {
 			eyebrow: x(CAP.eyebrow),
 			title: x(CAP.title),
+			smallerLine: x(CAP.smallerLine),
 			subtitle: x(CAP.subtitle),
 			imageUrl: "",
 			videoUrl: "",
@@ -95,6 +103,8 @@ describe("caps match the server schema", () => {
 			price: x(CAP.membershipShort),
 			interval: x(CAP.membershipShort),
 			annualPrice: x(CAP.membershipShort),
+			priceUk: x(CAP.membershipShort),
+			annualPriceUk: x(CAP.membershipShort),
 			note: x(CAP.membershipShort),
 			inclusions: [x(CAP.inclusion)],
 			faq: [{ question: x(CAP.question), answer: x(CAP.answer) }],

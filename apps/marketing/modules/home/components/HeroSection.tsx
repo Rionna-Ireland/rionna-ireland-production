@@ -56,17 +56,23 @@ export async function HeroSection() {
 							"--hero-step": `${heroWordStepMs(title.split(/\s+/).filter(Boolean).length)}ms`,
 						} as CSSProperties
 					}
-					className="hero-title lg:text-[clamp(4.5rem,6.4vw,7.5rem)] font-display text-[clamp(3.5rem,14vw,6rem)] leading-[0.92] tracking-[-0.02em] text-balance"
+					className="hero-title lg:text-[clamp(4.5rem,6.4vw,7.5rem)] font-display text-[clamp(3.5rem,14vw,6rem)] leading-[1.15] tracking-[-0.02em] text-balance"
 				/>
 				<p
-					className="hero-rise mt-8 max-w-md text-lg text-white/80"
+					className="hero-rise mt-6 font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.15] text-balance"
 					style={{ "--n": 1 } as never}
+				>
+					{hero.smallerLine ?? t("smallerLine")}
+				</p>
+				<p
+					className="hero-rise mt-6 max-w-md text-lg text-white/80"
+					style={{ "--n": 2 } as never}
 				>
 					{hero.subtitle ?? t("subtitle")}
 				</p>
 				<div
 					className="hero-rise mt-8 gap-3.5 flex flex-wrap"
-					style={{ "--n": 2 } as never}
+					style={{ "--n": 3 } as never}
 				>
 					<JoinCtaLink
 						cta={joinCta}

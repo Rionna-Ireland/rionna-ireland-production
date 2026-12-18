@@ -168,7 +168,7 @@ export function Opener({
 					<MaskedText
 						as="h1"
 						text={title}
-						className="ch-title max-w-5xl text-ink font-display text-[clamp(3rem,9vw,8.5rem)] leading-[0.95] tracking-[-0.02em] text-balance"
+						className="ch-title max-w-5xl text-ink font-display text-[clamp(3rem,9vw,8.5rem)] leading-[1.15] tracking-[-0.02em] text-balance"
 					/>
 					<Reveal
 						immediate

@@ -5,7 +5,14 @@ import { Wordmark } from "@shared/components/brand/Wordmark";
 import { getClubOrganization } from "@shared/lib/club";
 import { getTranslations } from "next-intl/server";
 
-type SocialLinks = { instagram?: string; twitter?: string; facebook?: string; website?: string };
+type SocialLinks = {
+	instagram?: string;
+	twitter?: string;
+	facebook?: string;
+	linkedin?: string;
+	tiktok?: string;
+	website?: string;
+};
 
 const colHead = "type-label text-[10px] text-lilac";
 const link = "link-draw block w-fit text-[13px] text-ice hover:text-white hover:no-underline";
@@ -40,9 +47,12 @@ export async function Footer({ socialLinks }: { socialLinks?: SocialLinks }) {
 	const contactEmail = club.metadata.contact?.contactEmail;
 	const social = Object.entries({
 		Instagram: socialLinks?.instagram,
-		Twitter: socialLinks?.twitter,
+		X: socialLinks?.twitter, // stored key stays "twitter"
 		Facebook: socialLinks?.facebook,
-	}).filter((entry): entry is [string, string] => Boolean(entry[1]));
+		LinkedIn: socialLinks?.linkedin,
+		TikTok: socialLinks?.tiktok,
+		// Admin-entered free text: only ever render web links.
+	}).filter((entry): entry is [string, string] => /^https?:\/\//i.test(entry[1] ?? ""));
 
 	return (
 		<footer data-nav-tone="dark" className="bg-ink pb-12 text-white">

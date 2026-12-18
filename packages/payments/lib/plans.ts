@@ -19,6 +19,8 @@ export function findPriceByPlanId(
 	selection: {
 		type: PlanPrice["type"];
 		interval?: RecurringInterval;
+		/** Subscriptions only: EUR and GBP prices share an interval, so pick by both. */
+		currency?: string;
 	},
 ) {
 	const plan = getPaidPlan(planId);
@@ -34,7 +36,10 @@ export function findPriceByPlanId(
 			}
 
 			if (price.type === "subscription") {
-				return price.interval === selection.interval;
+				return (
+					price.interval === selection.interval &&
+					(!selection.currency || price.currency === selection.currency)
+				);
 			}
 
 			return true;

@@ -8,10 +8,13 @@ export const PAGE_COPY_MAX_LENGTH = 3000;
 // Owned by Admin → Website (its value wins over the message), so not editable here.
 const WEBSITE_FORM_KEYS = [
 	"home.hero.title",
+	"home.hero.smallerLine",
 	"home.hero.subtitle",
 	"about.title",
 	"membership.plan.price",
 	"membership.plan.annualPrice",
+	"membership.plan.priceUk",
+	"membership.plan.annualPriceUk",
 	"membership.plan.interval",
 	"membership.plan.priceNote",
 ];

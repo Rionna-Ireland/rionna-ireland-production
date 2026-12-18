@@ -67,6 +67,7 @@ export function CommunityAnnouncementForm({
 	const [fallback, setFallback] = useState(false);
 	const [notifyMembers, setNotifyMembers] = useState(true);
 	const [postAs, setPostAs] = useState(POST_AS_CLUB);
+	const [wellbeing, setWellbeing] = useState(false);
 
 	const isEdit = !!memberPostId;
 
@@ -91,6 +92,7 @@ export function CommunityAnnouncementForm({
 			form.reset({
 				title: existingPost.title,
 			});
+			setWellbeing(existingPost.updateType === "wellbeing");
 			contentJsonRef.current = existingPost.bodyJson as JSONContent | undefined;
 			contentHtmlRef.current = existingPost.bodyHtml ?? "";
 			setHasBody(Boolean((existingPost.bodyHtml ?? "").replace(/<[^>]*>/g, "").trim()));
@@ -136,6 +138,7 @@ export function CommunityAnnouncementForm({
 			await updateMutation.mutateAsync({
 				memberPostId,
 				title: values.title,
+				updateType: audienceType === "community" && wellbeing ? "wellbeing" : null,
 				bodyJson: contentJsonRef.current,
 				bodyHtml: contentHtmlRef.current || null,
 			});
@@ -144,6 +147,7 @@ export function CommunityAnnouncementForm({
 		const created = await createMutation.mutateAsync({
 			organizationId,
 			audienceType,
+			updateType: audienceType === "community" && wellbeing ? "wellbeing" : undefined,
 			title: values.title,
 			bodyJson: contentJsonRef.current,
 			bodyHtml: contentHtmlRef.current || undefined,
@@ -260,6 +264,16 @@ export function CommunityAnnouncementForm({
 									/>
 								</div>
 							</div>
+
+							{!isPublished && audienceType === "community" && (
+								<label className="gap-2 text-sm flex items-center">
+									<Switch checked={wellbeing} onCheckedChange={setWellbeing} />
+									{t("admin.updates.community.wellbeingTag")}
+									<span className="text-xs text-muted-foreground">
+										{t("admin.updates.community.wellbeingTagHint")}
+									</span>
+								</label>
+							)}
 
 							{!isPublished && (
 								<PostAsPicker

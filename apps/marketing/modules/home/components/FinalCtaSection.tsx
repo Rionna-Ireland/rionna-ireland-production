@@ -3,19 +3,27 @@ import { JoinCtaLink } from "@shared/components/JoinCtaLink";
 import { MaskedText } from "@shared/components/motion/MaskedText";
 import { Reveal } from "@shared/components/motion/Reveal";
 import { v2Button } from "@shared/components/ui/v2";
+import { getVisitorCurrency, pickPrices } from "@shared/lib/currency";
 import { getSiteJoinCta, getWebsiteContent } from "@shared/lib/website";
 import { ArrowRightIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 export async function FinalCtaSection() {
-	const [t, tRoot, tPlan, { content }, joinCta] = await Promise.all([
+	const [t, tRoot, tPlan, { content }, joinCta, currency] = await Promise.all([
 		getTranslations("home.finalCta"),
 		getTranslations(),
 		getTranslations("membership.plan"),
 		getWebsiteContent(),
 		getSiteJoinCta(),
+		getVisitorCurrency(),
 	]);
-	const { price, interval, note } = content.membership;
+	const { interval, note } = content.membership;
+	const { monthly: price } = pickPrices(currency, content.membership, {
+		price: tPlan("price"),
+		annualPrice: tPlan("annualPrice"),
+		priceUk: tPlan("priceUk"),
+		annualPriceUk: tPlan("annualPriceUk"),
+	});
 
 	return (
 		<section
@@ -35,12 +43,12 @@ export async function FinalCtaSection() {
 					<MaskedText
 						as="h2"
 						text={t("title")}
-						className="font-display text-[clamp(2.75rem,7vw,6rem)] leading-[0.98] tracking-[-0.02em] text-balance"
+						className="font-display text-[clamp(2.75rem,7vw,6rem)] leading-[1.15] tracking-[-0.02em] text-balance"
 					/>
 				</div>
 				<Reveal delayMs={200} className="gap-5 flex flex-col items-start">
 					<p className="text-lg text-lilac-light">
-						{price ?? tPlan("price")} {interval ?? tPlan("interval")}
+						{price} {interval ?? tPlan("interval")}
 						{note ? ` · ${note}` : ""}
 					</p>
 					<JoinCtaLink

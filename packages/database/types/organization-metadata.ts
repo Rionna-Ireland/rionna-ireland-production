@@ -13,6 +13,7 @@ export interface OrganizationWebsiteMetadata {
 	hero?: {
 		eyebrow?: string;
 		title?: string;
+		smallerLine?: string;
 		subtitle?: string;
 		/** mediaPublic public URL */
 		imageUrl?: string;
@@ -28,6 +29,9 @@ export interface OrganizationWebsiteMetadata {
 		interval?: string;
 		/** Yearly price, shown beside the monthly one. */
 		annualPrice?: string;
+		/** UK pair, shown in pounds to UK visitors. price/annualPrice stay the euro values. */
+		priceUk?: string;
+		annualPriceUk?: string;
 		note?: string;
 		/** Max 8. */
 		inclusions?: string[];
@@ -123,6 +127,8 @@ export interface OrganizationMetadata {
 			instagram?: string;
 			twitter?: string;
 			facebook?: string;
+			linkedin?: string;
+			tiktok?: string;
 		};
 	};
 	features?: Record<string, boolean>;

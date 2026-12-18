@@ -33,7 +33,7 @@ export function Close({
 				<MaskedText
 					as="h2"
 					text={title}
-					className="font-display text-[clamp(3rem,9vw,8rem)] leading-[0.95] tracking-[-0.02em] text-balance"
+					className="font-display text-[clamp(3rem,9vw,8rem)] leading-[1.15] tracking-[-0.02em] text-balance"
 				/>
 				<Reveal delayMs={200}>
 					<JoinCtaLink

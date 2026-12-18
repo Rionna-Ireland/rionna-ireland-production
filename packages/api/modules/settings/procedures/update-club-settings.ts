@@ -27,6 +27,8 @@ const updateClubSettingsInput = z.object({
 					instagram: z.string().optional(),
 					twitter: z.string().optional(),
 					facebook: z.string().optional(),
+					linkedin: z.string().optional(),
+					tiktok: z.string().optional(),
 				})
 				.optional(),
 		})

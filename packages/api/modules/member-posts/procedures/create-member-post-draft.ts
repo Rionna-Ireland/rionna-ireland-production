@@ -34,6 +34,17 @@ export const createMemberPostDraft = adminProcedure
 				message: "A horse update needs a horse.",
 				path: ["horseId"],
 			})
+			// S18-04: community-wide posts (welfare lead, vets) may carry only the Wellbeing tag.
+			.refine(
+				(v) =>
+					(v.audienceType !== "community" && v.audienceType !== "charity") ||
+					!v.updateType ||
+					v.updateType === "wellbeing",
+				{
+					message: "Only the Wellbeing tag can be used without a horse.",
+					path: ["updateType"],
+				},
+			)
 			.refine((v) => v.audienceType !== "insideTrack" || (!v.horseId && !v.updateType), {
 				message: "An Inside Track piece has no horse or update type.",
 				path: ["horseId"],

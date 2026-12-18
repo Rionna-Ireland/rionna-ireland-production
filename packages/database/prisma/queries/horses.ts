@@ -1,5 +1,11 @@
 import { db } from "../client";
-import type { HorseSex, HorseStatus, Prisma, TrainingLoad, VetCheckStatus } from "../generated/client";
+import type {
+	HorseSex,
+	HorseStatus,
+	Prisma,
+	TrainingLoad,
+	VetCheckStatus,
+} from "../generated/client";
 
 export async function getHorses({
 	organizationId,
@@ -299,6 +305,7 @@ export async function upsertHorseWellbeing(
 		vetCheckStatus: VetCheckStatus | null;
 		vetCheckedAt: Date | null;
 		trainingLoad: TrainingLoad | null;
+		retirementPlan: string | null;
 	},
 ) {
 	return db.horseWellbeing.upsert({

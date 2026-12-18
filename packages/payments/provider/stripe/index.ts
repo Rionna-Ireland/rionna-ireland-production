@@ -62,33 +62,51 @@ export const createCheckoutLink: CreateCheckoutLink = async (options) => {
 		user_id: userId || null,
 	};
 
-	const response = await stripeClient.checkout.sessions.create({
-		mode: type === "subscription" ? "subscription" : "payment",
-		success_url: redirectUrl ?? "",
-		line_items: [
-			{
-				quantity: seats ?? 1,
-				price: priceId,
-			},
-		],
-		...(customerId ? { customer: customerId } : { customer_email: email }),
-		...(type === "one-time"
-			? {
-					payment_intent_data: {
-						metadata,
-					},
-					customer_creation: "always",
-				}
-			: {
-					subscription_data: {
-						metadata,
-						trial_period_days: trialPeriodDays,
-					},
-				}),
-		metadata,
-	});
+	const createSession = (customerFields: { customer: string } | { customer_email?: string }) =>
+		stripeClient.checkout.sessions.create({
+			mode: type === "subscription" ? "subscription" : "payment",
+			success_url: redirectUrl ?? "",
+			line_items: [
+				{
+					quantity: seats ?? 1,
+					price: priceId,
+				},
+			],
+			...customerFields,
+			...(type === "one-time"
+				? {
+						payment_intent_data: {
+							metadata,
+						},
+						customer_creation: "always",
+					}
+				: {
+						subscription_data: {
+							metadata,
+							trial_period_days: trialPeriodDays,
+						},
+					}),
+			metadata,
+		});
 
-	return response.url;
+	if (!customerId) {
+		return (await createSession({ customer_email: email })).url;
+	}
+
+	try {
+		return (await createSession({ customer: customerId })).url;
+	} catch (error) {
+		// A Stripe customer is tied to the currency of its first subscription, so a
+		// member rejoining in the other currency is refused. Start a fresh customer;
+		// the webhook then stores its id on the user.
+		if (
+			error instanceof Stripe.errors.StripeInvalidRequestError &&
+			/currenc/i.test(error.message)
+		) {
+			return (await createSession({ customer_email: email })).url;
+		}
+		throw error;
+	}
 };
 
 export const createCustomerPortalLink: CreateCustomerPortalLink = async ({

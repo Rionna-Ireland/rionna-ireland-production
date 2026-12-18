@@ -378,7 +378,14 @@
 				"cancelChange": "Cancel"
 			},
 			"form": {
+				"partnersHelp": "Charities you support together. Members see the active ones, in this order, and one shared total. The first active charity is the headline name.",
 				"charityName": "Charity name",
+				"active": "Shown to members",
+				"moveUp": "Move up",
+				"moveDown": "Move down",
+				"addCharity": "Add a charity",
+				"removeCharity": "Remove",
+				"needOneActive": "Keep at least one charity switched on.",
 				"description": "What your membership supports",
 				"logo": "Logo",
 				"websiteUrl": "Website",
@@ -452,6 +459,8 @@
 				"postAsClub": "Rionna",
 				"notifyMembers": "Notify members",
 				"notifyMembersHint": "Send a push notification to all members.",
+				"wellbeingTag": "Tag as Wellbeing",
+				"wellbeingTagHint": "Shows under the Wellbeing filter in the app. Use for posts from the welfare lead or vets.",
 				"publish": "Post to all members",
 				"published": "Announcement posted to all members.",
 				"list": {
@@ -558,8 +567,10 @@
 				"title": "Social Links",
 				"website": "Website",
 				"instagram": "Instagram",
-				"twitter": "Twitter",
-				"facebook": "Facebook"
+				"twitter": "X",
+				"facebook": "Facebook",
+				"linkedin": "LinkedIn",
+				"tiktok": "TikTok"
 			},
 			"racing": {
 				"title": "Racing Provider",
@@ -717,6 +728,8 @@
 				"vetCheck": "Vet check",
 				"vetCheckedAt": "Vet checked on",
 				"trainingLoad": "Training load",
+				"retirementPlan": "Retirement plan",
+				"retirementPlanPlaceholder": "Optional, up to 300 characters. Shown on the member horse page.",
 				"vetStatuses": {
 					"ALL_CLEAR": "All clear",
 					"MONITORING": "Monitoring",
@@ -1030,6 +1043,7 @@
 			"hero": {
 				"title": "Hero",
 				"heading": "Title",
+				"smallerLine": "Smaller line under the title",
 				"subtitle": "Subtitle",
 				"image": "Image (JPEG, PNG or WebP, up to 10MB)",
 				"video": "Video (MP4, up to 25MB)"
@@ -1046,9 +1060,11 @@
 			},
 			"membership": {
 				"title": "Membership",
-				"price": "Price",
+				"price": "Monthly price (euro)",
 				"interval": "Interval",
-				"annualPrice": "Yearly price",
+				"annualPrice": "Yearly price (euro)",
+				"priceUk": "UK monthly price (pounds)",
+				"annualPriceUk": "UK yearly price (pounds)",
 				"note": "Note",
 				"inclusions": "Inclusions",
 				"addInclusion": "Add inclusion",
@@ -1077,12 +1093,15 @@
 				"hint": "Has no effect while public signup is closed."
 			},
 			"placeholder": {
-				"heroTitle": "Open the gates",
-				"heroSubtitle": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis nostrud.",
-				"membershipPrice": "€45",
-				"membershipAnnualPrice": "€450",
+				"heroTitle": "Be part of the movement.",
+				"heroSmallerLine": "A racing club for women, built around fillies and mares.",
+				"heroSubtitle": "Opening up the world of horse racing to more women. Get closer to the horses, the people and the stories behind the sport. No experience needed. Just real access, meaningful connections, a community where you belong and a membership that gives back to charity.",
+				"membershipPrice": "€19.99",
+				"membershipAnnualPrice": "€199",
+				"membershipPriceUk": "£16.99",
+				"membershipAnnualPriceUk": "£169",
 				"membershipInterval": "per month",
-				"membershipNote": "Billed monthly. Cancel any time from your account.",
+				"membershipNote": "One simple membership with no surprises",
 				"storyTitle": "Lorem ipsum dolor sit amet."
 			},
 			"moveUp": "Move up",
@@ -1310,6 +1329,7 @@
 				"race": "Race notes"
 			},
 			"wellbeingLabel": "Wellbeing",
+			"retirementPlan": "Retirement plan: {plan}",
 			"vetCheck": "Vet check: {status}",
 			"vetStatus": {
 				"ALL_CLEAR": "all clear",

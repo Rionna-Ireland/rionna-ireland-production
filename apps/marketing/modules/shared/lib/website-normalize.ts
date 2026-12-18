@@ -11,6 +11,7 @@ export interface WebsiteContent {
 	hero: {
 		eyebrow?: string;
 		title?: string;
+		smallerLine?: string;
 		subtitle?: string;
 		imageUrl?: string;
 		videoUrl?: string;
@@ -21,6 +22,8 @@ export interface WebsiteContent {
 		price?: string;
 		interval?: string;
 		annualPrice?: string;
+		priceUk?: string;
+		annualPriceUk?: string;
 		note?: string;
 		inclusions: string[];
 		faq: { question: string; answer: string }[];
@@ -79,11 +82,25 @@ export function normalizeWebsite(raw: unknown): WebsiteContent {
 	const membership = obj(w.membership);
 	const about = obj(w.about);
 	return {
-		hero: pickStrings(obj(w.hero), ["eyebrow", "title", "subtitle", "imageUrl", "videoUrl"]),
+		hero: pickStrings(obj(w.hero), [
+			"eyebrow",
+			"title",
+			"smallerLine",
+			"subtitle",
+			"imageUrl",
+			"videoUrl",
+		]),
 		featuredHorseIds: strings(w.featuredHorseIds),
 		stats: items(w.stats, ["value", "label"]),
 		membership: {
-			...pickStrings(membership, ["price", "interval", "annualPrice", "note"]),
+			...pickStrings(membership, [
+				"price",
+				"interval",
+				"annualPrice",
+				"priceUk",
+				"annualPriceUk",
+				"note",
+			]),
 			inclusions: strings(membership.inclusions),
 			faq: items(membership.faq, ["question", "answer"]),
 		},

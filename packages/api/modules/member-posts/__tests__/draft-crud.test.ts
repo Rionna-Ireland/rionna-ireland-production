@@ -140,6 +140,44 @@ describe("member-post draft CRUD (S2-09)", () => {
 		expect(mockUpdate).toHaveBeenCalledWith("mp1", { title: "New title" });
 	});
 
+	it("accepts a community draft tagged Wellbeing with no horse", async () => {
+		mockCreate.mockImplementation(async (d: Record<string, unknown>) => ({ id: "mp3", ...d }));
+		await call(
+			createMemberPostDraft,
+			{
+				organizationId: "org1",
+				audienceType: "community",
+				updateType: "wellbeing",
+				title: "Vet visit",
+			},
+			ctx,
+		);
+		expect(mockCreate).toHaveBeenCalledWith(
+			expect.objectContaining({ horseId: null, updateType: "wellbeing" }),
+		);
+	});
+
+	it("rejects any other update tag on a community draft, on create and update", async () => {
+		await expect(
+			call(
+				createMemberPostDraft,
+				{
+					organizationId: "org1",
+					audienceType: "community",
+					updateType: "trainer",
+					title: "x",
+				},
+				ctx,
+			),
+		).rejects.toThrow();
+		expect(mockCreate).not.toHaveBeenCalled();
+		mockGetById.mockResolvedValue({ id: "mp1", status: "draft", audienceType: "community" });
+		await expect(
+			call(updateMemberPostDraft, { memberPostId: "mp1", updateType: "race" }, ctx),
+		).rejects.toThrow();
+		expect(mockUpdate).not.toHaveBeenCalled();
+	});
+
 	it("refuses to edit an already-published post", async () => {
 		mockGetById.mockResolvedValue({ id: "mp1", status: "published" });
 

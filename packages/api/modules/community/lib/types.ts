@@ -36,7 +36,7 @@ export interface ListPostableSpacesResult {
  * `news`/`charity`/`polls` are the fixed story/poll kinds; `space` is one
  * chip per non-horse post-type space the member belongs to.
  */
-export type FeedChipKind = "all" | "horses" | "news" | "charity" | "polls" | "space";
+export type FeedChipKind = "all" | "horses" | "news" | "charity" | "wellbeing" | "polls" | "space";
 
 /** A filter chip for the Community feed. `spaceIds` is empty only for the
  * `all`/`news`/`charity`/`polls` kinds; `horses` carries every horse space id

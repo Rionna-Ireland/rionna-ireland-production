@@ -99,6 +99,7 @@ describe("community.listFeedChips", () => {
 				{ id: "horses", kind: "horses", label: "Horses", spaceIds: ["h1"] },
 				{ id: "news", kind: "news", label: "News", spaceIds: [] },
 				{ id: "charity", kind: "charity", label: "Charity", spaceIds: [] },
+				{ id: "wellbeing", kind: "wellbeing", label: "Wellbeing", spaceIds: [] },
 				{ id: "polls", kind: "polls", label: "Polls", spaceIds: [] },
 				{ id: "space:s1", kind: "space", label: "Announcements", spaceIds: ["s1"] },
 			],
@@ -114,6 +115,7 @@ describe("community.listFeedChips", () => {
 				{ id: "all", kind: "all", label: "All", spaceIds: [] },
 				{ id: "news", kind: "news", label: "News", spaceIds: [] },
 				{ id: "charity", kind: "charity", label: "Charity", spaceIds: [] },
+				{ id: "wellbeing", kind: "wellbeing", label: "Wellbeing", spaceIds: [] },
 				{ id: "polls", kind: "polls", label: "Polls", spaceIds: [] },
 			],
 		});
