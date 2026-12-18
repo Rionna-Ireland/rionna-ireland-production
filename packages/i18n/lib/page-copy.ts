@@ -47,6 +47,26 @@ export const marketingCopyDefaults: PageCopy = Object.fromEntries(
 	Object.entries(flattenMessages(marketingDefaults)).filter(([k]) => isEditableKey(k)),
 );
 
+/** Built-in text behind the Website form's slots: what the site shows while a slot is empty. */
+export const websiteCopyDefaults = {
+	hero: {
+		title: marketingDefaults.home.hero.title,
+		smallerLine: marketingDefaults.home.hero.smallerLine,
+		subtitle: marketingDefaults.home.hero.subtitle,
+	},
+	membership: {
+		price: marketingDefaults.membership.plan.price,
+		interval: marketingDefaults.membership.plan.interval,
+		annualPrice: marketingDefaults.membership.plan.annualPrice,
+		priceUk: marketingDefaults.membership.plan.priceUk,
+		annualPriceUk: marketingDefaults.membership.plan.annualPriceUk,
+		note: marketingDefaults.membership.plan.priceNote,
+		inclusions: Object.values(marketingDefaults.membership.plan.features),
+		faq: Object.values(marketingDefaults.membership.faq.items),
+	},
+	about: { storyTitle: marketingDefaults.about.title },
+};
+
 /** ICU placeholders/plurals (`{name}`) and rich-text tags (`<b>`, `</b>`); next-intl throws if these drift. */
 export function copyTokens(text: string): string[] {
 	const tokens = [

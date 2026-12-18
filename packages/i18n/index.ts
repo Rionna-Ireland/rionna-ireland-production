@@ -9,4 +9,5 @@ export {
 	marketingCopyDefaults,
 	PAGE_COPY_MAX_LENGTH,
 	type PageCopy,
+	websiteCopyDefaults,
 } from "./lib/page-copy";

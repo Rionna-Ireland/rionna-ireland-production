@@ -40,8 +40,8 @@ describe("website form helpers", () => {
 		const v = fromWebsite(undefined);
 		v.hero.title = "  Hello  ";
 		v.hero.smallerLine = " A racing club ";
-		v.membership.priceUk = " £16.99 ";
-		v.membership.annualPriceUk = "£169";
+		v.membership.priceUk = " £17.99 ";
+		v.membership.annualPriceUk = "£179";
 		v.stats = [
 			{ value: "340+", label: "Members" },
 			{ value: "", label: "blank" },
@@ -50,8 +50,8 @@ describe("website form helpers", () => {
 		expect(w.hero?.title).toBe("Hello");
 		expect(w.hero?.smallerLine).toBe("A racing club");
 		expect(fromWebsite(w).hero.smallerLine).toBe("A racing club");
-		expect(w.membership?.priceUk).toBe("£16.99");
-		expect(fromWebsite(w).membership.annualPriceUk).toBe("£169");
+		expect(w.membership?.priceUk).toBe("£17.99");
+		expect(fromWebsite(w).membership.annualPriceUk).toBe("£179");
 		expect(w.hero?.eyebrow).toBeUndefined();
 		expect(w.stats).toHaveLength(1);
 		expect(w.joinMode).toBe("signup");
