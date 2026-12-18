@@ -32,6 +32,7 @@ export interface PostRaceUpdateToCircleInput {
 	raceEntry: {
 		id: string;
 		finishingPosition: number | null;
+		outcomeCode?: string | null;
 		jockeyName?: string | null;
 		notifiedStates: string[];
 	};
@@ -68,6 +69,7 @@ export async function postRaceUpdateToCircle(input: PostRaceUpdateToCircleInput)
 			race,
 			{
 				finishingPosition: raceEntry.finishingPosition,
+				outcomeCode: raceEntry.outcomeCode,
 				jockeyName: raceEntry.jockeyName ?? null,
 			} satisfies CirclePostContentEntry,
 			fieldSize,

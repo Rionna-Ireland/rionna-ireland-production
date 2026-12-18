@@ -122,6 +122,7 @@ describe("backfillHorseHistory", () => {
 				jockeyId: "jockey-1",
 				trainerId: "trainer-1",
 				finishingPosition: 1,
+				outcomeCode: null,
 				beatenLengths: 0,
 				ratingAchieved: 75,
 				timeformComment: "stayed on",
@@ -228,6 +229,24 @@ describe("backfillHorseHistory", () => {
 		expect(data).not.toHaveProperty("status");
 		expect(data).not.toHaveProperty("notifiedStates");
 		expect(data).not.toHaveProperty("finishingPosition");
+	});
+
+	it("fills the outcome code on an existing RAN entry that has no position", async () => {
+		const run = makeRun({ result: { outcomeCode: "PU" } });
+		const provider = { getHorseHistory: vi.fn().mockResolvedValue([run]) };
+		mockRaceEntryFindFirst.mockResolvedValue({
+			id: "existing-entry",
+			status: "RAN",
+			finishingPosition: null,
+			outcomeCode: null,
+		});
+
+		await backfillHorseHistory("org-1", horse, provider as never);
+
+		expect(mockRaceEntryUpdate).toHaveBeenCalledWith({
+			where: { id: "existing-entry" },
+			data: { outcomeCode: "PU" },
+		});
 	});
 
 	it("logs and continues when one run fails, still processing the rest", async () => {

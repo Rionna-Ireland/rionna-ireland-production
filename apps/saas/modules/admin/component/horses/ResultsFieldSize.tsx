@@ -19,6 +19,7 @@ interface EntryRow {
 	status: string;
 	fieldSize: number | null;
 	finishingPosition: number | null;
+	outcomeCode: string | null;
 	race: {
 		name: string | null;
 		postTime: string | Date;
@@ -96,7 +97,9 @@ export function ResultsFieldSize({ horseId }: ResultsFieldSizeProps) {
 									</div>
 									<div className="text-xs text-muted-foreground">
 										{new Date(entry.race.postTime).toLocaleDateString()} · {entry.status}
-										{entry.finishingPosition ? ` · ${entry.finishingPosition}` : ""}
+										{(entry.finishingPosition ?? entry.outcomeCode)
+											? ` · ${entry.finishingPosition ?? entry.outcomeCode}`
+											: ""}
 									</div>
 								</div>
 								<Input

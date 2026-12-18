@@ -66,6 +66,7 @@ export async function checkForResults(
 						data: {
 							status: "RAN",
 							finishingPosition: entryResult.finishingPosition ?? null,
+							outcomeCode: entryResult.outcomeCode ?? null,
 							beatenLengths: entryResult.beatenLengths ?? null,
 							ratingAchieved: entryResult.ratingAchieved ?? null,
 							timeformComment: entryResult.timeformComment ?? null,
@@ -94,6 +95,7 @@ export async function checkForResults(
 						{
 							...updated,
 							finishingPosition: entryResult.finishingPosition ?? null,
+							outcomeCode: entryResult.outcomeCode ?? null,
 							jockeyName: raceEntry.jockey?.name ?? null,
 						},
 						raceEntry.status,
@@ -116,6 +118,7 @@ export async function checkForResults(
 							data: {
 								status: raceEntry.status,
 								finishingPosition: raceEntry.finishingPosition,
+								outcomeCode: raceEntry.outcomeCode,
 								beatenLengths: raceEntry.beatenLengths,
 								ratingAchieved: raceEntry.ratingAchieved,
 								timeformComment: raceEntry.timeformComment,

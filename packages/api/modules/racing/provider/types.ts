@@ -71,6 +71,8 @@ export interface ProviderResult {
   entries: Array<{
     providerEntryId: string;
     finishingPosition?: number;
+    /** Result code when there is no numeric position, e.g. "PU", "UR". */
+    outcomeCode?: string;
     beatenLengths?: number;
     ratingAchieved?: number;
     timeformComment?: string;
@@ -83,6 +85,8 @@ export interface ProviderResult {
 export interface ProviderHistoricalRun extends ProviderEntry {
   result: {
     finishingPosition?: number;
+    /** Result code when there is no numeric position, e.g. "PU", "UR". */
+    outcomeCode?: string;
     beatenLengths?: number;
     ratingAchieved?: number;
     timeformComment?: string;

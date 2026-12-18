@@ -143,6 +143,12 @@ export function num(v: string | undefined | null): number | undefined {
 	return Number.isFinite(n) ? n : undefined;
 }
 
+/** Non-numeric position ("PU", "UR", "F") -> its code. Numbers and "-" -> undefined. */
+export function outcomeCode(position: string | undefined | null): string | undefined {
+	const code = position?.trim().toUpperCase();
+	return code && /^[A-Z]+$/.test(code) ? code : undefined;
+}
+
 /**
  * Race.distanceFurlongs is an Int column, but the API reports half-furlong
  * trips (e.g. "16.5"/"16.5f") — round to the nearest whole furlong so the
@@ -315,6 +321,7 @@ export function mapHorseHistory(
 			},
 			result: {
 				finishingPosition: num(runner.position),
+				outcomeCode: outcomeCode(runner.position),
 				beatenLengths: num(runner.btn),
 				ratingAchieved: num(runner.or),
 				timeformComment: runner.comment,
@@ -332,6 +339,7 @@ export function mapResult(res: ApiResult): ProviderResult {
 		entries: (res.runners ?? []).map((r) => ({
 			providerEntryId: entryId(res.race_id, r.horse_id),
 			finishingPosition: num(r.position),
+			outcomeCode: outcomeCode(r.position),
 			beatenLengths: num(r.btn),
 			ratingAchieved: num(r.or),
 			timeformComment: r.comment,

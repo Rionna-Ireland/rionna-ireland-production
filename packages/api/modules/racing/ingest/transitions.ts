@@ -45,6 +45,7 @@ interface TransitionRaceEntry {
 	status: RaceEntryStatus;
 	notifiedStates: unknown;
 	finishingPosition: number | null;
+	outcomeCode?: string | null;
 	jockeyName?: string | null;
 	/** Stored runner count; ingest-horse passes the DB row but no fieldSize argument. */
 	fieldSize?: number | null;
@@ -79,6 +80,7 @@ export async function handleStatusTransition(
 			raceEntry: {
 				id: raceEntry.id,
 				finishingPosition: raceEntry.finishingPosition,
+				outcomeCode: raceEntry.outcomeCode,
 				jockeyName: raceEntry.jockeyName ?? null,
 				notifiedStates: markers,
 			},

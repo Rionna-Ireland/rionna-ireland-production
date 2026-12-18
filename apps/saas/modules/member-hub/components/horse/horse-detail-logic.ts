@@ -7,6 +7,8 @@
  * server rendering doesn't depend on the host's timezone.
  */
 
+import { raceOutcomeLabel } from "@repo/utils";
+
 import { firstPhotoUrl } from "../my-horses-section-logic";
 
 export type HorseStatus = "IN_TRAINING" | "PRE_TRAINING" | "REHAB" | "RETIRED" | "SOLD";
@@ -43,6 +45,7 @@ export interface HorseDetailSource {
 		id: string;
 		status: string;
 		finishingPosition?: number | null;
+		outcomeCode?: string | null;
 		fieldSize?: number | null;
 		race: {
 			postTime: DateLike;
@@ -77,6 +80,8 @@ export interface HorseDetailView {
 		id: string;
 		race: string;
 		position: string | null;
+		/** Why there is no position ("pulled up"). */
+		outcome: string | null;
 		field: number | null;
 		date: string;
 	}>;
@@ -247,6 +252,7 @@ export function buildHorseDetail(
 			id: e.id,
 			race: formatRaceDescriptor(e.race),
 			position: e.finishingPosition != null ? ordinal(e.finishingPosition) : null,
+			outcome: e.finishingPosition == null ? raceOutcomeLabel(e.outcomeCode) : null,
 			field: e.fieldSize ?? null,
 			date: shortDate(e.race.postTime),
 		})),

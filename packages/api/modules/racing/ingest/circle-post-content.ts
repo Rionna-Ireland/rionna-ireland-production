@@ -10,6 +10,8 @@
  * @see Architecture/specs/S6-08-circle-race-updates.md
  */
 
+import { raceOutcomeText } from "@repo/utils";
+
 export interface CirclePostContentHorse {
 	id: string;
 	name: string;
@@ -26,6 +28,7 @@ export interface CirclePostContentRace {
 
 export interface CirclePostContentEntry {
 	finishingPosition: number | null;
+	outcomeCode?: string | null;
 	jockeyName: string | null;
 }
 
@@ -135,6 +138,7 @@ export function buildCirclePostContent(
 		return { title: `${horse.name} finished ${toOrdinal(pos)}`, body };
 	}
 
-	const body = `${horse.name} completed the ${raceName} at ${courseName}.${buildDetailsBlock(race, entry, "rode")}`;
-	return { title: `${horse.name} completed the race`, body };
+	const outcome = raceOutcomeText(entry.outcomeCode);
+	const body = `${horse.name} ${outcome ?? "ran"} in the ${raceName} at ${courseName}.${buildDetailsBlock(race, entry, "rode")}`;
+	return { title: `${horse.name} ${outcome ?? `ran at ${courseName}`}`, body };
 }

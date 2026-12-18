@@ -130,6 +130,11 @@ export async function publishHorses(horseIds: string[], publish: boolean) {
 	});
 }
 
+/** A RAN entry with something to show: a position, or why there isn't one. */
+const HAS_RESULT = {
+	OR: [{ finishingPosition: { not: null } }, { outcomeCode: { not: null } }],
+} satisfies Prisma.RaceEntryWhereInput;
+
 /**
  * Recent-results include shared by the published-horses list and detail
  * queries (S8-03 §4 dashboard cards): the last few finished (RAN) entries
@@ -140,7 +145,7 @@ const RECENT_RESULTS_INCLUDE = {
 	take: 3,
 	where: {
 		status: "RAN" as const,
-		finishingPosition: { not: null },
+		...HAS_RESULT,
 	},
 	orderBy: { race: { postTime: "desc" as const } },
 	include: {
@@ -286,7 +291,7 @@ export async function getLatestResults(
 		where: {
 			organizationId,
 			status: "RAN",
-			finishingPosition: { not: null },
+			...HAS_RESULT,
 			...(horseWhere ? { horse: horseWhere } : {}),
 		},
 		include: {

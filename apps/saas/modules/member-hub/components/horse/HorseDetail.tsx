@@ -124,7 +124,9 @@ export function HorseDetail({ horse, organizationId, homeHref, followsEnabled }:
 													field: r.field,
 												})
 											: t("result", { race: r.race, position: r.position })
-										: r.race}
+										: r.outcome
+											? `${r.race}, ${r.outcome}`
+											: r.race}
 								</span>
 								<span className="type-label text-white/80">{r.date}</span>
 							</li>

@@ -163,7 +163,7 @@ export type RaceScalarFieldEnum = z.infer<typeof RaceScalarFieldEnumSchema>;
 
 // File: RaceEntryScalarFieldEnum.schema.ts
 
-export const RaceEntryScalarFieldEnumSchema = z.enum(['id', 'organizationId', 'providerEntityId', 'horseId', 'raceId', 'status', 'draw', 'weightLbs', 'jockeyId', 'trainerId', 'finishingPosition', 'beatenLengths', 'ratingAchieved', 'timeformComment', 'performanceRating', 'starRating', 'fieldSize', 'replayUrl', 'notifiedStates', 'createdAt', 'updatedAt'])
+export const RaceEntryScalarFieldEnumSchema = z.enum(['id', 'organizationId', 'providerEntityId', 'horseId', 'raceId', 'status', 'draw', 'weightLbs', 'jockeyId', 'trainerId', 'finishingPosition', 'outcomeCode', 'beatenLengths', 'ratingAchieved', 'timeformComment', 'performanceRating', 'starRating', 'fieldSize', 'replayUrl', 'notifiedStates', 'createdAt', 'updatedAt'])
 
 export type RaceEntryScalarFieldEnum = z.infer<typeof RaceEntryScalarFieldEnumSchema>;
 
@@ -856,6 +856,7 @@ export const RaceEntrySchema = z.object({
   jockeyId: z.string().nullish(),
   trainerId: z.string().nullish(),
   finishingPosition: z.number().int().nullish(),
+  outcomeCode: z.string().nullish(),
   beatenLengths: z.instanceof(Prisma.Decimal, {
   message: "Field 'beatenLengths' must be a Decimal. Location: ['Models', 'RaceEntry']",
 }).nullish(),
