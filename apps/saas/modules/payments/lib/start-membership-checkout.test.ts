@@ -25,6 +25,7 @@ describe("startMembershipCheckout", () => {
 			planId: "membership",
 			type: "subscription",
 			interval: "month",
+			currency: "EUR",
 			organizationId: "org_1",
 			redirectUrl: "https://app.test/checkout-return?organizationId=org_1",
 		});
@@ -36,6 +37,15 @@ describe("startMembershipCheckout", () => {
 		await startMembershipCheckout("org_1", "year");
 		expect(createCheckoutLink).toHaveBeenCalledWith(
 			expect.objectContaining({ interval: "year" }),
+		);
+	});
+
+	it("passes the chosen currency", async () => {
+		createCheckoutLink.mockResolvedValue({ checkoutLink: "https://stripe.test/g" });
+
+		await startMembershipCheckout("org_1", "month", "GBP");
+		expect(createCheckoutLink).toHaveBeenCalledWith(
+			expect.objectContaining({ currency: "GBP" }),
 		);
 	});
 

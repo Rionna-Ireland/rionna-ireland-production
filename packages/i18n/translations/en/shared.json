@@ -30,9 +30,12 @@
 			"legend": "Billing",
 			"monthly": "Monthly",
 			"annual": "Annual",
-			"perMonth": "€{amount} / month",
-			"perYear": "€{amount} / year",
-			"save": "Save €{amount}"
+			"perMonth": "{amount} / month",
+			"perYear": "{amount} / year",
+			"save": "Save {amount}",
+			"currencyLegend": "Currency",
+			"eur": "Euro",
+			"gbp": "Pound sterling"
 		}
 	}
 }

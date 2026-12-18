@@ -13,6 +13,8 @@ const WEBSITE_FORM_KEYS = [
 	"about.title",
 	"membership.plan.price",
 	"membership.plan.annualPrice",
+	"membership.plan.priceUk",
+	"membership.plan.annualPriceUk",
 	"membership.plan.interval",
 	"membership.plan.priceNote",
 ];

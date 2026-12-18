@@ -44,7 +44,7 @@ describe("ChoosePlanPage (S12-09 / D39)", () => {
 	it("shows the waitlist notice instead of plans while memberships are closed", async () => {
 		mockCanCheckout.mockResolvedValue(false);
 
-		const page = await ChoosePlanPage();
+		const page = await ChoosePlanPage({ searchParams: Promise.resolve({}) });
 
 		expect(page.props.children.type).toBe(MembershipsClosedNotice);
 		expect(page.props.contentClass).toBeUndefined();
@@ -59,7 +59,7 @@ describe("ChoosePlanPage (S12-09 / D39)", () => {
 	it("shows plans when checkout is allowed", async () => {
 		mockCanCheckout.mockResolvedValue(true);
 
-		const page = await ChoosePlanPage();
+		const page = await ChoosePlanPage({ searchParams: Promise.resolve({}) });
 
 		expect(page.props.contentClass).toBe("max-w-5xl");
 	});

@@ -28,6 +28,15 @@ describe("normalizeWebsite", () => {
 		});
 	});
 
+	it("keeps the UK prices next to the euro ones", () => {
+		const { membership } = normalizeWebsite({
+			membership: { price: "€19.99", priceUk: " £16.99 ", annualPriceUk: "" },
+		});
+		expect(membership.price).toBe("€19.99");
+		expect(membership.priceUk).toBe("£16.99");
+		expect(membership.annualPriceUk).toBeUndefined();
+	});
+
 	it("drops non-arrays and items with blank required fields", () => {
 		const out = normalizeWebsite({
 			stats: "nope",
