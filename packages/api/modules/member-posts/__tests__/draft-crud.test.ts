@@ -144,7 +144,12 @@ describe("member-post draft CRUD (S2-09)", () => {
 		mockCreate.mockImplementation(async (d: Record<string, unknown>) => ({ id: "mp3", ...d }));
 		await call(
 			createMemberPostDraft,
-			{ organizationId: "org1", audienceType: "community", updateType: "wellbeing", title: "Vet visit" },
+			{
+				organizationId: "org1",
+				audienceType: "community",
+				updateType: "wellbeing",
+				title: "Vet visit",
+			},
 			ctx,
 		);
 		expect(mockCreate).toHaveBeenCalledWith(
@@ -156,7 +161,12 @@ describe("member-post draft CRUD (S2-09)", () => {
 		await expect(
 			call(
 				createMemberPostDraft,
-				{ organizationId: "org1", audienceType: "community", updateType: "trainer", title: "x" },
+				{
+					organizationId: "org1",
+					audienceType: "community",
+					updateType: "trainer",
+					title: "x",
+				},
 				ctx,
 			),
 		).rejects.toThrow();

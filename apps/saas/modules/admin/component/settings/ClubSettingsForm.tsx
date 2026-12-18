@@ -3,12 +3,7 @@
 import { useAdminOrganization } from "@admin/hooks/use-admin-organization";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@repo/ui/components/button";
-import {
-	Card,
-	CardContent,
-	CardHeader,
-	CardTitle,
-} from "@repo/ui/components/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@repo/ui/components/card";
 import {
 	Form,
 	FormControl,
@@ -52,6 +47,8 @@ const clubSettingsSchema = z.object({
 			instagram: z.string().optional(),
 			twitter: z.string().optional(),
 			facebook: z.string().optional(),
+			linkedin: z.string().optional(),
+			tiktok: z.string().optional(),
 		}),
 	}),
 	horseAutoFollow: z.boolean(),
@@ -78,13 +75,9 @@ export function ClubSettingsForm() {
 		}),
 	);
 
-	const updateMutation = useMutation(
-		orpc.settings.update.mutationOptions(),
-	);
+	const updateMutation = useMutation(orpc.settings.update.mutationOptions());
 
-	const uploadUrlMutation = useMutation(
-		orpc.settings.createBrandUploadUrl.mutationOptions(),
-	);
+	const uploadUrlMutation = useMutation(orpc.settings.createBrandUploadUrl.mutationOptions());
 
 	const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -106,6 +99,8 @@ export function ClubSettingsForm() {
 					instagram: "",
 					twitter: "",
 					facebook: "",
+					linkedin: "",
+					tiktok: "",
 				},
 			},
 			horseAutoFollow: true,
@@ -132,6 +127,8 @@ export function ClubSettingsForm() {
 						instagram: settings.contact?.socialLinks?.instagram ?? "",
 						twitter: settings.contact?.socialLinks?.twitter ?? "",
 						facebook: settings.contact?.socialLinks?.facebook ?? "",
+						linkedin: settings.contact?.socialLinks?.linkedin ?? "",
+						tiktok: settings.contact?.socialLinks?.tiktok ?? "",
 					},
 				},
 				horseAutoFollow: settings.horseAutoFollow ?? true,
@@ -204,11 +201,7 @@ export function ClubSettingsForm() {
 	}
 
 	if (isLoading) {
-		return (
-			<div className="text-muted-foreground text-sm">
-				{t("admin.settings.loading")}
-			</div>
-		);
+		return <div className="text-sm text-muted-foreground">{t("admin.settings.loading")}</div>;
 	}
 
 	return (
@@ -230,12 +223,12 @@ export function ClubSettingsForm() {
 											{t("admin.settings.brand.primaryColor")}
 										</FormLabel>
 										<FormControl>
-											<div className="flex items-center gap-2">
+											<div className="gap-2 flex items-center">
 												<input
 													type="color"
 													value={field.value || "#000000"}
 													onChange={(e) => field.onChange(e.target.value)}
-													className="h-9 w-12 cursor-pointer rounded border border-input"
+													className="h-9 w-12 rounded cursor-pointer border border-input"
 												/>
 												<Input
 													{...field}
@@ -252,9 +245,9 @@ export function ClubSettingsForm() {
 
 							<FormItem>
 								<FormLabel>{t("admin.settings.brand.logo")}</FormLabel>
-								<div className="flex items-center gap-3">
+								<div className="gap-3 flex items-center">
 									{form.watch("brand.logoUrl") && (
-										<span className="text-muted-foreground text-sm">
+										<span className="text-sm text-muted-foreground">
 											{form.watch("brand.logoUrl")}
 										</span>
 									)}
@@ -299,10 +292,7 @@ export function ClubSettingsForm() {
 											</FormControl>
 											<SelectContent>
 												{FONT_OPTIONS.map((font) => (
-													<SelectItem
-														key={font.value}
-														value={font.value}
-													>
+													<SelectItem key={font.value} value={font.value}>
 														{font.label}
 													</SelectItem>
 												))}
@@ -346,9 +336,7 @@ export function ClubSettingsForm() {
 								name="contact.contactEmail"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>
-											{t("admin.settings.contact.email")}
-										</FormLabel>
+										<FormLabel>{t("admin.settings.contact.email")}</FormLabel>
 										<FormControl>
 											<Input
 												{...field}
@@ -366,9 +354,7 @@ export function ClubSettingsForm() {
 								name="contact.phone"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>
-											{t("admin.settings.contact.phone")}
-										</FormLabel>
+										<FormLabel>{t("admin.settings.contact.phone")}</FormLabel>
 										<FormControl>
 											<Input {...field} value={field.value ?? ""} />
 										</FormControl>
@@ -382,9 +368,7 @@ export function ClubSettingsForm() {
 								name="contact.address"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>
-											{t("admin.settings.contact.address")}
-										</FormLabel>
+										<FormLabel>{t("admin.settings.contact.address")}</FormLabel>
 										<FormControl>
 											<Textarea
 												{...field}
@@ -410,9 +394,7 @@ export function ClubSettingsForm() {
 								name="contact.socialLinks.website"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>
-											{t("admin.settings.social.website")}
-										</FormLabel>
+										<FormLabel>{t("admin.settings.social.website")}</FormLabel>
 										<FormControl>
 											<Input
 												{...field}
@@ -446,9 +428,7 @@ export function ClubSettingsForm() {
 								name="contact.socialLinks.twitter"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>
-											{t("admin.settings.social.twitter")}
-										</FormLabel>
+										<FormLabel>{t("admin.settings.social.twitter")}</FormLabel>
 										<FormControl>
 											<Input {...field} value={field.value ?? ""} />
 										</FormControl>
@@ -462,9 +442,35 @@ export function ClubSettingsForm() {
 								name="contact.socialLinks.facebook"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel>
-											{t("admin.settings.social.facebook")}
-										</FormLabel>
+										<FormLabel>{t("admin.settings.social.facebook")}</FormLabel>
+										<FormControl>
+											<Input {...field} value={field.value ?? ""} />
+										</FormControl>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+
+							<FormField
+								control={form.control}
+								name="contact.socialLinks.linkedin"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>{t("admin.settings.social.linkedin")}</FormLabel>
+										<FormControl>
+											<Input {...field} value={field.value ?? ""} />
+										</FormControl>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+
+							<FormField
+								control={form.control}
+								name="contact.socialLinks.tiktok"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>{t("admin.settings.social.tiktok")}</FormLabel>
 										<FormControl>
 											<Input {...field} value={field.value ?? ""} />
 										</FormControl>
@@ -496,7 +502,7 @@ export function ClubSettingsForm() {
 											<FormLabel className="!mt-0">
 												{t("admin.community.autoFollowLabel")}
 											</FormLabel>
-											<p className="text-muted-foreground text-sm">
+											<p className="text-sm text-muted-foreground">
 												{t("admin.community.autoFollowHint")}
 											</p>
 										</div>
@@ -518,13 +524,16 @@ export function ClubSettingsForm() {
 								render={({ field }) => (
 									<FormItem className="gap-3 flex items-center">
 										<FormControl>
-											<Switch checked={field.value} onCheckedChange={field.onChange} />
+											<Switch
+												checked={field.value}
+												onCheckedChange={field.onChange}
+											/>
 										</FormControl>
 										<div>
 											<FormLabel className="!mt-0">
 												{t("admin.settings.moderation.autoModeration")}
 											</FormLabel>
-											<p className="text-muted-foreground text-sm">
+											<p className="text-sm text-muted-foreground">
 												{t("admin.settings.moderation.autoModerationHint")}
 											</p>
 										</div>
@@ -549,7 +558,7 @@ export function ClubSettingsForm() {
 												)}
 											/>
 										</FormControl>
-										<p className="text-muted-foreground text-sm">
+										<p className="text-sm text-muted-foreground">
 											{t("admin.settings.moderation.extraBlockedWordsHint")}
 										</p>
 										<FormMessage />
@@ -561,10 +570,7 @@ export function ClubSettingsForm() {
 
 					{/* Save Button */}
 					<div className="flex justify-end">
-						<Button
-							type="submit"
-							loading={updateMutation.isPending}
-						>
+						<Button type="submit" loading={updateMutation.isPending}>
 							{t("settings.save")}
 						</Button>
 					</div>
@@ -578,20 +584,16 @@ export function ClubSettingsForm() {
 				</CardHeader>
 				<CardContent className="gap-2 grid grid-cols-1">
 					<div className="text-sm">
-						<span className="font-medium">
-							{t("admin.settings.racing.provider")}:
-						</span>{" "}
+						<span className="font-medium">{t("admin.settings.racing.provider")}:</span>{" "}
 						{settings?.racing?.provider ?? "N/A"}
 					</div>
 					{settings?.racing?.providerConfig?.subscriptionTier && (
 						<div className="text-sm">
-							<span className="font-medium">
-								{t("admin.settings.racing.tier")}:
-							</span>{" "}
+							<span className="font-medium">{t("admin.settings.racing.tier")}:</span>{" "}
 							{settings.racing.providerConfig.subscriptionTier}
 						</div>
 					)}
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						{t("admin.settings.racing.managed")}
 					</p>
 				</CardContent>
@@ -609,7 +611,7 @@ export function ClubSettingsForm() {
 						</span>{" "}
 						{settings?.billing?.stripeProductId ?? "N/A"}
 					</div>
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						{t("admin.settings.billing.managed")}
 					</p>
 				</CardContent>

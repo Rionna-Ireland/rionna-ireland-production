@@ -72,6 +72,8 @@ vi.mock("@repo/payments/lib/circle", () => ({
 	buildCircleCommunityTargetUrl: vi.fn(() => "https://community.rionna.com/c/x/y"),
 }));
 
+import { clearCachedMemberToken } from "@repo/payments/lib/circle";
+
 import {
 	clearMemberFeedCache,
 	invalidateMemberFeedCache,
@@ -79,7 +81,6 @@ import {
 } from "../lib/member-feed-cache";
 import type { MemberFeedItem } from "../lib/parse-post";
 import { getMemberFeed } from "../procedures/get-member-feed";
-import { clearCachedMemberToken } from "@repo/payments/lib/circle";
 
 const ORG_ID = "org1";
 const USER = { id: "u1", email: "u1@test.com", name: "User One", role: "user" };
@@ -320,7 +321,10 @@ describe("getMemberFeed (spaces aggregation)", () => {
 	});
 
 	it("drops a cached member token Circle rejects with 401", async () => {
-		mockGetMemberToken.mockResolvedValue({ ok: true, data: { accessToken: "jwt", fromCache: true } });
+		mockGetMemberToken.mockResolvedValue({
+			ok: true,
+			data: { accessToken: "jwt", fromCache: true },
+		});
 		vi.stubGlobal("fetch", routeFetch({ ok: false, status: 401 }));
 		await call(getMemberFeed, { organizationId: ORG_ID, page: 1, perPage: 15 }, ctx);
 		expect(vi.mocked(clearCachedMemberToken)).toHaveBeenCalledWith("82236270");
@@ -801,7 +805,9 @@ describe("getMemberFeed (single-space feed — horse discussion)", () => {
 	});
 
 	it("does not include a club-scope poll in the space view", async () => {
-		mockGetVisiblePolls.mockResolvedValue([{ id: "p-club", scope: "club", circleSpaceId: null }]);
+		mockGetVisiblePolls.mockResolvedValue([
+			{ id: "p-club", scope: "club", circleSpaceId: null },
+		]);
 		vi.stubGlobal("fetch", routeFetch());
 		const res = await call(
 			getMemberFeed,
@@ -1157,7 +1163,12 @@ describe("getMemberFeed (total per-space failure — Kimi M1)", () => {
 });
 
 describe("getMemberFeed (S18-04 Wellbeing category)", () => {
-	const input = { organizationId: ORG_ID, page: 1, perPage: 15, filterCategory: "wellbeing" } as const;
+	const input = {
+		organizationId: ORG_ID,
+		page: 1,
+		perPage: 15,
+		filterCategory: "wellbeing",
+	} as const;
 	beforeEach(() => {
 		vi.clearAllMocks();
 		clearMemberFeedCache();
@@ -1190,14 +1201,18 @@ describe("getMemberFeed (S18-04 Wellbeing category)", () => {
 	});
 
 	it("keeps a tagged post hidden when its invite-only horse is not followed", async () => {
-		mockHorseFindMany.mockResolvedValue([{ id: "horse-1", circleSpaceId: "9", inviteOnly: true }]);
+		mockHorseFindMany.mockResolvedValue([
+			{ id: "horse-1", circleSpaceId: "9", inviteOnly: true },
+		]);
 		mockMemberPostFindMany.mockResolvedValue([{ circlePostId: "1" }]);
 		const res = await call(getMemberFeed, input, ctx);
 		expect(res.items).toEqual([]);
 	});
 
 	it("keeps a tagged post hidden when its open horse is unfollowed", async () => {
-		mockHorseFindMany.mockResolvedValue([{ id: "horse-1", circleSpaceId: "9", inviteOnly: false }]);
+		mockHorseFindMany.mockResolvedValue([
+			{ id: "horse-1", circleSpaceId: "9", inviteOnly: false },
+		]);
 		mockMemberPostFindMany.mockResolvedValue([{ circlePostId: "1" }]);
 		const res = await call(getMemberFeed, input, ctx);
 		expect(res.items).toEqual([]);

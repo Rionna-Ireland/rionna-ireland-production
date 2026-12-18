@@ -55,7 +55,12 @@ export function buildFeedChips(p: {
 		if (metadata.circle?.spaces?.[space.id]?.hideChip) continue;
 		if (space.id === metadata.circle?.insideTrack?.spaceId) continue;
 		if (space.id === metadata.circle?.eventsSpaceId) continue;
-		chips.push({ id: `space:${space.id}`, kind: "space", label: space.name, spaceIds: [space.id] });
+		chips.push({
+			id: `space:${space.id}`,
+			kind: "space",
+			label: space.name,
+			spaceIds: [space.id],
+		});
 	}
 
 	return chips;

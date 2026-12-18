@@ -1,5 +1,11 @@
 import { db } from "../client";
-import type { HorseSex, HorseStatus, Prisma, TrainingLoad, VetCheckStatus } from "../generated/client";
+import type {
+	HorseSex,
+	HorseStatus,
+	Prisma,
+	TrainingLoad,
+	VetCheckStatus,
+} from "../generated/client";
 
 export async function getHorses({
 	organizationId,

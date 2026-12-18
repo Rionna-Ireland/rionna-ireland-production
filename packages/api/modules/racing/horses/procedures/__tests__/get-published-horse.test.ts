@@ -7,7 +7,9 @@ const { mockGetSession, mockGetPublishedHorseById, mockGetFollowedHorseIds } = v
 	mockGetFollowedHorseIds: vi.fn(),
 }));
 
-const mockPaidMember = vi.hoisted(() => vi.fn(async (): Promise<{ id: string } | null> => ({ id: "m-1" })));
+const mockPaidMember = vi.hoisted(() =>
+	vi.fn(async (): Promise<{ id: string } | null> => ({ id: "m-1" })),
+);
 vi.mock("@repo/auth", () => ({ auth: { api: { getSession: mockGetSession } } }));
 
 vi.mock("@repo/database", () => ({
@@ -140,7 +142,13 @@ describe("getPublishedHorse (S9-05 invite-only gating)", () => {
 	});
 
 	it("S13-10: returns the wellbeing row when present", async () => {
-		const wellbeing = { vetCheckStatus: "ALL_CLEAR", vetCheckedAt: null, trainingLoad: "LIGHT", retirementPlan: "Retire to stud", updatedAt: new Date() };
+		const wellbeing = {
+			vetCheckStatus: "ALL_CLEAR",
+			vetCheckedAt: null,
+			trainingLoad: "LIGHT",
+			retirementPlan: "Retire to stud",
+			updatedAt: new Date(),
+		};
 		mockGetPublishedHorseById.mockResolvedValue({
 			id: "h-1",
 			organizationId: "org-1",

@@ -41,7 +41,11 @@ export function applyFeedFilter(
 			return true;
 		}
 		if (filter.kind && item.kind !== filter.kind) return false;
-		if (filter.kind === "story" && filter.category && item.story?.category !== filter.category) {
+		if (
+			filter.kind === "story" &&
+			filter.category &&
+			item.story?.category !== filter.category
+		) {
 			return false;
 		}
 		if (spaces && (!item.spaceId || !spaces.has(item.spaceId))) return false;

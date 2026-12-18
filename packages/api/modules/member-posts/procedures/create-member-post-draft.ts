@@ -40,7 +40,10 @@ export const createMemberPostDraft = adminProcedure
 					(v.audienceType !== "community" && v.audienceType !== "charity") ||
 					!v.updateType ||
 					v.updateType === "wellbeing",
-				{ message: "Only the Wellbeing tag can be used without a horse.", path: ["updateType"] },
+				{
+					message: "Only the Wellbeing tag can be used without a horse.",
+					path: ["updateType"],
+				},
 			)
 			.refine((v) => v.audienceType !== "insideTrack" || (!v.horseId && !v.updateType), {
 				message: "An Inside Track piece has no horse or update type.",

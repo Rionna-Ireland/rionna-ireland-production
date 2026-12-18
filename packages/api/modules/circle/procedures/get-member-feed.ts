@@ -16,11 +16,9 @@ import { CLOSED_POLL_VISIBLE_MS } from "../../polls/lib/poll-view";
 import { toPollFeedItem } from "../../polls/lib/to-feed-item";
 import { getFollowedHorseIds } from "../../racing/horses/lib/horse-follows";
 import { enrichPosts } from "../lib/author-identity";
-import { type FeedFilterInput, applyFeedFilter } from "../lib/feed-filter";
 import { type FeaturedCard, getFeaturedQa } from "../lib/featured-qa";
+import { type FeedFilterInput, applyFeedFilter } from "../lib/feed-filter";
 import { readMemberFeedBuffer, writeMemberFeedBuffer } from "../lib/member-feed-cache";
-import { POST_SPACE_TYPES } from "../lib/space-types";
-import { getStoryFeedItems } from "../lib/story-feed-items";
 import {
 	type MemberFeedItem,
 	extractPosts,
@@ -28,6 +26,8 @@ import {
 	textValue,
 	toFeedItem,
 } from "../lib/parse-post";
+import { POST_SPACE_TYPES } from "../lib/space-types";
+import { getStoryFeedItems } from "../lib/story-feed-items";
 
 export interface MemberFeedResult {
 	ok: boolean;
@@ -118,15 +118,16 @@ export const getMemberFeed = memberProcedure
 
 		const announcementSpaceId = orgMetadata.circle?.communitySpaceId;
 		// Only the first page carries the featured card (it sits above the list).
-		const featured = input.spaceId || input.page > 1
-			? null
-			: await getFeaturedQa({
-					organizationId: input.organizationId,
-					orgSlug: org.slug,
-					eventsSpaceId: orgMetadata.circle?.eventsSpaceId,
-					userId: user.id,
-					circleMemberId: member.circleMemberId,
-				});
+		const featured =
+			input.spaceId || input.page > 1
+				? null
+				: await getFeaturedQa({
+						organizationId: input.organizationId,
+						orgSlug: org.slug,
+						eventsSpaceId: orgMetadata.circle?.eventsSpaceId,
+						userId: user.id,
+						circleMemberId: member.circleMemberId,
+					});
 
 		// Serve pages from the short-lived merged buffer when we have one
 		// (FABLE_AUDIT P4): "load more" then costs zero Circle calls, and the
@@ -525,7 +526,10 @@ export const getMemberFeed = memberProcedure
 		if (orgMetadata.features?.news !== false) {
 			try {
 				const now = new Date();
-				for (const item of await getStoryFeedItems({ organizationId: input.organizationId, now })) {
+				for (const item of await getStoryFeedItems({
+					organizationId: input.organizationId,
+					now,
+				})) {
 					merged.push(item);
 				}
 			} catch (error) {

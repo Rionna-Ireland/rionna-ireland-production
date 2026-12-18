@@ -1,6 +1,5 @@
-import { describe, expect, it } from "vitest";
-
 import type { OrganizationMetadata } from "@repo/database";
+import { describe, expect, it } from "vitest";
 
 import { buildFeedChips } from "../lib/build-feed-chips";
 import type { MemberSpace } from "../lib/types";
@@ -57,7 +56,15 @@ describe("buildFeedChips", () => {
 		const spaces = [ANNOUNCEMENTS, NETWORKING];
 		const chips = buildFeedChips({ spaces, metadata: {}, horseSpaceIds: new Set() });
 
-		expect(chips.map((c) => c.kind)).toEqual(["all", "news", "charity", "wellbeing", "polls", "space", "space"]);
+		expect(chips.map((c) => c.kind)).toEqual([
+			"all",
+			"news",
+			"charity",
+			"wellbeing",
+			"polls",
+			"space",
+			"space",
+		]);
 	});
 
 	it("emits the space's own id in spaceIds for a space chip", () => {
@@ -83,7 +90,11 @@ describe("buildFeedChips", () => {
 	});
 
 	it("treats a space as a horse space via horseSpaceIds even when spaceGroupId doesn't match metadata", () => {
-		const driftedHorse = space({ id: "h3", name: "Drifted Horse", spaceGroupId: "other-group" });
+		const driftedHorse = space({
+			id: "h3",
+			name: "Drifted Horse",
+			spaceGroupId: "other-group",
+		});
 		const chips = buildFeedChips({
 			spaces: [driftedHorse],
 			metadata: METADATA,
@@ -162,6 +173,13 @@ describe("buildFeedChips", () => {
 			},
 			horseSpaceIds: new Set(),
 		});
-		expect(chips.map((c) => c.label)).toEqual(["All", "News", "Charity", "Wellbeing", "Polls", "Q&A"]);
+		expect(chips.map((c) => c.label)).toEqual([
+			"All",
+			"News",
+			"Charity",
+			"Wellbeing",
+			"Polls",
+			"Q&A",
+		]);
 	});
 });

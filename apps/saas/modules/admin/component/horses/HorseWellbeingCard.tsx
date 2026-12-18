@@ -75,13 +75,18 @@ export function HorseWellbeingCard({ horseId, wellbeing }: HorseWellbeingCardPro
 		<Card>
 			<CardHeader>
 				<CardTitle>{t("admin.horses.wellbeing.title")}</CardTitle>
-				<p className="text-sm text-muted-foreground">{t("admin.horses.wellbeing.description")}</p>
+				<p className="text-sm text-muted-foreground">
+					{t("admin.horses.wellbeing.description")}
+				</p>
 			</CardHeader>
 			<CardContent className="gap-4 grid grid-cols-1">
 				<div className="gap-4 md:grid-cols-3 grid grid-cols-1">
 					<div className="gap-1.5 flex flex-col">
 						<Label>{t("admin.horses.wellbeing.vetCheck")}</Label>
-						<Select value={vet || "none"} onValueChange={(v) => setVet(v === "none" ? "" : v)}>
+						<Select
+							value={vet || "none"}
+							onValueChange={(v) => setVet(v === "none" ? "" : v)}
+						>
 							<SelectTrigger>
 								<SelectValue />
 							</SelectTrigger>
@@ -97,11 +102,18 @@ export function HorseWellbeingCard({ horseId, wellbeing }: HorseWellbeingCardPro
 					</div>
 					<div className="gap-1.5 flex flex-col">
 						<Label>{t("admin.horses.wellbeing.vetCheckedAt")}</Label>
-						<Input type="date" value={checkedAt} onChange={(e) => setCheckedAt(e.target.value)} />
+						<Input
+							type="date"
+							value={checkedAt}
+							onChange={(e) => setCheckedAt(e.target.value)}
+						/>
 					</div>
 					<div className="gap-1.5 flex flex-col">
 						<Label>{t("admin.horses.wellbeing.trainingLoad")}</Label>
-						<Select value={load || "none"} onValueChange={(v) => setLoad(v === "none" ? "" : v)}>
+						<Select
+							value={load || "none"}
+							onValueChange={(v) => setLoad(v === "none" ? "" : v)}
+						>
 							<SelectTrigger>
 								<SelectValue />
 							</SelectTrigger>

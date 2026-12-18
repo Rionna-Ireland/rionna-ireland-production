@@ -560,8 +560,10 @@
 				"title": "Social Links",
 				"website": "Website",
 				"instagram": "Instagram",
-				"twitter": "Twitter",
-				"facebook": "Facebook"
+				"twitter": "X",
+				"facebook": "Facebook",
+				"linkedin": "LinkedIn",
+				"tiktok": "TikTok"
 			},
 			"racing": {
 				"title": "Racing Provider",

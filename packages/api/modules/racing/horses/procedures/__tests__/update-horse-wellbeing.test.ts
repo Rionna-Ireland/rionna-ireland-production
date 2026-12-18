@@ -63,7 +63,13 @@ describe("updateHorseWellbeing", () => {
 		mockGetHorseById.mockResolvedValue({ id: "h-1", organizationId: "org-1" });
 		await call(
 			updateHorseWellbeing,
-			{ horseId: "h-1", vetCheckStatus: null, vetCheckedAt: null, trainingLoad: null, retirementPlan: null },
+			{
+				horseId: "h-1",
+				vetCheckStatus: null,
+				vetCheckedAt: null,
+				trainingLoad: null,
+				retirementPlan: null,
+			},
 			ctx,
 		);
 		expect(mockUpsert).toHaveBeenCalledWith("h-1", {

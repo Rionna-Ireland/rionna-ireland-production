@@ -5,7 +5,11 @@ import { z } from "zod";
 import { memberProcedure } from "../../../orpc/procedures";
 import { buildFeedChips } from "../lib/build-feed-chips";
 import { getHorseSpaceIds } from "../lib/horse-space-ids";
-import { fetchMemberSpaces, getMemberSpacesCached, writeMemberSpacesCache } from "../lib/member-spaces";
+import {
+	fetchMemberSpaces,
+	getMemberSpacesCached,
+	writeMemberSpacesCache,
+} from "../lib/member-spaces";
 import type { ListFeedChipsResult } from "../lib/types";
 
 const FIXED_CHIPS_FOR_NON_MEMBER: ListFeedChipsResult["chips"] = [

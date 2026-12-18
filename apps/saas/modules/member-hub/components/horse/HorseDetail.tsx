@@ -177,7 +177,9 @@ export function HorseDetail({ horse, organizationId, homeHref, followsEnabled }:
 							</WellbeingRow>
 						) : null}
 						{horse.retirementPlan ? (
-							<WellbeingRow>{t("retirementPlan", { plan: horse.retirementPlan })}</WellbeingRow>
+							<WellbeingRow>
+								{t("retirementPlan", { plan: horse.retirementPlan })}
+							</WellbeingRow>
 						) : null}
 						{horse.wellbeingUpdates.map((u) => (
 							<li key={u.id}>

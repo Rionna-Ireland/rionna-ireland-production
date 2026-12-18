@@ -124,6 +124,8 @@ export interface OrganizationMetadata {
 			instagram?: string;
 			twitter?: string;
 			facebook?: string;
+			linkedin?: string;
+			tiktok?: string;
 		};
 	};
 	features?: Record<string, boolean>;
