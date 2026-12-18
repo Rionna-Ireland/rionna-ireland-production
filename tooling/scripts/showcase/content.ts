@@ -1679,8 +1679,8 @@ export const INSIDE_TRACK: InsideTrackFixture[] = [
 		topic: "form",
 		title: "Short heads, necks and lengths: how a race is measured",
 		paragraphs: [
-			"When horses finish close together, the gaps are described in a set order. The smallest is a short head, then a head, then a neck. After that the margins are measured in lengths, and a length is roughly the length of a horse.",
-			"Each horse's distance is given from the one in front of it, not from the winner. A result that reads '1, 2 1/2, 1/2' means second was beaten two and a half lengths, and third was a further half length behind second.",
+			"When horses finish close together, the gaps are described in a set order. The smallest is a nose, then a short head, a head and a neck. After that the margins are measured in lengths, and a length is roughly the length of a horse.",
+			"Each horse's distance is given from the one in front of it, not from the winner. Winning distances of '2 1/2, 1/2' mean second was beaten two and a half lengths, and third was a further half length behind second.",
 			"When a finish is too close to call by eye, the judge studies the photo finish. It is why a result can take a minute or two to be announced.",
 			"These margins are worth reading in a horse's form. A horse beaten a neck was nearly there. A horse beaten twenty lengths probably had a bad day or a very good opponent.",
 		],
