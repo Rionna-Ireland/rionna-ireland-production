@@ -88,6 +88,13 @@ export async function backfillHorseHistory(
         if (existing.finishingPosition == null && run.result.finishingPosition != null) {
           fill.finishingPosition = run.result.finishingPosition;
         }
+        if (
+          existing.finishingPosition == null &&
+          existing.outcomeCode == null &&
+          run.result.outcomeCode != null
+        ) {
+          fill.outcomeCode = run.result.outcomeCode;
+        }
         if (existing.beatenLengths == null && run.result.beatenLengths != null) {
           fill.beatenLengths = run.result.beatenLengths;
         }
@@ -122,6 +129,7 @@ export async function backfillHorseHistory(
           trainerId: horse.trainerId,
           ...(run.entry.fieldSize != null ? { fieldSize: run.entry.fieldSize } : {}),
           finishingPosition: run.result.finishingPosition ?? null,
+          outcomeCode: run.result.outcomeCode ?? null,
           beatenLengths: run.result.beatenLengths ?? null,
           ratingAchieved: run.result.ratingAchieved ?? null,
           timeformComment: run.result.timeformComment ?? null,

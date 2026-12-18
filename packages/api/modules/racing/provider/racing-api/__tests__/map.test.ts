@@ -9,6 +9,7 @@ import {
 	mapResult,
 	mapHorseHistory,
 	num,
+	outcomeCode,
 	parseDistF,
 } from "../map";
 
@@ -21,6 +22,19 @@ describe("num", () => {
 		["PU", undefined],
 	])("num(%o) === %o", (input, expected) => {
 		expect(num(input)).toBe(expected);
+	});
+});
+
+describe("outcomeCode", () => {
+	it.each([
+		["PU", "PU"],
+		[" ur ", "UR"],
+		["3", undefined],
+		["-", undefined],
+		["", undefined],
+		[undefined, undefined],
+	])("outcomeCode(%o) === %o", (input, expected) => {
+		expect(outcomeCode(input)).toBe(expected);
 	});
 });
 
@@ -252,7 +266,7 @@ describe("mapResult", () => {
 		expect(winner?.timeformComment).toBe("stayed on");
 	});
 
-	it("ignores runners with a non-numeric position", () => {
+	it("keeps the outcome code of runners with a non-numeric position", () => {
 		const result = mapResult({
 			race_id: "rac_9",
 			runners: [
@@ -263,6 +277,7 @@ describe("mapResult", () => {
 		expect(
 			result.entries.find((e) => e.providerEntryId === "rac_9_h1")?.finishingPosition,
 		).toBeUndefined();
+		expect(result.entries.map((e) => e.outcomeCode)).toEqual(["PU", undefined]);
 		expect(
 			result.entries.find((e) => e.providerEntryId === "rac_9_h2")?.finishingPosition,
 		).toBe(2);

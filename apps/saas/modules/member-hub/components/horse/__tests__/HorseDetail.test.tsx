@@ -61,7 +61,7 @@ describe("HorseDetail", () => {
 		const html = render({
 			...empty,
 			story: "A long story",
-			results: [{ id: "r1", race: "Naas, 6f", position: "3rd", field: 11, date: "21 June" }],
+			results: [{ id: "r1", race: "Naas, 6f", position: "3rd", outcome: null, field: 11, date: "21 June" }],
 			updates: [
 				{
 					id: "u1",
@@ -85,6 +85,23 @@ describe("HorseDetail", () => {
 		const html = render({ ...empty, retirementPlan: "Retire to stud" });
 		expect(html).toContain('data-section="wellbeing"');
 		expect(html).toContain("retirementPlan");
+	});
+
+	it("says why a result has no position", () => {
+		const html = render({
+			...empty,
+			results: [
+				{
+					id: "r1",
+					race: "Thurles, 2m6f",
+					position: null,
+					outcome: "pulled up",
+					field: 16,
+					date: "3 December",
+				},
+			],
+		});
+		expect(html).toContain("Thurles, 2m6f, pulled up");
 	});
 
 	it("hides Follow when follows are switched off", () => {

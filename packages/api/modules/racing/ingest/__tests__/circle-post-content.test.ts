@@ -70,9 +70,23 @@ describe("buildCirclePostContent", () => {
 		expect(buildCirclePostContent("RAN", horse, race, { finishingPosition: 3, jockeyName: null }, undefined)!.body)
 			.toBe("My Boy Harry finished 3rd in the Novice Stakes at Brighton.");
 	});
-	it("RAN null position → completed fallback", () => {
+	it("RAN null position → neutral ran fallback", () => {
 		expect(buildCirclePostContent("RAN", horse, race, { finishingPosition: null, jockeyName: null }, 8)!.body)
-			.toBe("My Boy Harry completed the Novice Stakes at Brighton.");
+			.toBe("My Boy Harry ran in the Novice Stakes at Brighton.");
+	});
+
+	it("RAN with an outcome code → says what happened", () => {
+		const c = buildCirclePostContent(
+			"RAN",
+			horse,
+			race,
+			{ finishingPosition: null, outcomeCode: "PU", jockeyName: null },
+			8,
+		);
+		expect(c).toEqual({
+			title: "My Boy Harry was pulled up",
+			body: "My Boy Harry was pulled up in the Novice Stakes at Brighton.",
+		});
 	});
 
 	describe("RAN → details block (Amendment A1)", () => {
@@ -112,7 +126,7 @@ describe("buildCirclePostContent", () => {
 				8,
 			);
 			expect(c!.body).toBe(
-				"My Boy Harry completed the Novice Stakes at Brighton. Eoghan Finegan rode. 2m6f, going Soft.",
+				"My Boy Harry ran in the Novice Stakes at Brighton. Eoghan Finegan rode. 2m6f, going Soft.",
 			);
 		});
 		it("win → omits missing parts gracefully (jockey only)", () => {
@@ -151,7 +165,7 @@ describe("buildCirclePostContent", () => {
 		});
 		it("fallback → all detail fields null reproduces today's exact string (backward compat)", () => {
 			expect(buildCirclePostContent("RAN", horse, race, { finishingPosition: null, jockeyName: null }, 8)!.body)
-				.toBe("My Boy Harry completed the Novice Stakes at Brighton.");
+				.toBe("My Boy Harry ran in the Novice Stakes at Brighton.");
 		});
 	});
 	it("null race name → 'race'", () => {

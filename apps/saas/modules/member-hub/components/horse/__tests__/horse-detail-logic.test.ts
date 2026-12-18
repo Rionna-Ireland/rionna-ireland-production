@@ -73,6 +73,14 @@ describe("horse-detail-logic", () => {
 						race: race("2026-06-01T14:00:00Z"),
 					},
 					{
+						id: "r3",
+						status: "RAN",
+						finishingPosition: null,
+						outcomeCode: "PU",
+						fieldSize: 16,
+						race: race("2026-06-22T14:00:00Z"),
+					},
+					{
 						id: "r2",
 						status: "RAN",
 						finishingPosition: null,
@@ -90,9 +98,11 @@ describe("horse-detail-logic", () => {
 			declaredDate: "Fri 10 Jul",
 		});
 		expect(v.results.map((r) => [r.id, r.position, r.field, r.date])).toEqual([
+			["r3", null, 16, "22 June"],
 			["r2", null, null, "21 June"],
 			["r1", "3rd", 11, "1 June"],
 		]);
+		expect(v.results.map((r) => r.outcome)).toEqual(["pulled up", null, null]);
 	});
 
 	it("builds story, pedigree and wellbeing", () => {

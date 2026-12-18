@@ -137,7 +137,20 @@ describe("buildPushContent", () => {
         finishingPosition: null,
       });
       expect(result.triggerType).toBe("RACE_RESULT");
-      expect(result.title).toContain("Pink Jasmine");
+      expect(result.title).toBe("Pink Jasmine ran at Leopardstown");
+      expect(result.body).not.toContain("N/A");
+    });
+
+    it.each([
+      ["UR", "Pink Jasmine unseated rider"],
+      ["PU", "Pink Jasmine was pulled up"],
+    ])("says what happened for outcome code %s", (outcomeCode, title) => {
+      const result = buildPushContent("RAN", mockHorse, mockRace, {
+        finishingPosition: null,
+        outcomeCode,
+      });
+      expect(result.title).toBe(title);
+      expect(result.body).toContain(`${title} in `);
     });
   });
 

@@ -282,6 +282,46 @@ describe("checkForResults", () => {
 		});
 	});
 
+	it("stores the outcome code of a non-finisher and passes it on", async () => {
+		mockRaceFindMany.mockResolvedValue([
+			{
+				id: "race-1",
+				providerEntityId: "provider-race-1",
+				name: "Race 1",
+				postTime: new Date("2026-04-13T10:00:00Z"),
+				meeting: { course: { name: "Ascot" } },
+				entries: [
+					{
+						id: "entry-1",
+						providerEntityId: "provider-entry-1",
+						status: "DECLARED",
+						finishingPosition: null,
+						notifiedStates: [],
+						horse: { id: "horse-1", name: "Gooloogong" },
+						jockey: null,
+					},
+				],
+			},
+		]);
+		mockRaceEntryUpdate.mockResolvedValueOnce({ id: "entry-1", status: "RAN", outcomeCode: "UR" });
+		mockHorseFindUnique.mockResolvedValue({ nextEntryId: null, latestEntryId: null });
+		const provider = {
+			getRaceResult: vi.fn().mockResolvedValue({
+				providerRaceId: "provider-race-1",
+				entries: [{ providerEntryId: "provider-entry-1", outcomeCode: "UR" }],
+			}),
+		};
+
+		await checkForResults("org-1", provider as never);
+
+		expect(mockRaceEntryUpdate.mock.calls[0][0].data).toMatchObject({
+			status: "RAN",
+			finishingPosition: null,
+			outcomeCode: "UR",
+		});
+		expect(mockHandleStatusTransition.mock.calls[0][3]).toMatchObject({ outcomeCode: "UR" });
+	});
+
 	it("passes fieldSize (provider runner count), distance/going and jockey name to handleStatusTransition", async () => {
 		mockRaceFindMany.mockResolvedValue([
 			{

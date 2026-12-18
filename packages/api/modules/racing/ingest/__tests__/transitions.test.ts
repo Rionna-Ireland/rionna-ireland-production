@@ -447,6 +447,18 @@ describe("handleStatusTransition", () => {
 		});
 	});
 
+	it("passes the outcome code to the push and the Circle post", async () => {
+		await handleStatusTransition(
+			"org-1",
+			mockHorse,
+			mockRace,
+			{ ...makeEntry("RAN", ["DECLARED"]), outcomeCode: "UR" },
+			"DECLARED",
+		);
+		expect(mockSendPush.mock.calls[0][0].title).toBe("Pink Jasmine unseated rider");
+		expect(mockPostToCircle.mock.calls[0][0].raceEntry.outcomeCode).toBe("UR");
+	});
+
 	it("passes fieldSize through to postRaceUpdateToCircle when provided", async () => {
 		await handleStatusTransition(
 			"org-1",

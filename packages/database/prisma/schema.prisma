@@ -701,6 +701,8 @@ model RaceEntry {
   trainer   Trainer? @relation(fields: [trainerId], references: [id])
 
   finishingPosition Int?
+  // Provider result code when there is no numeric position, e.g. "PU", "UR".
+  outcomeCode       String?
   beatenLengths     Decimal? @db.Decimal(5, 2)
   ratingAchieved    Int?
   timeformComment   String?  @db.Text
