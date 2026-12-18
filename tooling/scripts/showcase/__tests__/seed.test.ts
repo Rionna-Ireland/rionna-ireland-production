@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { CHARITY, INSIDE_TRACK, NEWS, OFFERS } from "../content";
 import { memoryLedger } from "../ledger";
 import { PENDING_KIND } from "../runtime";
 import { runSeed, SEED_NOTIFIED_STATES } from "../seed";
@@ -267,5 +268,66 @@ describe("fixtures", () => {
 		expect(POSTS.some((p) => p.space.startsWith("horse:"))).toBe(true);
 		const text = JSON.stringify([HORSES, EVENTS, POSTS]);
 		expect(text).not.toMatch(/lorem|ipsum/i);
+	});
+});
+
+describe("demo content rules (S18-09)", () => {
+	const strings = (v: unknown): string[] =>
+		typeof v === "string"
+			? [v]
+			: v && typeof v === "object"
+				? Object.values(v).flatMap(strings)
+				: [];
+	const copy = strings([HORSES, EVENTS, POSTS, INSIDE_TRACK, OFFERS, CHARITY, NEWS]).join("\n");
+
+	it("has enough charities, offers and articles, each with pictures", () => {
+		const withLogo = CHARITY.partners.filter((p) => p.logoUrl);
+		expect(withLogo.length).toBeGreaterThanOrEqual(3);
+		expect(new Set(CHARITY.partners.map((p) => p.name)).size).toBe(CHARITY.partners.length);
+		expect(OFFERS).toHaveLength(8);
+		for (const o of OFFERS) expect(o.imageUrl).toBeTruthy();
+		expect(INSIDE_TRACK.length).toBeGreaterThanOrEqual(10);
+	});
+
+	it("gives every article its own image and key, and does not repeat the ones already live", () => {
+		const images = INSIDE_TRACK.map((a) => a.imageUrl);
+		expect(images.every(Boolean)).toBe(true);
+		expect(new Set(images).size).toBe(images.length);
+		expect(new Set(INSIDE_TRACK.map((a) => a.key)).size).toBe(INSIDE_TRACK.length);
+		expect(new Set(OFFERS.map((o) => o.key)).size).toBe(OFFERS.length);
+		expect(INSIDE_TRACK.map((a) => a.key)).not.toEqual(
+			expect.arrayContaining([expect.stringMatching(/^it-(start|racecard|declared|going)$/)]),
+		);
+	});
+
+	it("covers form, training, race days and welfare at least twice each", () => {
+		for (const topic of ["form", "training", "raceDay", "welfare"] as const)
+			expect(INSIDE_TRACK.filter((a) => a.topic === topic).length).toBeGreaterThanOrEqual(2);
+	});
+
+	it("keeps the copy free of em dashes, ownership wording and a fixed charity amount", () => {
+		expect(copy).not.toContain("\u2014");
+		expect(copy).not.toMatch(/\bowners?\b|ownership|\bowned by\b|your (horse|filly|mare)/i);
+		expect(copy).not.toMatch(/five percent|percent of every membership/i);
+		expect(copy).not.toMatch(/Naas Racecourse|Ardnagashel|Larchfield/);
+	});
+});
+
+describe("charity partners next to an existing programme (S18-09)", () => {
+	it("adds the partners to it, since only one programme can be current", async () => {
+		const { ctx, writes, ledger } = makeCtx({}, memoryLedger(), {
+			dbOverrides: { charityConfig: { findFirst: () => ({ id: "real-config" }) } },
+		});
+		await runSeed(ctx, options());
+
+		expect(writes.filter((w) => w.model === "charityConfig")).toHaveLength(0);
+		const partners = writes.filter((w) => w.model === "charity");
+		expect(partners.map((w) => w.args.data.charityConfigId)).toEqual(
+			CHARITY.partners.map(() => "real-config"),
+		);
+		expect((await ledger.list()).filter((e) => e.kind === "charity")).toHaveLength(
+			CHARITY.partners.length,
+		);
+		expect(WIPE_ORDER).toContain("charity");
 	});
 });

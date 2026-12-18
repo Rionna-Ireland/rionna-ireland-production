@@ -191,7 +191,7 @@ export const HORSES: HorseFixture[] = [
 		story: "Foaled in a Meath paddock on a wet April night, Hawthorn Ridge was the last of the crop to get to her feet and the first to find the gate. Cormac broke her himself in the spring of her two-year-old year and has said more than once that he has not had a filly pick things up so cleanly. She won her maiden on soft ground at Naas and has been placed in her last two starts since, each time finishing like a train. The plan is to keep her over a mile and a quarter and see whether she wants more.",
 		trainerNotes:
 			"Settles beautifully in her work now. Better on an easy surface. Mile and a quarter is the current target.",
-		ownershipBlurb: "Owned by the Rionna club: every member has a share of her story.",
+		ownershipBlurb: "A Rionna club filly: every member is part of her story.",
 		photos: [
 			{ url: IMAGES.bayFilly, caption: "Hawthorn Ridge in the paddock, early morning" },
 			{ url: IMAGES.horseField, caption: "Out in the field after a good gallop" },
@@ -315,7 +315,7 @@ export const HORSES: HorseFixture[] = [
 		bio: "A flashy chestnut colt with a white blaze and plenty of presence. Loves a bit of company on the gallops and does everything with his ears pricked.",
 		story: "Bought as a yearling for less than he looks, Kilcullen Boy has made the whole yard feel clever. He won his first two starts over a mile before running into a good one at the Curragh, and has been waiting for the right ground since. This week he is declared for a handicap at Naas on Saturday, and Cormac is quietly confident.",
 		trainerNotes: "Likes good ground. Keen early, so a settled pace suits.",
-		ownershipBlurb: "Owned by the Rionna club.",
+		ownershipBlurb: "A Rionna club horse.",
 		photos: [
 			{ url: IMAGES.chestnutColt, caption: "Kilcullen Boy, fresh out of the wash box" },
 			{ url: IMAGES.horseCloseUp, caption: "All ears" },
@@ -460,7 +460,7 @@ export const HORSES: HorseFixture[] = [
 		bio: "A tough, honest grey mare who has won over hurdles and is now working back to a fitness level that will do her justice.",
 		story: "Misty Furrow came to the yard as a bumper winner with a big engine and not a lot of manners. A winter of schooling later and she is a different mare: patient at her hurdles, brave at the last. She is entered for a mares' novice hurdle at Down Royal and the team is hoping the ground comes up soft.",
 		trainerNotes: "Wants soft ground and two and a half miles. Jumps well.",
-		ownershipBlurb: "Owned by the Rionna club.",
+		ownershipBlurb: "A Rionna club horse.",
 		photos: [
 			{ url: IMAGES.greyMare, caption: "Misty Furrow on a soft morning" },
 			{ url: IMAGES.stableWindow, caption: "Checking on the yard" },
@@ -602,7 +602,7 @@ export const HORSES: HorseFixture[] = [
 		bio: "The yard's elder statesman. A dark bay gelding who has won at four tracks and knows exactly what he is doing.",
 		story: "Every yard needs one: the horse who leads the youngsters up the gallops, teaches the new arrivals manners, and still shows up on a Saturday to win a handicap chase. Old Boreen has done it all, and at nine he is not done. He will run at Galway again in the spring if the ground is right.",
 		trainerNotes: "Likes a trip and a sound surface. Keep him fresh.",
-		ownershipBlurb: "Owned by the Rionna club.",
+		ownershipBlurb: "A Rionna club horse.",
 		photos: [
 			{ url: IMAGES.darkGelding, caption: "Old Boreen, still looking the part" },
 			{ url: IMAGES.barn, caption: "His usual spot by the barn door" },
@@ -703,7 +703,7 @@ export const HORSES: HorseFixture[] = [
 		bio: "A big, rangy grey gelding who is learning his job over fences. All heart, occasionally all legs.",
 		story: "Saltmarsh Dancer has been a project, and a rewarding one. He is a big horse who took his time to grow into himself, but this season he has finally put it together and won a novice hurdle at Limerick. He was due to run again this week but has been taken out with a slight setback; the team will give him the time he needs.",
 		trainerNotes: "Big horse, needs time. Do not rush.",
-		ownershipBlurb: "Owned by the Rionna club.",
+		ownershipBlurb: "A Rionna club horse.",
 		photos: [
 			{ url: IMAGES.greyGelding, caption: "Saltmarsh Dancer in the early light" },
 			{ url: IMAGES.stalls, caption: "Between the stalls" },
@@ -815,7 +815,7 @@ export const HORSES: HorseFixture[] = [
 		bio: "A well-made bay mare from the west with a lovely temperament. Just arrived at the yard, with our founding members getting the first look.",
 		story: "Corrib Whisper is the newest face in the yard and we are bringing her along quietly, with the founding members getting the first look. She has three runs behind her from her previous yard and is learning Cormac's routine, with a first run for the club pencilled in for the new year.",
 		trainerNotes: "Early days. Quiet, willing, a pleasure to deal with.",
-		ownershipBlurb: "Owned by the Rionna club. Founding members first.",
+		ownershipBlurb: "A Rionna club horse. Founding members first.",
 		photos: [{ url: IMAGES.bayMare, caption: "Corrib Whisper, settling in" }],
 		sortOrder: 6,
 		inviteOnly: true,
@@ -1402,7 +1402,7 @@ export const POSTS: PostFixture[] = [
 		title: "Our charity total: thank you",
 		paragraphs: [
 			"Thanks to all of you, this season's charity has passed the halfway mark of its goal.",
-			"Five percent of every membership goes straight to the cause, and you can see the running total on the Paddock tab.",
+			"You can see the running total on the Paddock tab, and vote on where it goes next.",
 		],
 		imageUrl: IMAGES.stoneHouse,
 		comments: [
@@ -1593,51 +1593,19 @@ export interface InsideTrackFixture {
 	key: string;
 	title: string;
 	paragraphs: string[];
+	/** Only used by the tests, to check the explainers cover each topic. */
+	topic?: "form" | "training" | "raceDay" | "welfare";
 	pinned?: boolean;
 	imageUrl?: string;
 	videoUrl?: string;
 }
 
+// Four articles are already live in Circle (created by hand 2026-08-27) and are left out here so they are
+// not posted twice: Welcome, How to read a racecard, What does 'declared' mean, Going explained.
 export const INSIDE_TRACK: InsideTrackFixture[] = [
 	{
-		key: "it-start",
-		pinned: true,
-		title: "Start here: welcome to the Inside Track",
-		paragraphs: [
-			"This is your home for everything educational at Rionna: short explainers, videos and guides that make racing make sense.",
-			"Start with the pinned pieces, then check back every week for something new.",
-		],
-		imageUrl: IMAGES.greenFields,
-	},
-	{
-		key: "it-racecard",
-		pinned: true,
-		title: "How to read a racecard",
-		paragraphs: [
-			"A racecard packs a lot into a small space: the horse's number, its recent form, the weight it carries, the trainer and jockey.",
-			"Form figures read left to right with the most recent run last, so '3212' means the horse finished second last time out. F is a fall, P is pulled up, U is unseated.",
-			"Next time one of our horses is declared, open the racecard and see how much of it you can decode.",
-		],
-	},
-	{
-		key: "it-declared",
-		pinned: true,
-		title: "What does 'declared' actually mean?",
-		paragraphs: [
-			"Entering and declaring are two different steps. An entry says a horse might run; trainers enter several races to keep their options open.",
-			"A declaration is the commitment, made 24 to 48 hours before the race: the horse is running, and it gets a number and a jockey.",
-		],
-	},
-	{
-		key: "it-going",
-		title: "Going explained: from firm to heavy",
-		paragraphs: [
-			"The 'going' describes the ground: firm, good to firm, good, good to soft, soft and heavy. It is measured with a GoingStick and reported before each meeting.",
-			"Some horses love fast ground, others need cut in it. Trainers often wait for the right going before they declare.",
-		],
-	},
-	{
 		key: "it-video-day",
+		topic: "training",
 		title: "A day in the life at the yard (video)",
 		paragraphs: ["Follow a morning in the yard from first lot to feeding time."],
 		videoUrl: VIDEO_URL,
@@ -1645,11 +1613,121 @@ export const INSIDE_TRACK: InsideTrackFixture[] = [
 	},
 	{
 		key: "it-video-trainer",
-		title: "Cormac explains: how a horse gets race-fit (video)",
+		topic: "training",
+		title: "Cormac explains: getting race-fit (video)",
 		paragraphs: [
 			"Six weeks, a lot of canters and some very good hay. Cormac talks us through it.",
 		],
 		videoUrl: VIDEO_URL,
+		imageUrl: IMAGES.gallop,
+	},
+	{
+		key: "it-handicap",
+		topic: "form",
+		title: "What is a handicap, and what is a rating?",
+		paragraphs: [
+			"In a handicap, every horse is given an official rating by the handicapper. In Ireland that is the Irish Horseracing Regulatory Board, and in Britain it is the British Horseracing Authority.",
+			"The better the rating, the more weight the horse carries. The idea is to bring the field together, so that on paper every runner has a fair chance of winning.",
+			"Ratings move with results. A horse that wins usually goes up in the ratings, and one that runs poorly can come down. That is why trainers watch the handicapper as closely as they watch the weather.",
+			"Not every race is a handicap. In a maiden, the runners have never won. In a conditions race, the weights are set by simple rules, such as age and previous wins, and not by individual ratings.",
+		],
+		imageUrl: IMAGES.raceFinish,
+	},
+	{
+		key: "it-distances",
+		topic: "form",
+		title: "Short heads, necks and lengths",
+		paragraphs: [
+			"When horses finish close together, the gaps are described in a set order. The smallest is a nose, then a short head, a head and a neck. After that the margins are measured in lengths, and a length is roughly the length of a horse.",
+			"Each horse's distance is given from the one in front of it, not from the winner. Winning distances of '2 1/2, 1/2' mean second was beaten two and a half lengths, and third was a further half length behind second.",
+			"When a finish is too close to call by eye, the judge studies the photo finish. It is why a result can take a minute or two to be announced.",
+			"These margins are worth reading in a horse's form. A horse beaten a neck was nearly there. A horse beaten twenty lengths probably had a bad day or a very good opponent.",
+		],
+		imageUrl: IMAGES.racePack,
+	},
+	{
+		key: "it-first-lot",
+		topic: "training",
+		title: "First lot: a morning at the yard",
+		paragraphs: [
+			"A racing yard starts early. The first group of horses out in the morning is called first lot, and many yards send out two or three lots before the day is done.",
+			"Each horse is tacked up and ridden out by an exercise rider. Most mornings are steady work: walking, trotting and cantering to build fitness without wearing the horse out.",
+			"Faster work happens on the gallops, usually a few days a week and often in company, so the trainer can see how one horse compares with another.",
+			"When the horse comes home, it is washed down, walked until it is cool and comfortable, then fed and given time to rest. The rest is as much a part of training as the work.",
+		],
+		imageUrl: IMAGES.barn,
+	},
+	{
+		key: "it-learning",
+		topic: "training",
+		title: "How a young horse learns to be a racehorse",
+		paragraphs: [
+			"A young horse has to learn a lot before it ever sees a racecourse. First comes breaking in: getting used to a bridle, a saddle and a rider on its back, taken slowly and calmly.",
+			"Pre-training follows. The horse learns to walk, trot and canter in company, to go out on the gallops and to stand quietly while it is tacked up.",
+			"Later come the things a racecourse will throw at it: crowds, noise, a parade ring and the starting stalls. A good trainer introduces each one gradually, with plenty of patience.",
+			"Horses mature at different speeds. Some are ready to run as two-year-olds and others take until they are three or four, which is why there is no set timetable.",
+		],
+		imageUrl: IMAGES.bayFilly,
+	},
+	{
+		key: "it-race-day",
+		topic: "raceDay",
+		title: "Race day, from parade ring to post",
+		paragraphs: [
+			"Before the race, the jockey weighs out, so that the weight carried matches what the racecard says. Meanwhile the horse is saddled and led around the parade ring so everyone can see it.",
+			"The jockey is given final instructions by the trainer, mounts, and the horses go down to the start.",
+			"Once the race is over, the jockey weighs in again. Only when the result is confirmed can anyone be sure of the finishing order, because the stewards can hold an inquiry if something happened during the race.",
+			"Afterwards, the horse is washed, walked and looked over before it goes home. For the team, race day is long, but the horse's welfare comes first all the way through.",
+		],
+		imageUrl: IMAGES.racingSnow,
+	},
+	{
+		key: "it-flat-jumps",
+		topic: "raceDay",
+		title: "Flat and jumps: the two sides of racing",
+		paragraphs: [
+			"Flat racing is run with no obstacles, on turf or on an artificial all-weather surface. Distances run from about five furlongs to well over two miles.",
+			"Jump racing, also called National Hunt, takes place over hurdles or fences. The fences are bigger than hurdles, and chases are usually longer and tougher tests of stamina and jumping.",
+			"Racing goes on across the year in Ireland, but the Flat is the main show in spring, summer and early autumn, and jump racing takes over for the winter.",
+			"Many racing fans like one side more than the other. The best way to find out is to go to a meeting of each.",
+		],
+		imageUrl: IMAGES.raceBend,
+	},
+	{
+		key: "it-after-race",
+		topic: "welfare",
+		title: "After the race: how a horse is cared for",
+		paragraphs: [
+			"A race is hard work, and the care starts the moment the horse crosses the line. On course, a vet is on hand to check any horse that needs it.",
+			"The horse is walked until its breathing settles, washed down and given water. Back in the yard, the trainer or head lad checks it for any heat or swelling in the legs.",
+			"The next morning, the horse is often trotted up in front of the team. They watch it move on a straight line to spot any sign of discomfort, however small.",
+			"If there is any doubt, the horse is rested and the vet is called. A horse that is not right does not run, however good the entry looked on paper.",
+		],
+		imageUrl: IMAGES.stableWindow,
+	},
+	{
+		key: "it-rest",
+		topic: "welfare",
+		title: "Rest, turnout and time to be a horse",
+		paragraphs: [
+			"A racehorse spends most of its life as a horse first. Time in the field, with grass and company, is good for body and mind.",
+			"After a busy spell of racing, many horses are given a break. A few weeks, or a whole season, out in the field lets muscles and joints recover and lets the horse relax.",
+			"Back in the yard, a regular routine helps horses to feel safe: feeding times, work times and time out. Horses are creatures of habit.",
+			"When a horse comes back from a break, it is built up gradually, step by step, before it goes anywhere near a racecourse.",
+		],
+		imageUrl: IMAGES.greyMare,
+	},
+	{
+		key: "it-retirement",
+		topic: "welfare",
+		title: "Life after racing: a plan for every horse",
+		paragraphs: [
+			"A racehorse's career is a small part of its life. Many horses live well into their twenties, so what happens after racing matters a great deal.",
+			"Plenty of former racehorses go on to new careers, such as riding horses, eventing or show jumping. Fillies and mares can also go on to become broodmares.",
+			"The best time to think about retirement is before it happens. A good plan means that a horse leaves racing at the right time, to a home that suits its temperament and fitness.",
+			"It is one of the reasons we talk about welfare so openly at Rionna: we want every horse we follow to have a good life from start to finish.",
+		],
+		imageUrl: IMAGES.horseCloseUp,
 	},
 ];
 
@@ -1794,7 +1872,7 @@ export const OFFERS: OfferFixture[] = [
 	{
 		key: "country-house",
 		title: "Two nights for the price of one",
-		partnerName: "Ardnagashel House",
+		partnerName: "Glenmara House",
 		category: "hotel",
 		description:
 			"A country house hotel with a roaring fire and a view over the fields. Book two nights midweek and the second is on the house.",
@@ -1806,7 +1884,7 @@ export const OFFERS: OfferFixture[] = [
 	{
 		key: "town-boutique",
 		title: "15% off a weekend stay",
-		partnerName: "The Larchfield",
+		partnerName: "The Rowan Townhouse",
 		category: "hotel",
 		description:
 			"A beautifully restored townhouse hotel with a cracking breakfast. 15% off weekend stays for members.",
@@ -1827,8 +1905,8 @@ export const OFFERS: OfferFixture[] = [
 	},
 	{
 		key: "race-tickets",
-		title: "Two-for-one at Naas Racecourse",
-		partnerName: "Naas Racecourse",
+		title: "Two-for-one at Corrigmore Park Races",
+		partnerName: "Corrigmore Park Racecourse",
 		category: "racing",
 		description: "Bring a friend to the races. Two-for-one admission on selected fixtures.",
 		imageUrl: IMAGES.raceBend,
@@ -1860,22 +1938,38 @@ export const OFFERS: OfferFixture[] = [
 export const CHARITY = {
 	charityName: "Racing Hearts Ireland",
 	description:
-		"Racing Hearts Ireland is a fictional cause for this showcase: it stands in for the real charity the club will support. Five percent of every membership goes directly to it, and members vote on where the money goes each season.",
+		"Racing Hearts Ireland is a fictional cause for this showcase: it stands in for the real charity the club will support. Members vote on where the money goes each season.",
 	logoUrl: IMAGES.stoneHouse,
 	websiteUrl: "https://example.com/racing-hearts",
 	/** S18-08: several partners supported together; the first mirrors the config's own fields. */
 	partners: [
 		{
 			name: "Racing Hearts Ireland",
-			description: "A fictional cause for this showcase.",
+			description:
+				"A fictional cause for this showcase. It funds care and rehoming for horses leaving racing.",
 			url: "https://example.com/racing-hearts",
 			logoUrl: IMAGES.stoneHouse,
 		},
 		{
 			name: "Paddock Friends Trust",
-			description: "A second fictional cause, supported alongside the first.",
+			description:
+				"A fictional trust that pays for rest, rehabilitation and retraining for retired racehorses.",
 			url: "https://example.com/paddock-friends",
-			logoUrl: null,
+			logoUrl: IMAGES.horseCloseUp,
+		},
+		{
+			name: "Cloverdale Rest Trust",
+			description:
+				"A fictional charity that gives horses with long-term injuries a quiet retirement in green fields.",
+			url: "https://example.com/cloverdale-rest",
+			logoUrl: IMAGES.hills,
+		},
+		{
+			name: "Windfall Riding for All",
+			description:
+				"A fictional charity that offers riding and time with horses to children and adults with disabilities.",
+			url: "https://example.com/windfall-riding",
+			logoUrl: IMAGES.horseField,
 		},
 	],
 	percentage: 5,
@@ -1931,7 +2025,7 @@ export const NEWS: NewsFixture[] = [
 		category: "Charity",
 		imageUrl: IMAGES.stoneHouse,
 		paragraphs: [
-			"Together we have raised almost half of this season's target. Five percent of every membership goes to the cause.",
+			"Together we have raised almost half of this season's target.",
 			"Do not forget to vote for next season's charity in the Paddock.",
 		],
 		publishedDaysAgo: 20,
