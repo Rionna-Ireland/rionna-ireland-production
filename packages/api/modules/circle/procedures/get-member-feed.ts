@@ -26,6 +26,7 @@ import {
 	textValue,
 	toFeedItem,
 } from "../lib/parse-post";
+import { runBounded } from "../lib/run-bounded";
 import { POST_SPACE_TYPES } from "../lib/space-types";
 import { getStoryFeedItems } from "../lib/story-feed-items";
 
@@ -41,6 +42,8 @@ export interface MemberFeedResult {
 // How many recent posts to pull per space, and how many spaces to scan, per load.
 const POSTS_PER_SPACE = 15;
 const MAX_SPACES = 30;
+// Concurrent single-post fetches for one Wellbeing page.
+const WELLBEING_FETCH_CONCURRENCY = 5;
 
 /**
  * Read-only member feed.
@@ -134,37 +137,12 @@ export const getMemberFeed = memberProcedure
 		// buffer can't shift under the pagination within the TTL (C8).
 		const filter: FeedFilterInput = {
 			kind: input.filterKind,
-			category: input.filterCategory,
+			// "wellbeing" never reaches applyFeedFilter: it has its own path below.
+			category: input.filterCategory === "charity" ? "charity" : undefined,
 			spaceIds: input.filterSpaceIds,
 			charitySpaceId: orgMetadata.circle?.charitySpaceId,
 		};
-		const paginate = async (merged: MemberFeedItem[]): Promise<MemberFeedResult> => {
-			// S18-04: the Wellbeing tag lives on our MemberPost rows, not in Circle.
-			// Only ids already in the member's buffer are looked up, so the filter can
-			// only narrow what they see. A failed lookup fails closed.
-			if (filter.category === "wellbeing") {
-				try {
-					const rows = await db.memberPost.findMany({
-						where: {
-							organizationId: input.organizationId,
-							updateType: "wellbeing",
-							status: "published",
-							circlePostId: { in: merged.map((item) => item.id) },
-						},
-						select: { circlePostId: true },
-					});
-					filter.wellbeingPostIds = new Set(
-						rows.map((r) => r.circlePostId).filter((id): id is string => Boolean(id)),
-					);
-				} catch (error) {
-					logger.warn("[MemberFeed] wellbeing tag lookup failed", {
-						organizationId: input.organizationId,
-						userId: user.id,
-						error: String(error),
-					});
-					return fail();
-				}
-			}
+		const paginate = (merged: MemberFeedItem[]): MemberFeedResult => {
 			const visible = applyFeedFilter(merged, filter);
 			const start = (input.page - 1) * input.perPage;
 			return {
@@ -175,9 +153,11 @@ export const getMemberFeed = memberProcedure
 				featured,
 			};
 		};
-		const cachedBuffer = input.spaceId
-			? null
-			: readMemberFeedBuffer(user.id, input.organizationId);
+		const isWellbeing = input.filterCategory === "wellbeing" && !input.spaceId;
+		const cachedBuffer =
+			input.spaceId || isWellbeing
+				? null
+				: readMemberFeedBuffer(user.id, input.organizationId);
 		if (cachedBuffer) {
 			return paginate(cachedBuffer);
 		}
@@ -441,6 +421,104 @@ export const getMemberFeed = memberProcedure
 		// S8-04 §5: horseFollowsEnabled === false skips the open-horse follow
 		// lookup entirely when no invite-only horse space is present — no extra
 		// Circle-adjacent DB call for orgs that aren't using invite-only horses.
+
+		// S18-04: the Wellbeing list is driven by our own tagged MemberPost rows, so
+		// posts older than the merged buffer's reach still appear. It reuses the
+		// gated space list above (before the MAX_SPACES slice) and never touches
+		// the merged buffer.
+		if (isWellbeing) {
+			// Polls and stories are never Circle posts, so no tagged post can match.
+			if (input.filterKind) return { ...empty(), featured };
+			const narrow = input.filterSpaceIds?.length ? new Set(input.filterSpaceIds) : null;
+			const gated = new Map<string, Record<string, unknown>>();
+			for (const space of horseFilteredSpaces) {
+				if (!narrow || narrow.has(String(space.id))) gated.set(String(space.id), space);
+			}
+			let rows: Array<{ circlePostId: string | null; circleSpaceId: string | null }>;
+			try {
+				rows = await db.memberPost.findMany({
+					where: {
+						organizationId: input.organizationId,
+						updateType: "wellbeing",
+						status: "published",
+						circlePostId: { not: null },
+						circleSpaceId: { in: [...gated.keys()] },
+					},
+					select: { circlePostId: true, circleSpaceId: true },
+					orderBy: [{ publishedAt: "desc" }, { id: "desc" }],
+					skip: (input.page - 1) * input.perPage,
+					take: input.perPage + 1, // one extra row tells us whether another page exists
+				});
+			} catch (error) {
+				logger.warn("[MemberFeed] wellbeing tag lookup failed", {
+					organizationId: input.organizationId,
+					userId: user.id,
+					error: String(error),
+				});
+				return fail();
+			}
+			const hasNextPage = rows.length > input.perPage;
+			const pageRows = rows.slice(0, input.perPage);
+
+			// One Circle call per post on this page, bounded concurrency.
+			let failed = 0;
+			const fetched: Array<MemberFeedItem | null> = pageRows.map(() => null);
+			await runBounded(
+				WELLBEING_FETCH_CONCURRENCY,
+				pageRows.map((row, i) => async () => {
+					const spaceId = String(row.circleSpaceId);
+					const space = gated.get(spaceId);
+					try {
+						const r = await circleFetch(
+							`${base}/spaces/${encodeURIComponent(spaceId)}/posts/${encodeURIComponent(String(row.circlePostId))}`,
+							{ headers: authHeaders },
+						);
+						await dropRejectedToken(r);
+						if (r.status === 404) return; // deleted in Circle: drop it
+						if (!r.ok) {
+							failed++;
+							return;
+						}
+						const envelope = objectValue(await r.json());
+						const post =
+							objectValue(envelope?.post) ??
+							objectValue(envelope?.record) ??
+							envelope;
+						if (!post) {
+							failed++;
+							return;
+						}
+						fetched[i] = toFeedItem(
+							{
+								...post,
+								space: objectValue(post.space) ?? {
+									id: spaceId,
+									name: space ? textValue(space.name) : undefined,
+									slug: space ? textValue(space.slug) : undefined,
+								},
+							},
+							{ communityDomain },
+						);
+					} catch {
+						failed++;
+					}
+				}),
+			);
+			if (pageRows.length > 0 && failed === pageRows.length) {
+				logger.warn("[Circle] Member feed: every wellbeing post fetch failed", {
+					surface: "circle.member_feed",
+					userId: user.id,
+					organizationId: input.organizationId,
+				});
+				return fail();
+			}
+			const items = await enrichPosts(
+				input.organizationId,
+				fetched.filter((item): item is MemberFeedItem => item !== null),
+				{ announcementSpaceId },
+			);
+			return { ok: true, items, page: input.page, hasNextPage, featured };
+		}
 
 		const spaces = horseFilteredSpaces.slice(0, MAX_SPACES);
 

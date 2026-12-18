@@ -2,16 +2,10 @@ import type { MemberFeedItem } from "./parse-post";
 
 export interface FeedFilterInput {
 	kind?: "poll" | "story";
-	category?: "charity" | "wellbeing";
+	category?: "charity";
 	spaceIds?: string[];
 	/** S13-18: the Charity chip also covers posts from this space (server-injected, never client input). */
 	charitySpaceId?: string;
-	/**
-	 * S18-04: Circle post ids tagged Wellbeing (our MemberPost rows). Required
-	 * when `category === "wellbeing"`; absent means nothing matches, so a failed
-	 * lookup can never surface untagged posts.
-	 */
-	wellbeingPostIds?: Set<string>;
 }
 
 /**
@@ -28,10 +22,8 @@ export function applyFeedFilter(
 ): MemberFeedItem[] {
 	if (!filter) return items;
 	const spaces = filter.spaceIds && filter.spaceIds.length > 0 ? new Set(filter.spaceIds) : null;
-	const wellbeing = filter.category === "wellbeing";
-	if (!filter.kind && !spaces && !wellbeing) return items;
+	if (!filter.kind && !spaces) return items;
 	return items.filter((item) => {
-		if (wellbeing && !filter.wellbeingPostIds?.has(item.id)) return false;
 		if (
 			filter.kind === "story" &&
 			filter.category === "charity" &&
@@ -41,11 +33,7 @@ export function applyFeedFilter(
 			return true;
 		}
 		if (filter.kind && item.kind !== filter.kind) return false;
-		if (
-			filter.kind === "story" &&
-			filter.category &&
-			item.story?.category !== filter.category
-		) {
+		if (filter.kind === "story" && filter.category && item.story?.category !== filter.category) {
 			return false;
 		}
 		if (spaces && (!item.spaceId || !spaces.has(item.spaceId))) return false;
