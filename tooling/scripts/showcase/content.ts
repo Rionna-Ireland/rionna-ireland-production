@@ -1863,6 +1863,21 @@ export const CHARITY = {
 		"Racing Hearts Ireland is a fictional cause for this showcase: it stands in for the real charity the club will support. Five percent of every membership goes directly to it, and members vote on where the money goes each season.",
 	logoUrl: IMAGES.stoneHouse,
 	websiteUrl: "https://example.com/racing-hearts",
+	/** S18-08: several partners supported together; the first mirrors the config's own fields. */
+	partners: [
+		{
+			name: "Racing Hearts Ireland",
+			description: "A fictional cause for this showcase.",
+			url: "https://example.com/racing-hearts",
+			logoUrl: IMAGES.stoneHouse,
+		},
+		{
+			name: "Paddock Friends Trust",
+			description: "A second fictional cause, supported alongside the first.",
+			url: "https://example.com/paddock-friends",
+			logoUrl: null,
+		},
+	],
 	percentage: 5,
 	goalCents: 1_000_000,
 	manualOverrideCents: 486_000,

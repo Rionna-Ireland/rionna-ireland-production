@@ -909,6 +909,13 @@ async function seedPaddock(ctx: ShowcaseCtx, st: SeedState) {
 				manualOverrideCents: CHARITY.manualOverrideCents,
 				pollId: charityPollKey ? ref(ctx, "poll", charityPollKey) : null,
 				currency: CHARITY.currency,
+				charities: {
+					create: CHARITY.partners.map((p, sortOrder) => ({
+						...p,
+						sortOrder,
+						active: true,
+					})),
+				},
 			},
 		}),
 	);
