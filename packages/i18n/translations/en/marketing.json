@@ -99,10 +99,6 @@
 				"visits": {
 					"question": "Can I come to the races and the yard?",
 					"answer": "Yes. We plan race days, stable visits and socials across Ireland and the UK each year. Places depend on capacity."
-				},
-				"cancel": {
-					"question": "Can I cancel?",
-					"answer": "Annual members pay once a year. Monthly members commit to 12 months. Your cooling-off rights apply."
 				}
 			}
 		},

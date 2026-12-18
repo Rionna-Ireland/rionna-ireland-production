@@ -34,7 +34,7 @@ const FEATURE_KEYS = [
 	"experiences",
 ] as const;
 
-const FAQ_KEYS = ["newcomers", "ownHorse", "visits", "cancel"] as const;
+const FAQ_KEYS = ["newcomers", "ownHorse", "visits"] as const;
 
 export default async function MembershipPage(props: { params: Promise<{ locale: string }> }) {
 	const { locale } = await props.params;
