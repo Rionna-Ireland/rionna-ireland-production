@@ -224,6 +224,8 @@ export class RealCircleService implements CircleService {
 			return { ok: false, reason, retriable, raw: body };
 		}
 
+		// A token minted before this must not be reused if they rejoin within the hour.
+		await clearCachedMemberToken(circleMemberId);
 		logger.info("[Circle] Deactivated member", { circleMemberId });
 		return { ok: true, data: undefined };
 	}
@@ -244,6 +246,7 @@ export class RealCircleService implements CircleService {
 					email: params.email,
 					name: params.name,
 					skip_invitation: true,
+					space_ids: (params.spaceIds ?? []).map(Number).filter(Number.isFinite),
 				}),
 			});
 		} catch (err) {

@@ -250,6 +250,7 @@ export async function reactivateCircleMember(
 		email: user.email,
 		name: user.name ?? user.email,
 		ssoUserId: user.id,
+		spaceIds: listAutoJoinSpaceIds(parseOrgMetadata(dbMember.organization.metadata ?? null)),
 		// Stable across retries of one subscription, new for each re-subscribe (W-05).
 		idempotencyKey: `reactivate-${member.id}-${subscriptionId}`,
 	});
@@ -266,10 +267,44 @@ export async function reactivateCircleMember(
 		return false;
 	}
 
+	// Deactivating also wipes Circle's profile confirmation, and an unconfirmed member stays
+	// inactive with no spaces. Leave the status alone on failure so reconciliation retries.
+	const confirm = await service.confirmMemberProfile(
+		member.circleMemberId,
+		user.name ?? user.email,
+	);
+	if (!confirm.ok) {
+		logger.error(
+			"[Circle] Profile confirm failed on reactivation; deferring to reconciliation",
+			{
+				surface: "circle.provisioning",
+				memberId: member.id,
+				circleMemberId: member.circleMemberId,
+				reason: confirm.reason,
+			},
+		);
+		return false;
+	}
+
 	await db.member.update({
 		where: { id: member.id },
-		data: { circleStatus: "active" },
+		data: { circleStatus: "active", circleProfileConfirmedAt: new Date() },
 	});
+
+	// Back into the spaces of the horses they already follow. Best-effort: the sync never
+	// throws, and the daily reconcile repairs anything missed.
+	const follows = await db.horseFollow.findMany({
+		where: { organizationId: dbMember.organizationId, userId: user.id },
+		select: { horseId: true },
+	});
+	for (const { horseId } of follows) {
+		await syncCircleSpaceMembership({
+			organizationId: dbMember.organizationId,
+			userId: user.id,
+			horseId,
+			action: "join",
+		});
+	}
 
 	logger.info("[Circle] Member reactivated", {
 		memberId: member.id,
