@@ -9,6 +9,8 @@ import { getPlanIdByProviderPriceId, getPlanPriceByProviderPriceId } from "./pro
 type PurchaseWithoutTimestamps = Omit<z.infer<typeof PurchaseSchema>, "createdAt" | "updatedAt">;
 export const ACTIVE_SUBSCRIPTION_STATUSES = new Set(["active", "trialing", "past_due"]);
 
+const MEMBERSHIP_PLAN_ID: PlanId = "membership";
+
 export interface ResolvedPurchase extends PurchaseWithoutTimestamps {
 	planId?: PlanId | null;
 	planPrice?: PlanPrice | null;
@@ -50,13 +52,12 @@ function getActivePlanFromPurchases(purchases?: ResolvedPurchase[]) {
 	if (subscriptionPurchase) {
 		const resolvedPrice = resolvePurchasePlan(subscriptionPurchase);
 
-		if (!resolvedPrice || !(resolvedPrice.planId in config.plans)) {
-			return null;
-		}
-
+		// A paid subscription on a price we no longer sell is still a membership; only its
+		// price is unknown. Returning null here would send a paying member to /subscribe.
+		// shortcut: assumes one paid plan, map retired price ids to plans once there are more.
 		return {
-			id: resolvedPrice.planId,
-			price: resolvedPrice.price,
+			id: resolvedPrice?.planId ?? MEMBERSHIP_PLAN_ID,
+			price: resolvedPrice?.price,
 			status: subscriptionPurchase.status || "active",
 			purchaseId: subscriptionPurchase.id,
 		};
