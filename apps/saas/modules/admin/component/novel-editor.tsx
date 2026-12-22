@@ -230,6 +230,8 @@ export const NovelEditor = memo(function NovelEditor({
 				onUploadVideo={onUploadVideo}
 			/>
 			<EditorContent
+				// tiptap reads initialContent only at creation; remount when a saved post arrives.
+				key={initialContent ? "saved" : "empty"}
 				immediatelyRender={false}
 				extensions={extensions}
 				initialContent={initialContent}

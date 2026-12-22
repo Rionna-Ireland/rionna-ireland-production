@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act } from "react";
+import { act, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -24,19 +24,28 @@ vi.mock("novel", () => {
 		EditorRoot: passthrough(),
 		EditorContent: ({
 			editable,
+			initialContent,
 			onCreate,
 			children,
 		}: {
 			editable?: boolean;
+			initialContent?: unknown;
 			onCreate?: (args: { editor: typeof fakeEditor }) => void;
 			children?: React.ReactNode;
 		}) => {
+			// Like tiptap: the content is only read when the editor is created.
+			const [created] = useState(initialContent);
 			if (!createdRef.done) {
 				createdRef.done = true;
 				fakeEditor.isEditable = editable ?? true;
 				onCreate?.({ editor: fakeEditor });
 			}
-			return <div>{children}</div>;
+			return (
+				<div>
+					{JSON.stringify(created)}
+					{children}
+				</div>
+			);
 		},
 		EditorCommand: nullComponent(),
 		EditorCommandEmpty: nullComponent(),
@@ -117,5 +126,16 @@ describe("NovelEditor editable sync", () => {
 
 		expect(fakeEditor.setEditable).toHaveBeenCalledWith(false);
 		expect(fakeEditor.isEditable).toBe(false);
+	});
+
+	it("shows saved content that arrives after mount", () => {
+		container = document.createElement("div");
+		document.body.appendChild(container);
+		root = createRoot(container);
+
+		act(() => root?.render(<NovelEditor />));
+		act(() => root?.render(<NovelEditor initialContent={{ type: "doc", content: [] }} />));
+
+		expect(container.textContent).toContain('"type":"doc"');
 	});
 });
