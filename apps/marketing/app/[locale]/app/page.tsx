@@ -56,15 +56,26 @@ export default async function AppPage(props: { params: Promise<{ locale: string 
 	});
 	const features = [
 		feature("stables", "var(--color-ice-light)", [
-			screen("02-stables", "stables"),
 			screen("03-horse", "horseDetail"),
+			screen("02-stables", "stables"),
 		]),
-		feature("community", "var(--color-lilac-light)", [screen("05-community", "communityFeed")]),
-		feature("events", "var(--color-ice)", [screen("04-events", "events")]),
-		feature("paddock", "var(--color-sage)", [screen("07-paddock", "paddock")]),
-		// shortcut: reuses the Paddock hub (it lists Membership Benefits), swap for a benefits screenshot when captured.
-		feature("perks", "var(--color-lilac-light)", [screen("07-paddock", "paddock")]),
-		feature("impact", "var(--color-sage)", [screen("08-charity", "paddockCharity")]),
+		feature("community", "var(--color-lilac-light)", [
+			screen("05-community", "communityFeed"),
+			screen("06-post", "communityPost"),
+		]),
+		feature("events", "var(--color-ice)", [
+			screen("09-event", "eventDetail"),
+			screen("04-events", "events"),
+		]),
+		feature("paddock", "var(--color-sage)", [
+			screen("10-inside-track", "insideTrack"),
+			screen("07-paddock", "paddock"),
+		]),
+		feature("perks", "var(--color-lilac-light)", [screen("11-benefits", "benefits")]),
+		feature("impact", "var(--color-sage)", [
+			screen("08-charity", "paddockCharity"),
+			screen("12-charity-vote", "charityVote"),
+		]),
 	];
 
 	return (
@@ -99,7 +110,16 @@ export default async function AppPage(props: { params: Promise<{ locale: string 
 							<AppStoreButtons tone="dark" {...badges} />
 						</Reveal>
 					</div>
-					<Reveal immediate delayMs={400} className="mx-auto w-[min(18rem,70vw)]">
+					<Reveal
+						immediate
+						delayMs={400}
+						className="relative isolate mx-auto w-[min(18rem,70vw)]"
+					>
+						<PhoneFrame
+							src={shot("05-community")}
+							alt=""
+							className="lg:block top-0 left-0 absolute -z-10 hidden -translate-x-[48%] translate-y-[5%] -rotate-6"
+						/>
 						<PhoneFrame
 							priority
 							src={shot("01-home")}

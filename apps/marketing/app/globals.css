@@ -732,8 +732,7 @@
 	left: 0;
 	z-index: -1;
 	rotate: 6deg;
-	translate: 22% 2%;
-	opacity: 0.85;
+	translate: 46% 3%;
 }
 
 /* Scroll-told only where there is room, motion is allowed and JS runs. */

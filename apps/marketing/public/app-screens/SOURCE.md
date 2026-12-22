@@ -1,10 +1,12 @@
-# Real app screenshots for /app (S16-02 §E)
+# Real app screenshots for /app (S18-06)
 
-Captured 2026-10-26 from rionna-mobile (dev client) on the iOS Simulator, iPhone 17 Pro (402x874pt, 1206x2622px),
-signed in by Tom against the staging backend; status bar overridden to 9:41 / full battery. Converted to WebP at
-780x1696 (q82). Device ratio 402:874; the site's PhoneFrame aspect must match (780/1696).
+Captured 2026-12-22 from rionna-mobile `master` (ad53ad0, v9.2.0 dev client) on the iOS Simulator, iPhone 17 Pro
+(402x874pt, 1206x2622px), against a local mock API. No staging or Circle data was read or written. Status bar
+overridden to 9:41 / full battery. Converted to WebP at 780x1696 (q88); PhoneFrame's aspect must match (780/1696).
 
-Screens: 01-home, 02-stables, 03-horse (Chasing Blues), 04-events, 05-community, 07-paddock, 08-charity.
+Screens: 01-home, 02-stables, 03-horse, 04-events, 05-community, 06-post, 07-paddock, 08-charity, 09-event,
+10-inside-track, 11-benefits, 12-charity-vote.
 
-Content caveats (staging data, swap before launch): Home greets "Good afternoon, Tom" and shows a "Test" update card;
-the Community feed shows a member post "lol" by Tom Power with a photo; horse photos are staging placeholders.
+Everything shown is demo content: the member, trainer, horses, partners, charities, offers and the charity total are
+made up. Racecourse names are real. Photos are from Unsplash (Unsplash License), the same set credited in
+`tooling/scripts/showcase/CREDITS.md`. Swap in real Rionna horses, partners and photos when they are available.
