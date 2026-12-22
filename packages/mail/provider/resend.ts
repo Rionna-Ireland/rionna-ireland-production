@@ -38,6 +38,7 @@ export const sendRawEmailBatch: SendEmailBatchHandler = async (messages) => {
 			subject: message.subject,
 			html: message.html ?? "",
 			text: message.text,
+			headers: message.headers,
 		})),
 	);
 	if (error) {
@@ -55,7 +56,7 @@ export const send: SendEmailHandler = async ({
 	html,
 	text,
 }) => {
-	await getResend().emails.send({
+	const { error } = await getResend().emails.send({
 		from: from ?? config.mailFrom,
 		to: [to],
 		cc,
@@ -65,4 +66,7 @@ export const send: SendEmailHandler = async ({
 		html,
 		text,
 	});
+	if (error) {
+		throw new Error(`Resend send failed: ${error.message}`);
+	}
 };

@@ -1,4 +1,5 @@
 import { render } from "@react-email/render";
+import { createTranslator } from "use-intl/core";
 
 import type { Locale } from "../config";
 import { mailTemplates } from "../emails";
@@ -22,18 +23,17 @@ export async function getTemplate<T extends TemplateId>({
 		translations,
 	});
 
-	const templateMessages = translations as Record<string, { subject?: string }>;
-	let subject = templateMessages[templateId]?.subject ?? "";
-
-	if (templateId === "notification") {
-		const ctx = context as { title?: string };
-		if (typeof ctx.title === "string" && ctx.title.length > 0) {
-			subject = ctx.title;
-		}
-	}
+	const t = createTranslator({
+		locale,
+		messages: translations[templateId] as { subject: string },
+	});
+	const subject = t("subject", context as Record<string, string>);
 
 	const html = await render(email);
-	const text = await render(email, { plainText: true });
+	const text = await render(email, {
+		plainText: true,
+		htmlToTextOptions: { selectors: [{ selector: "h1", options: { uppercase: false } }] },
+	});
 	return { html, text, subject };
 }
 

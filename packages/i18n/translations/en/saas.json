@@ -1346,6 +1346,15 @@
 			"submit": "Send link",
 			"title": "Forgot your password?"
 		},
+		"unsubscribe": {
+			"title": "Stop news emails?",
+			"message": "You won't get an email when we publish a new story. You'll still get emails about your account and membership.",
+			"confirm": "Unsubscribe",
+			"doneTitle": "You're unsubscribed",
+			"doneMessage": "You can turn news emails back on in the app's settings.",
+			"missingToken": "This link is incomplete. Please use the unsubscribe link in one of our emails.",
+			"error": "Something went wrong. Please try again."
+		},
 		"login": {
 			"continueWith": "Or continue with",
 			"createAnAccount": "Create an account",

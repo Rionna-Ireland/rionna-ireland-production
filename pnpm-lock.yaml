@@ -925,9 +925,6 @@ importers:
       '@repo/mail':
         specifier: workspace:*
         version: link:../mail
-      '@repo/notifications':
-        specifier: workspace:*
-        version: link:../notifications
       '@repo/payments':
         specifier: workspace:*
         version: link:../payments
@@ -1043,9 +1040,9 @@ importers:
       '@repo/logs':
         specifier: workspace:*
         version: link:../logs
-      '@repo/ui':
+      '@repo/utils':
         specifier: workspace:*
-        version: link:../ui
+        version: link:../utils
       next-intl:
         specifier: 'catalog:'
         version: 4.9.0(next@16.2.2(@babel/core@7.29.0)(@opentelemetry/api@1.9.0)(@playwright/test@1.59.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4))(react@19.2.4)(typescript@6.0.2)
@@ -1077,18 +1074,15 @@ importers:
       '@types/react':
         specifier: 'catalog:'
         version: 19.2.14
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.2(@opentelemetry/api@1.9.0)(@types/node@25.5.2)(jsdom@20.0.3)(vite@7.3.1(@types/node@25.5.2)(jiti@2.6.1)(lightningcss@1.32.0)(terser@5.46.1)(tsx@4.21.0)(yaml@2.8.3))
 
   packages/notifications:
     dependencies:
       '@repo/database':
         specifier: workspace:*
         version: link:../database
-      '@repo/i18n':
-        specifier: workspace:*
-        version: link:../i18n
-      '@repo/mail':
-        specifier: workspace:*
-        version: link:../mail
       '@repo/utils':
         specifier: workspace:*
         version: link:../utils

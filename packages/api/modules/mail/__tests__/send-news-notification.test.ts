@@ -40,6 +40,7 @@ vi.mock("@repo/mail", () => ({
 	sendRawEmailBatch: mockSendRawEmailBatch,
 }));
 
+import { signNewsUnsubscribeToken } from "../news-unsubscribe";
 import { sendNewsNotificationEmails } from "../send-news-notification";
 
 const POST = {
@@ -53,12 +54,14 @@ const POST = {
 
 function members(count: number, prefs: Record<string, boolean> = {}) {
 	return Array.from({ length: count }, (_, i) => ({
-		user: { email: `m${i}@test.com`, emailPreferences: prefs, locale: "en" },
+		user: { id: `u${i}`, email: `m${i}@test.com`, emailPreferences: prefs, locale: "en" },
 	}));
 }
 
 beforeEach(() => {
 	vi.clearAllMocks();
+	process.env.BETTER_AUTH_SECRET = "test-secret";
+	process.env.NEXT_PUBLIC_SAAS_URL = "https://app.test";
 	mockOrgFindUnique.mockResolvedValue({ id: "org1", name: "Rionna" });
 	mockGetTemplate.mockResolvedValue({ subject: "New post", html: "<p>hi</p>", text: "hi" });
 	mockSendRawEmailBatch.mockResolvedValue(undefined);
@@ -95,6 +98,30 @@ describe("sendNewsNotificationEmails", () => {
 		expect(messages[0]).toMatchObject({ subject: "New post", html: "<p>hi</p>", text: "hi" });
 	});
 
+	it("gives each member their own unsubscribe link and leaves no placeholder", async () => {
+		mockMemberFindMany.mockResolvedValue(members(2));
+		mockGetTemplate.mockImplementation(async ({ context }) => ({
+			subject: "s",
+			html: `<a href="${context.unsubscribeUrl}">Unsubscribe</a>`,
+			text: `Unsubscribe ${context.unsubscribeUrl}`,
+		}));
+
+		await sendNewsNotificationEmails(POST);
+
+		const [a, b] = mockSendRawEmailBatch.mock.calls[0][0];
+		for (const message of [a, b]) {
+			expect(message.html + message.text).not.toContain("unsubscribe.invalid");
+			expect(message.headers["List-Unsubscribe-Post"]).toBe("List-Unsubscribe=One-Click");
+		}
+		const tokenA = signNewsUnsubscribeToken("u0");
+		expect(a.html).toContain(`https://app.test/unsubscribe?token=${tokenA}`);
+		expect(a.text).toContain(`https://app.test/unsubscribe?token=${tokenA}`);
+		expect(a.headers["List-Unsubscribe"]).toBe(
+			`<https://app.test/api/email/unsubscribe?token=${tokenA}>`,
+		);
+		expect(b.html).not.toContain(tokenA);
+	});
+
 	it("only queries paying members or staff, so a cancelled member is excluded (W-16)", async () => {
 		mockMemberFindMany.mockResolvedValue([]);
 
@@ -123,6 +150,7 @@ describe("sendNewsNotificationEmails", () => {
 			...members(1),
 			{
 				user: {
+					id: "optout",
 					email: "optout@test.com",
 					emailPreferences: { newsPost: false },
 					locale: "en",

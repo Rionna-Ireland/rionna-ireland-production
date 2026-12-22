@@ -1,58 +1,62 @@
 {
 	"common": {
-		"openLinkInBrowser": "If you want to open the link in a different browser than your default one, copy and paste this link:",
-		"otp": "One-time password",
-		"useLink": "or use the following link:"
+		"buttonNotWorking": "Button not working? Copy this link into your browser:",
+		"needHelp": "Need help? Email"
 	},
 	"emailVerification": {
-		"body": "Hey,\nplease click the link below to verify this new email address.",
-		"confirmEmail": "Verify email",
-		"subject": "Verify your email"
+		"subject": "Confirm your email",
+		"preview": "One quick tap and you're set.",
+		"headline": "Confirm your email",
+		"body": "Please confirm this is your email address, so we can reach you about your membership.",
+		"cta": "Confirm email",
+		"footer": "You're getting this because this address was added to a Rionna account."
+	},
+	"changeEmail": {
+		"subject": "Approve your new email address",
+		"preview": "You asked to change your email to {newEmail}.",
+		"headline": "Change your email?",
+		"body": "You asked to change your Rionna email to {newEmail}. If this wasn't you, don't approve it, and reset your password.",
+		"cta": "Approve change",
+		"footer": "You're getting this because someone asked to change the email on your Rionna account."
 	},
 	"forgotPassword": {
-		"body": "Hey,\nyou requested a password reset.\n\nClick the button below to reset your password.",
-		"resetPassword": "Reset password",
-		"subject": "Reset your password"
-	},
-	"magicLink": {
-		"body": "Hey,\nyou requested a login email from supastarter.\n\nClick the link below to login.",
-		"login": "Login",
-		"subject": "Login to supastarter"
-	},
-	"newUser": {
-		"body": "Hey,\nthanks for signing up for supastarter.\n\nTo start using our app, please confirm your email address by clicking the link below.",
-		"confirmEmail": "Confirm email",
-		"subject": "Confirm your email"
+		"subject": "Reset your password",
+		"preview": "Choose a new password for your Rionna account.",
+		"headline": "Choose a new password",
+		"body": "We had a request to reset your password. If it wasn't you, you can ignore this email.",
+		"cta": "Reset password",
+		"footer": "You're getting this because someone asked to reset the password for this address."
 	},
 	"organizationInvitation": {
-		"body": "You have been invited to join the organization {organizationName}. Click the button below or copy and paste the link into your browser of choice to accept the invitation and join the organization.",
-		"headline": "Join the organization {organizationName}",
-		"join": "Join the organization",
-		"subject": "You have been invited to join an organization"
+		"subject": "You're invited to {organizationName}",
+		"preview": "Accept your invitation to get started.",
+		"headline": "Join {organizationName}",
+		"body": "You've been invited to join {organizationName}. Accept below to get started.",
+		"cta": "Accept invitation",
+		"footer": "You're getting this because someone at {organizationName} invited you."
 	},
 	"notification": {
-		"openInApp": "Open this notification in the app:",
-		"subject": "New notification",
-		"view": "View"
+		"subject": "{title}",
+		"cta": "Open",
+		"footer": "You're getting this because you help run the club."
 	},
 	"welcomeMember": {
-		"subject": "Welcome to your racing club!",
-		"heading": "Welcome to {clubName}!",
-		"greeting": "Hi {memberName},",
-		"intro": "Your membership is now active. Here's what to do next:",
-		"step1": "Download the {clubName} app from the App Store or Google Play",
-		"step2": "Sign in with your email and password",
-		"step3": "Explore Our Stables to meet the horses",
-		"step4": "Explore the Rionna app to connect with other members",
+		"subject": "Welcome to {clubName}",
+		"preview": "Your membership is active. Here's where to start.",
+		"headline": "Welcome to {clubName}",
+		"intro": "Hi {memberName}, your membership is active. Here's where to start.",
+		"step1": "Get the {clubName} app on your phone.",
+		"step2": "Sign in with your email and password.",
+		"step3": "Open Stables and meet the horses.",
 		"ctaIos": "Download for iPhone",
 		"ctaAndroid": "Download for Android",
-		"ctaSoon": "The Rionna app is launching soon — we'll email you the download link.",
-		"footer": "You can manage your email preferences in the app at any time."
+		"ctaSoon": "The app is launching soon.",
+		"footer": "You're getting this because you've joined {clubName}."
 	},
 	"newsNotification": {
-		"subject": "New post from your racing club",
-		"heading": "New from {clubName}",
+		"subject": "{title}",
+		"preview": "New from {clubName}",
 		"cta": "Read the full post",
-		"footer": "You're receiving this because you're a member of {clubName}. Manage your email preferences in the app."
+		"footer": "You're getting this because you're a member of {clubName}. <unsubscribe>Unsubscribe</unsubscribe>, or change this in the app's settings."
 	}
 }

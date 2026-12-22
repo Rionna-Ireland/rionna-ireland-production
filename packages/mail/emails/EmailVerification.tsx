@@ -1,7 +1,8 @@
-import { Link, Text } from "@react-email/components";
 import React from "react";
 import { createTranslator } from "use-intl/core";
 
+import FallbackLink from "../components/FallbackLink";
+import Paragraph from "../components/Paragraph";
 import PrimaryButton from "../components/PrimaryButton";
 import Wrapper from "../components/Wrapper";
 import { defaultLocale, defaultTranslations } from "../lib/translations";
@@ -13,28 +14,22 @@ export function EmailVerification({
 	translations,
 }: {
 	url: string;
-	name: string;
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: {
-			...translations.emailVerification,
-			common: translations.common,
-		},
+		messages: { ...translations.emailVerification, common: translations.common },
 	});
 
 	return (
-		<Wrapper>
-			<Text>{t("body")}</Text>
-
-			<PrimaryButton href={url}>{t("confirmEmail")} &rarr;</PrimaryButton>
-
-			<Text className="text-sm text-muted-foreground">
-				{t("common.openLinkInBrowser")}
-				<Link href={url} className="break-all">
-					{url}
-				</Link>
-			</Text>
+		<Wrapper
+			preview={t("preview")}
+			headline={t("headline")}
+			footer={t("footer")}
+			needHelp={t("common.needHelp")}
+		>
+			<Paragraph>{t("body")}</Paragraph>
+			<PrimaryButton href={url}>{t("cta")}</PrimaryButton>
+			<FallbackLink label={t("common.buttonNotWorking")} href={url} />
 		</Wrapper>
 	);
 }
@@ -42,8 +37,7 @@ export function EmailVerification({
 EmailVerification.PreviewProps = {
 	locale: defaultLocale,
 	translations: defaultTranslations,
-	url: "#",
-	name: "John Doe",
+	url: "https://app.rionna.com/example?token=abc123",
 };
 
 export default EmailVerification;

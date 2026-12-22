@@ -2,7 +2,6 @@ import { db, getPurchasesByUserId, getUserByEmail, getUserById } from "@repo/dat
 import { config as i18nConfig, type Locale } from "@repo/i18n";
 import { logger } from "@repo/logs";
 import { sendEmail } from "@repo/mail";
-import { createWelcomeNotification } from "@repo/notifications";
 import { cancelSubscription, deleteCircleMember } from "@repo/payments";
 import { getBaseUrl } from "@repo/utils";
 import { betterAuth } from "better-auth";
@@ -79,14 +78,6 @@ export const auth = betterAuth({
 						hasAcceptedCurrentTermsInBody(hookContext.body)
 					) {
 						await recordSignupTermsAcceptance(createdUser.id);
-					}
-					try {
-						await createWelcomeNotification(createdUser.id);
-					} catch (error) {
-						logger.error(error, {
-							ctx: "createWelcomeNotification",
-							userId: createdUser.id,
-						});
 					}
 				},
 			},
@@ -177,14 +168,14 @@ export const auth = betterAuth({
 		},
 		changeEmail: {
 			enabled: true,
-			sendChangeEmailConfirmation: async ({ user: { email, name }, url }, request) => {
+			sendChangeEmailConfirmation: async ({ user: { email }, newEmail, url }, request) => {
 				const locale = getLocaleFromRequest(request);
 				await sendEmail({
 					to: email,
-					templateId: "emailVerification",
+					templateId: "changeEmail",
 					context: {
 						url,
-						name,
+						newEmail,
 					},
 					locale,
 				});
@@ -208,7 +199,6 @@ export const auth = betterAuth({
 				templateId: "forgotPassword",
 				context: {
 					url,
-					name: user.name,
 				},
 				locale,
 			});
@@ -221,14 +211,13 @@ export const auth = betterAuth({
 		// Verifying only marks the email verified: a squatter-created account must not
 		// sign in whoever clicks the link (owner recovers via password reset).
 		autoSignInAfterVerification: false,
-		sendVerificationEmail: async ({ user: { email, name }, url }, request) => {
+		sendVerificationEmail: async ({ user: { email }, url }, request) => {
 			const locale = getLocaleFromRequest(request);
 			await sendEmail({
 				to: email,
 				templateId: "emailVerification",
 				context: {
 					url,
-					name,
 				},
 				locale,
 			});

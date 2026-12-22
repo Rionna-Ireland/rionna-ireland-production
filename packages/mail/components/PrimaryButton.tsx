@@ -1,4 +1,4 @@
-import { Button } from "@react-email/components";
+import { Button, Section } from "@react-email/components";
 import React, { type PropsWithChildren } from "react";
 
 export default function PrimaryButton({
@@ -8,11 +8,13 @@ export default function PrimaryButton({
 	href: string;
 }>) {
 	return (
-		<Button
-			href={href}
-			className="px-4 py-2 text-sm rounded-full bg-primary text-primary-foreground"
-		>
-			{children}
-		</Button>
+		<Section className="mt-[12px]">
+			<Button
+				href={href}
+				className="bg-ink font-semibold text-white rounded-[8px] px-[24px] py-[13px] font-sans text-[16px] leading-[20px]"
+			>
+				{children}
+			</Button>
+		</Section>
 	);
 }

@@ -1,19 +1,17 @@
+import { ChangeEmail } from "./ChangeEmail";
 import { EmailVerification } from "./EmailVerification";
 import { ForgotPassword } from "./ForgotPassword";
-import { MagicLink } from "./MagicLink";
 import { NewsNotification } from "./NewsNotification";
-import { NewUser } from "./NewUser";
 import { Notification } from "./Notification";
 import { OrganizationInvitation } from "./OrganizationInvitation";
 import { WelcomeMember } from "./WelcomeMember";
 
 export const mailTemplates = {
-	magicLink: MagicLink,
-	forgotPassword: ForgotPassword,
-	newUser: NewUser,
-	organizationInvitation: OrganizationInvitation,
+	changeEmail: ChangeEmail,
 	emailVerification: EmailVerification,
-	notification: Notification,
-	welcomeMember: WelcomeMember,
+	forgotPassword: ForgotPassword,
 	newsNotification: NewsNotification,
+	notification: Notification,
+	organizationInvitation: OrganizationInvitation,
+	welcomeMember: WelcomeMember,
 } as const;
