@@ -5,10 +5,12 @@ import { createContext, useState } from "react";
 
 export const ConsentContext = createContext<{
 	userHasConsented: boolean;
+	userHasAnswered: boolean;
 	allowCookies: () => void;
 	declineCookies: () => void;
 }>({
 	userHasConsented: false,
+	userHasAnswered: false,
 	allowCookies: () => {},
 	declineCookies: () => {},
 });
@@ -18,22 +20,30 @@ export function ConsentProvider({
 	initialConsent,
 }: {
 	children: React.ReactNode;
+	/** Undefined until the visitor has answered. */
 	initialConsent?: boolean;
 }) {
-	const [userHasConsented, setUserHasConsented] = useState(!!initialConsent);
+	const [consent, setConsent] = useState(initialConsent);
 
 	const allowCookies = () => {
 		Cookies.set("consent", "true", { expires: 30 });
-		setUserHasConsented(true);
+		setConsent(true);
 	};
 
 	const declineCookies = () => {
 		Cookies.set("consent", "false", { expires: 30 });
-		setUserHasConsented(false);
+		setConsent(false);
 	};
 
 	return (
-		<ConsentContext.Provider value={{ userHasConsented, allowCookies, declineCookies }}>
+		<ConsentContext.Provider
+			value={{
+				userHasConsented: consent === true,
+				userHasAnswered: consent !== undefined,
+				allowCookies,
+				declineCookies,
+			}}
+		>
 			{children}
 		</ConsentContext.Provider>
 	);
