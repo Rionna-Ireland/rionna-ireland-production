@@ -6,12 +6,9 @@ const m = vi.hoisted(() => ({
 	orgFind: vi.fn(),
 	memberFindFirst: vi.fn(),
 	memberFindMany: vi.fn(),
-	trainerFindFirst: vi.fn(),
-	trainerFindMany: vi.fn(),
 	pinFind: vi.fn(),
 	pinUpsert: vi.fn(),
 	pinDeleteMany: vi.fn(),
-	attrFindMany: vi.fn(),
 	onAnswerPinned: vi.fn(),
 }));
 
@@ -20,14 +17,11 @@ vi.mock("@repo/database", () => ({
 	db: {
 		organization: { findUnique: m.orgFind },
 		member: { findFirst: m.memberFindFirst, findMany: m.memberFindMany },
-		trainer: { findFirst: m.trainerFindFirst, findMany: m.trainerFindMany },
 		pinnedAnswer: {
 			findUnique: m.pinFind,
 			upsert: m.pinUpsert,
 			deleteMany: m.pinDeleteMany,
 		},
-		commentAttribution: { findMany: m.attrFindMany },
-		postAttribution: { findMany: vi.fn(async () => []) },
 	},
 }));
 vi.mock("@repo/logs", () => ({
@@ -85,9 +79,6 @@ beforeEach(() => {
 	m.getSession.mockResolvedValue({ user: USER, session: SESSION });
 	m.orgFind.mockResolvedValue({ id: "org1", slug: "rionna" });
 	m.memberFindMany.mockResolvedValue([]);
-	m.trainerFindMany.mockResolvedValue([]);
-	m.trainerFindFirst.mockResolvedValue(null);
-	m.attrFindMany.mockResolvedValue([]);
 	m.pinFind.mockResolvedValue(null);
 	m.pinUpsert.mockResolvedValue({});
 	m.pinDeleteMany.mockResolvedValue({ count: 1 });
@@ -130,13 +121,6 @@ describe("pin role gate", () => {
 		["expert", { user: { role: null, expertLabel: "vet" } }],
 	])("allows %s", async (_name, over) => {
 		viewer(over);
-		stubFetch(() => ({ status: 200, body: record(5, 1) }));
-		await call(pinAnswer, { ...ORG, postId: "10", commentId: "5" }, ctx);
-		expect(m.pinUpsert).toHaveBeenCalled();
-	});
-
-	it("allows a linked trainer", async () => {
-		m.trainerFindFirst.mockResolvedValue({ id: "t1" });
 		stubFetch(() => ({ status: 200, body: record(5, 1) }));
 		await call(pinAnswer, { ...ORG, postId: "10", commentId: "5" }, ctx);
 		expect(m.pinUpsert).toHaveBeenCalled();
@@ -248,19 +232,5 @@ describe("getPostComments pinned answer", () => {
 		const res = await call(getPostComments, { organizationId: "org1", postId: "10" }, ctx);
 		expect(res.pinnedAnswer).toBeNull();
 		expect(m.pinDeleteMany).not.toHaveBeenCalled();
-	});
-
-	it("swaps a trainer-attributed comment to the trainer and keeps the real author id", async () => {
-		m.attrFindMany.mockResolvedValue([
-			{ circleCommentId: "1", trainer: { name: "Ger Byrne", meta: null, user: { image: "a.png" } } },
-		]);
-		stubFetch(() => ({ status: 200, body: { records: [record(1, 900)], has_next_page: false } }));
-		const res = await call(getPostComments, { organizationId: "org1", postId: "10" }, ctx);
-		expect(res.comments[0]).toMatchObject({
-			authorName: "Ger Byrne",
-			authorAvatarUrl: "a.png",
-			authorRole: "trainer",
-			authorCircleMemberId: "900",
-		});
 	});
 });

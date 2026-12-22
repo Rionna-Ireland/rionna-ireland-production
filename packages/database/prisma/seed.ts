@@ -405,8 +405,6 @@ async function main()
             publishedAt : daysAgo(60),
             bio :
               "Starlight Rose is the jewel of the Rionna string — an elegant grey mare with an electric turn of foot that belies her gentle nature. She arrived as a shy two-year-old but quickly showed an extraordinary will to win at morning exercise, catching Willie Mullins' eye on her very first school over hurdles.",
-            trainerNotes :
-              "Thrives on soft ground. Needs a positive ride — she settles beautifully behind horses then produces a devastating finish. Best watched over 2 miles.",
             pedigree : {
                 sire : "Galileo",
                 dam : "Rose of Tralee",
@@ -439,8 +437,6 @@ async function main()
             publishedAt : daysAgo(55),
             bio :
               "Crimson Flair is a bay mare who has taken the jump racing world by storm in her first season under rules. Trained by Aidan O'Brien — making a rare foray into the NH sphere — she combines a pedigree built for the flat with a jumping ability that has left seasoned observers open-mouthed.",
-            trainerNotes :
-              "Exceptionally versatile. Handles any ground but blossoms on good-to-soft. A quick learner — she schooled over fences in December and looked a natural.",
             pedigree : {
                 sire : "Frankel",
                 dam : "Red Crimson",
@@ -836,8 +832,6 @@ async function main()
                 trainerId : willie.id,
                 bio :
                   "Starlight Rose is the jewel of the Rionna string — an elegant grey mare with an electric turn of foot that belies her gentle nature. She arrived as a shy two-year-old but quickly showed an extraordinary will to win at morning exercise, catching Willie Mullins' eye on her very first school over hurdles.",
-                trainerNotes :
-                  "Thrives on soft ground. Needs a positive ride — she settles beautifully behind horses then produces a devastating finish. Best watched over 2 miles.",
                 pedigree : {
                     sire : "Galileo",
                     dam : "Rose of Tralee",
@@ -861,8 +855,6 @@ async function main()
                 trainerId : aidan.id,
                 bio :
                   "Crimson Flair is a bay mare who has taken the jump racing world by storm in her first season under rules. Trained by Aidan O'Brien — making a rare foray into the NH sphere — she combines a pedigree built for the flat with a jumping ability that has left seasoned observers open-mouthed.",
-                trainerNotes :
-                  "Exceptionally versatile. Handles any ground but blossoms on good-to-soft. A quick learner — she schooled over fences in December and looked a natural.",
                 pedigree : {
                     sire : "Frankel",
                     dam : "Red Crimson",

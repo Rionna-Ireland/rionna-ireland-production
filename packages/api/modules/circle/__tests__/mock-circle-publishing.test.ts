@@ -42,7 +42,7 @@ describe("MockCircleService — publishing surface (S2-09)", () => {
 		it("returns a published post id and records the post", async () => {
 			const outcome = await service.createPost({
 				spaceId: "2681063",
-				name: "Trainer update",
+				name: "Yard update",
 				tiptapBody: DOC,
 			});
 

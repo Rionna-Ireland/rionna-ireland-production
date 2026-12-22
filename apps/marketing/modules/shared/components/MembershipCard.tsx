@@ -17,7 +17,7 @@ const FEATURE_KEYS = [
 	"liveRaceData",
 	"community",
 	"pushAlerts",
-	"trainerUpdates",
+	"partnerOffers",
 	"exclusiveNews",
 	"access",
 	"experiences",

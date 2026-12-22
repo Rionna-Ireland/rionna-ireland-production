@@ -19,7 +19,7 @@ export const getHorseUpdatesProcedure = memberProcedure
 		tags: ["Horses"],
 		summary: "Get a horse's published updates",
 		description:
-			"Published horse updates (trainer/wellbeing/general/race), newest first, visible to members",
+			"Published horse updates (wellbeing/general/race), newest first, visible to members",
 	})
 	.input(
 		z.object({
@@ -66,7 +66,12 @@ export const getHorseUpdatesProcedure = memberProcedure
 
 		return posts.map((post) => ({
 			id: post.id,
-			updateType: post.updateType as "trainer" | "wellbeing" | "general" | "race" | null,
+			// Rows written before trainers were removed still store "trainer".
+			updateType: (post.updateType === "trainer" ? "general" : post.updateType) as
+				| "wellbeing"
+				| "general"
+				| "race"
+				| null,
 			title: post.title,
 			bodyText: bodyTextFromJson(post.bodyJson),
 			publishedAt: post.publishedAt,

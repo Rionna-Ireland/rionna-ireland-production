@@ -129,7 +129,7 @@ export interface UpcomingFixture {
 	jockey?: (typeof JOCKEYS)[number];
 }
 
-export type UpdateType = "trainer" | "wellbeing" | "general" | "race";
+export type UpdateType = "wellbeing" | "general" | "race";
 
 export interface HorseUpdateFixture {
 	key: string;
@@ -157,7 +157,6 @@ export interface HorseFixture {
 	status: "IN_TRAINING" | "REHAB" | "PRE_TRAINING" | "RETIRED";
 	bio: string;
 	story: string;
-	trainerNotes: string;
 	ownershipBlurb: string;
 	photos: { url: string; caption: string }[];
 	sortOrder: number;
@@ -188,9 +187,7 @@ export const HORSES: HorseFixture[] = [
 		damsire: "Galtee Prince",
 		status: "IN_TRAINING",
 		bio: "A neat, athletic bay filly with a big white sock behind and a lovely way of going. Quick to learn and quicker still on the gallops.",
-		story: "Foaled in a Meath paddock on a wet April night, Hawthorn Ridge was the last of the crop to get to her feet and the first to find the gate. Cormac broke her himself in the spring of her two-year-old year and has said more than once that he has not had a filly pick things up so cleanly. She won her maiden on soft ground at Naas and has been placed in her last two starts since, each time finishing like a train. The plan is to keep her over a mile and a quarter and see whether she wants more.",
-		trainerNotes:
-			"Settles beautifully in her work now. Better on an easy surface. Mile and a quarter is the current target.",
+		story: "Foaled in a Meath paddock on a wet April night, Hawthorn Ridge was the last of the crop to get to her feet and the first to find the gate. The yard broke her in the spring of her two-year-old year and says it has not had a filly pick things up so cleanly. She won her maiden on soft ground at Naas and has been placed in her last two starts since, each time finishing like a train. The plan is to keep her over a mile and a quarter and see whether she wants more.",
 		ownershipBlurb: "A Rionna club filly: every member is part of her story.",
 		photos: [
 			{ url: IMAGES.bayFilly, caption: "Hawthorn Ridge in the paddock, early morning" },
@@ -263,7 +260,7 @@ export const HORSES: HorseFixture[] = [
 		updates: [
 			{
 				key: "gallop-photo",
-				type: "trainer",
+				type: "general",
 				title: "Fast piece of work this morning",
 				body: "Stepped up to a half-speed gallop on the all-weather with a lead horse. She moved through the bridle like she was on rails. Aoife was smiling when she pulled up.",
 				daysAgo: 1,
@@ -313,8 +310,7 @@ export const HORSES: HorseFixture[] = [
 		damsire: "Mountain Fox",
 		status: "IN_TRAINING",
 		bio: "A flashy chestnut colt with a white blaze and plenty of presence. Loves a bit of company on the gallops and does everything with his ears pricked.",
-		story: "Bought as a yearling for less than he looks, Kilcullen Boy has made the whole yard feel clever. He won his first two starts over a mile before running into a good one at the Curragh, and has been waiting for the right ground since. This week he is declared for a handicap at Naas on Saturday, and Cormac is quietly confident.",
-		trainerNotes: "Likes good ground. Keen early, so a settled pace suits.",
+		story: "Bought as a yearling for less than he looks, Kilcullen Boy has made the whole yard feel clever. He won his first two starts over a mile before running into a good one at the Curragh, and has been waiting for the right ground since. This week he is declared for a handicap at Naas on Saturday, and the yard is quietly confident.",
 		ownershipBlurb: "A Rionna club horse.",
 		photos: [
 			{ url: IMAGES.chestnutColt, caption: "Kilcullen Boy, fresh out of the wash box" },
@@ -408,9 +404,9 @@ export const HORSES: HorseFixture[] = [
 			},
 			{
 				key: "work-photo",
-				type: "trainer",
+				type: "general",
 				title: "Last bit of work before Saturday",
-				body: "Seven furlongs with a stablemate this morning and he finished full of himself. Cormac says he has never seen him look better.",
+				body: "Seven furlongs with a stablemate this morning and he finished full of himself. The yard has never seen him look better.",
 				daysAgo: 2,
 				imageUrl: IMAGES.raceBend,
 			},
@@ -430,7 +426,7 @@ export const HORSES: HorseFixture[] = [
 			},
 			{
 				key: "video-gallop",
-				type: "trainer",
+				type: "general",
 				title: "Watch him go",
 				body: "Short clip of Tuesday's canter up the all-weather. Chestnut on the inside, the one with the blaze.",
 				daysAgo: 6,
@@ -459,7 +455,6 @@ export const HORSES: HorseFixture[] = [
 		status: "IN_TRAINING",
 		bio: "A tough, honest grey mare who has won over hurdles and is now working back to a fitness level that will do her justice.",
 		story: "Misty Furrow came to the yard as a bumper winner with a big engine and not a lot of manners. A winter of schooling later and she is a different mare: patient at her hurdles, brave at the last. She is entered for a mares' novice hurdle at Down Royal and the team is hoping the ground comes up soft.",
-		trainerNotes: "Wants soft ground and two and a half miles. Jumps well.",
 		ownershipBlurb: "A Rionna club horse.",
 		photos: [
 			{ url: IMAGES.greyMare, caption: "Misty Furrow on a soft morning" },
@@ -565,7 +560,7 @@ export const HORSES: HorseFixture[] = [
 			},
 			{
 				key: "schooling-photo",
-				type: "trainer",
+				type: "general",
 				title: "Schooling this morning",
 				body: "Over the little hurdles in the school: foot perfect, every one. She has found her feet this season.",
 				daysAgo: 9,
@@ -601,7 +596,6 @@ export const HORSES: HorseFixture[] = [
 		status: "RETIRED",
 		bio: "The yard's elder statesman. A dark bay gelding who has won at four tracks and knows exactly what he is doing.",
 		story: "Every yard needs one: the horse who leads the youngsters up the gallops, teaches the new arrivals manners, and still shows up on a Saturday to win a handicap chase. Old Boreen has done it all, and at nine he is not done. He will run at Galway again in the spring if the ground is right.",
-		trainerNotes: "Likes a trip and a sound surface. Keep him fresh.",
 		ownershipBlurb: "A Rionna club horse.",
 		photos: [
 			{ url: IMAGES.darkGelding, caption: "Old Boreen, still looking the part" },
@@ -659,7 +653,7 @@ export const HORSES: HorseFixture[] = [
 		updates: [
 			{
 				key: "winter-plan",
-				type: "trainer",
+				type: "general",
 				title: "Plans for the winter",
 				body: "He is having an easy few weeks, with plenty of walking and a little pick-up work. Back in earnest after Christmas. The old man has earned it.",
 				daysAgo: 5,
@@ -702,7 +696,6 @@ export const HORSES: HorseFixture[] = [
 		status: "REHAB",
 		bio: "A big, rangy grey gelding who is learning his job over fences. All heart, occasionally all legs.",
 		story: "Saltmarsh Dancer has been a project, and a rewarding one. He is a big horse who took his time to grow into himself, but this season he has finally put it together and won a novice hurdle at Limerick. He was due to run again this week but has been taken out with a slight setback; the team will give him the time he needs.",
-		trainerNotes: "Big horse, needs time. Do not rush.",
 		ownershipBlurb: "A Rionna club horse.",
 		photos: [
 			{ url: IMAGES.greyGelding, caption: "Saltmarsh Dancer in the early light" },
@@ -813,8 +806,7 @@ export const HORSES: HorseFixture[] = [
 		damsire: "Cashel Boy",
 		status: "PRE_TRAINING",
 		bio: "A well-made bay mare from the west with a lovely temperament. Just arrived at the yard, with our founding members getting the first look.",
-		story: "Corrib Whisper is the newest face in the yard and we are bringing her along quietly, with the founding members getting the first look. She has three runs behind her from her previous yard and is learning Cormac's routine, with a first run for the club pencilled in for the new year.",
-		trainerNotes: "Early days. Quiet, willing, a pleasure to deal with.",
+		story: "Corrib Whisper is the newest face in the yard and we are bringing her along quietly, with the founding members getting the first look. She has three runs behind her from her previous yard and is learning the yard's routine, with a first run for the club pencilled in for the new year.",
 		ownershipBlurb: "A Rionna club horse. Founding members first.",
 		photos: [{ url: IMAGES.bayMare, caption: "Corrib Whisper, settling in" }],
 		sortOrder: 6,
@@ -871,9 +863,9 @@ export const HORSES: HorseFixture[] = [
 		updates: [
 			{
 				key: "arrival",
-				type: "trainer",
+				type: "general",
 				title: "Welcome to the yard, Corrib Whisper",
-				body: "She arrived on the lorry this morning, walked off like she owned the place and went straight to her box. Cormac says she is the calmest new arrival he has had in years.",
+				body: "She arrived on the lorry this morning, walked off like she owned the place and went straight to her box. She is the calmest new arrival the yard has had in years.",
 				daysAgo: 8,
 				imageUrl: IMAGES.bayMare,
 			},
@@ -886,9 +878,9 @@ export const HORSES: HorseFixture[] = [
 			},
 			{
 				key: "diet",
-				type: "trainer",
+				type: "general",
 				title: "Settling in on her new diet",
-				body: "Cormac has her on a gentle build-up of oats and hay while she gets used to the routine. Weight is steady and her coat is shining.",
+				body: "She is on a gentle build-up of oats and hay while she gets used to the routine. Weight is steady and her coat is shining.",
 				daysAgo: 5,
 			},
 			{
@@ -928,9 +920,9 @@ export const EVENTS: EventFixture[] = [
 	{
 		key: "live-qa",
 		type: "QA",
-		name: "Live Q&A with Cormac",
+		name: "Live Q&A with the yard",
 		description:
-			"Thursday evening, kettle on, phone in hand. Cormac answers whatever you throw at him: gallops, entries, feeding, how a horse gets from the field to the winners' enclosure. Drop your questions in advance.",
+			"Thursday evening, kettle on, phone in hand. The yard team answers whatever you throw at them: gallops, entries, feeding, how a horse gets from the field to the winners' enclosure. Drop your questions in advance.",
 		inDays: 3,
 		hour: 20,
 		minutes: 0,
@@ -943,11 +935,11 @@ export const EVENTS: EventFixture[] = [
 		type: "STABLE_VISIT",
 		name: "Morning on the gallops",
 		description:
-			"An early start and a hot flask. Watch the string work on the gallops, meet the lads and lasses who do the riding, and have a bacon roll with Cormac in the yard afterwards. Wellies recommended.",
+			"An early start and a hot flask. Watch the string work on the gallops, meet the lads and lasses who do the riding, and have a bacon roll in the yard afterwards. Wellies recommended.",
 		inDays: 8,
 		hour: 7,
 		minutes: 30,
-		location: "Cormac Dunleavy's yard, Co. Kildare",
+		location: "The yard, Co. Kildare",
 		going: ["maeve", "ciaran", "roisin", "eamon"],
 		tomGoing: true,
 	},
@@ -982,7 +974,7 @@ export const EVENTS: EventFixture[] = [
 		type: "OTHER",
 		name: "Yearling sales preview evening",
 		description:
-			"A relaxed look at what the club could be looking at next season: a quick talk through the catalogue with Cormac and plenty of time for questions.",
+			"A relaxed look at what the club could be looking at next season: a quick talk through the catalogue with the team and plenty of time for questions.",
 		inDays: 30,
 		hour: 18,
 		minutes: 30,
@@ -1057,13 +1049,13 @@ export const COMMUNITY_SPACES: Record<SpaceKey, { id: string; name: string }> = 
 	qa: { id: "2905717", name: "Q&A" },
 };
 
-export type PostAuthor = "admin" | "trainer" | (string & {});
+export type PostAuthor = "admin" | (string & {});
 
 export interface PostFixture {
 	key: string;
 	/** A community space, or `horse:<horseKey>` for that horse's space. */
 	space: SpaceKey | `horse:${string}`;
-	/** "admin" = Rionna Admin, "trainer" = admin posting AS the trainer (PostAttribution), else a persona key. */
+	/** "admin" = Rionna Admin, else a persona key. */
 	author: PostAuthor;
 	title: string;
 	paragraphs: string[];
@@ -1097,7 +1089,7 @@ const LONG_THREAD_COMMENTS: [string, string][] = [
 	["roisin", "That is such a good tip, Eamon. I never thought about it that way."],
 	[
 		"tadhg",
-		"Cormac said something similar on the last Q&A: 'watch how they pull up, not just how they finish'.",
+		"The vet said something similar on the last Q&A: 'watch how they pull up, not just how they finish'.",
 	],
 	["maeve", "Yes! He did say that. The pull-up tells you everything."],
 	[
@@ -1156,7 +1148,7 @@ export const POSTS: PostFixture[] = [
 		title: "Autumn at Rionna: what is coming up",
 		paragraphs: [
 			"Welcome to the new season, everyone. A quick roundup of what is on the horizon.",
-			"Kilcullen Boy is declared for Naas on Saturday. Corrib Whisper has arrived at the yard and the founding members have first sight of her. And we have a Live Q&A with Cormac on Thursday evening, so bring your questions.",
+			"Kilcullen Boy is declared for Naas on Saturday. Corrib Whisper has arrived at the yard and the founding members have first sight of her. And we have a Live Q&A with the yard on Thursday evening, so bring your questions.",
 			"Thank you for being part of this. It is a real pleasure to share the journey with you.",
 		],
 		imageUrl: IMAGES.greenFields,
@@ -1172,7 +1164,7 @@ export const POSTS: PostFixture[] = [
 		key: "qa-live-questions",
 		space: "qa",
 		author: "admin",
-		title: "Questions for the Live Q&A: Live Q&A with Cormac",
+		title: "Questions for the Live Q&A: Live Q&A with the yard",
 		paragraphs: [
 			"Drop your questions below and we'll put them to the team on Thursday evening.",
 		],
@@ -1475,11 +1467,11 @@ export const POSTS: PostFixture[] = [
 		likedBy: ["niamh"],
 	},
 
-	// --- Stable Notes (trainer posts "as" Cormac) ---
+	// --- Stable Notes ---
 	{
 		key: "stable-weekly",
 		space: "stableNotes",
-		author: "trainer",
+		author: "admin",
 		title: "Week in the yard",
 		paragraphs: [
 			"Good week. Kilcullen Boy is flying and Hawthorn Ridge keeps improving. Misty Furrow is on the easy list for a few days after a slight heat in her leg, but the vet is happy.",
@@ -1487,7 +1479,7 @@ export const POSTS: PostFixture[] = [
 		],
 		imageUrl: IMAGES.stalls,
 		comments: [
-			["maeve", "Thanks, Cormac. Love these updates."],
+			["maeve", "Love these updates."],
 			["donal", "Keep them coming!"],
 		],
 		likedBy: ["maeve", "donal", "siobhan", "ciaran", "niamh"],
@@ -1495,7 +1487,7 @@ export const POSTS: PostFixture[] = [
 	{
 		key: "stable-qa-answer",
 		space: "stableNotes",
-		author: "trainer",
+		author: "admin",
 		title: "Your questions from last week",
 		paragraphs: [
 			"A few good ones came in. 'How long does it take to get a horse race-fit?' Usually six to eight weeks from a break, depending on the horse. 'What do they eat?' A lot of oats, hay, and the occasional carrot.",
@@ -1507,7 +1499,7 @@ export const POSTS: PostFixture[] = [
 	{
 		key: "stable-morning",
 		space: "stableNotes",
-		author: "trainer",
+		author: "admin",
 		title: "Morning light on the gallops",
 		paragraphs: ["Up at five, out by six. The best part of the day."],
 		imageUrl: IMAGES.raceStart,
@@ -1516,7 +1508,7 @@ export const POSTS: PostFixture[] = [
 	{
 		key: "stable-video",
 		space: "stableNotes",
-		author: "trainer",
+		author: "admin",
 		title: "A quick clip from this morning",
 		paragraphs: ["The string on their way up for first lot."],
 		videoUrl: VIDEO_URL,
@@ -1539,7 +1531,7 @@ export const POSTS: PostFixture[] = [
 	{
 		key: "h-kilcullen-ahead",
 		space: "horse:kilcullen-boy",
-		author: "trainer",
+		author: "admin",
 		title: "Kilcullen Boy: declared and ready",
 		paragraphs: [
 			"He is in great form. The ground should suit and Seán is happy with the draw. We will have him spot on for Saturday.",
@@ -1612,11 +1604,11 @@ export const INSIDE_TRACK: InsideTrackFixture[] = [
 		imageUrl: IMAGES.tackRoom,
 	},
 	{
-		key: "it-video-trainer",
+		key: "it-video-race-fit",
 		topic: "training",
-		title: "Cormac explains: getting race-fit (video)",
+		title: "Getting race-fit, explained (video)",
 		paragraphs: [
-			"Six weeks, a lot of canters and some very good hay. Cormac talks us through it.",
+			"Six weeks, a lot of canters and some very good hay. The yard talks us through it.",
 		],
 		videoUrl: VIDEO_URL,
 		imageUrl: IMAGES.gallop,
@@ -1919,7 +1911,7 @@ export const OFFERS: OfferFixture[] = [
 		partnerName: "Dunleavy Racing",
 		category: "racing",
 		description:
-			"Watch the string work with a trainer's commentary, then breakfast in the yard. Members get priority booking.",
+			"Watch the string work with live commentary, then breakfast in the yard. Members get priority booking.",
 		imageUrl: IMAGES.gallop,
 		redeemUrl: "https://example.com/rionna-members",
 	},
@@ -2000,7 +1992,7 @@ export const NEWS: NewsFixture[] = [
 		imageUrl: IMAGES.raceFinish,
 		paragraphs: [
 			"Hawthorn Ridge was only just held at Naas, finishing strongly late in a big field.",
-			"Cormac says she is improving all the time and the team will look at a mile and a quarter next.",
+			"She is improving all the time and the team will look at a mile and a quarter next.",
 		],
 		publishedDaysAgo: 12,
 	},

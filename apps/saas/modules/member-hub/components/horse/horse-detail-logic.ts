@@ -12,7 +12,7 @@ import { raceOutcomeLabel } from "@repo/utils";
 import { firstPhotoUrl } from "../my-horses-section-logic";
 
 export type HorseStatus = "IN_TRAINING" | "PRE_TRAINING" | "REHAB" | "RETIRED" | "SOLD";
-export type HorseUpdateType = "trainer" | "wellbeing" | "general" | "race";
+export type HorseUpdateType = "wellbeing" | "general" | "race";
 export type PedigreeKey = "sire" | "dam" | "damsire" | "foaled";
 export type VetStatus = "ALL_CLEAR" | "MONITORING" | "TREATMENT";
 export type TrainingLoad = "RESTING" | "LIGHT" | "BUILDING" | "FULL";

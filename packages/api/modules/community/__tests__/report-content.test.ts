@@ -139,7 +139,7 @@ describe("community.reportContent", () => {
 		mockFetchReportedContent.mockResolvedValue({
 			status: "ok",
 			text: "What the post really says",
-			authorName: "Trainer Tom",
+			authorName: "Member Tom",
 		});
 
 		await call(
@@ -158,7 +158,7 @@ describe("community.reportContent", () => {
 		expect(mockCreateModerationFlag).toHaveBeenCalledWith(
 			expect.objectContaining({
 				contentExcerpt: "What the post really says",
-				targetAuthorName: "Trainer Tom",
+				targetAuthorName: "Member Tom",
 			}),
 		);
 	});

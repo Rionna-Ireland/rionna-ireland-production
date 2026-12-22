@@ -49,7 +49,7 @@ describe("relativeTime", () => {
 describe("roleBadge", () => {
 	it("hides without a role and only experts use their own label", () => {
 		expect(roleBadge(null)).toBeNull();
-		expect(roleBadge("trainer", "Vet")).toEqual({ role: "trainer", customLabel: null });
+		expect(roleBadge("staff", "Vet")).toEqual({ role: "staff", customLabel: null });
 		expect(roleBadge("expert", " Vet ")).toEqual({ role: "expert", customLabel: "Vet" });
 		expect(roleBadge("expert", "  ")).toEqual({ role: "expert", customLabel: null });
 	});

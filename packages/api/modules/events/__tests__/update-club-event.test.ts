@@ -224,11 +224,11 @@ describe("updateClubEvent questions thread", () => {
 		mockMetaFindUnique.mockResolvedValue({ type: "QA", questionsPostId: null });
 		await call(
 			updateClubEvent,
-			{ organizationId: "org1", eventId: "555", name: "Ask the trainer" },
+			{ organizationId: "org1", eventId: "555", name: "Ask the vet" },
 			ctx,
 		);
 		expect(createPost).toHaveBeenCalledWith(
-			expect.objectContaining({ name: "Questions for the Live Q&A: Ask the trainer" }),
+			expect.objectContaining({ name: "Questions for the Live Q&A: Ask the vet" }),
 		);
 		expect(mockMetaUpdate).toHaveBeenCalledWith({
 			where: { circleEventId: "555" },

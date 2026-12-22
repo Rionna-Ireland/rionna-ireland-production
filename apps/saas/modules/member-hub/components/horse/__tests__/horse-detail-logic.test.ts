@@ -130,7 +130,7 @@ describe("horse-detail-logic", () => {
 				},
 				{
 					id: "u2",
-					updateType: "trainer",
+					updateType: "general",
 					title: "Worked",
 					bodyText: "b",
 					publishedAt: "2025-11-05T10:00:00Z",

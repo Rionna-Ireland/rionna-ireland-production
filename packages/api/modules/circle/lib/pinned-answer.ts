@@ -8,7 +8,7 @@ import { objectValue } from "./parse-post";
 
 /**
  * S13-19: who may pin an expert answer — staff (org owner/admin or a global
- * admin/platformAdmin user), a linked trainer, or an expert (`expertLabel`).
+ * admin/platformAdmin user) or an expert (`expertLabel`).
  * Fails closed: a lookup error means "can't pin".
  */
 export async function canPinAnswers(organizationId: string, userId: string): Promise<boolean> {
@@ -18,18 +18,11 @@ export async function canPinAnswers(organizationId: string, userId: string): Pro
 			select: { role: true, user: { select: { role: true, expertLabel: true } } },
 		});
 		if (!member) return false;
-		if (
+		return (
 			STAFF_MEMBER_ROLES.includes(member.role) ||
 			(member.user?.role != null && STAFF_USER_ROLES.includes(member.user.role)) ||
 			Boolean(member.user?.expertLabel?.trim())
-		) {
-			return true;
-		}
-		const trainer = await db.trainer.findFirst({
-			where: { organizationId, userId },
-			select: { id: true },
-		});
-		return trainer !== null;
+		);
 	} catch (error) {
 		logger.warn("[Circle] pin permission lookup failed", { organizationId, error: String(error) });
 		return false;

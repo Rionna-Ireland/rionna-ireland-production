@@ -9,14 +9,12 @@ export interface PostComment {
 	authorName: string | null;
 	authorAvatarUrl: string | null;
 	/**
-	 * Circle community-member id of the REAL author. For trainer-attributed posts
-	 * this stays the admin who actually posted (used server-side for `isOwn` and
-	 * `authorRole`); `authorName`/`authorAvatarUrl` show the trainer. Clients must
-	 * not display or key identity off this field.
+	 * Circle community-member id of the author (used server-side for `isOwn`
+	 * and `authorRole`). Clients must not display or key identity off this field.
 	 */
 	authorCircleMemberId: string | null;
 	/** S13-11: club role badge. Filled by the procedure's batched lookup. */
-	authorRole?: "trainer" | "expert" | "staff" | null;
+	authorRole?: "expert" | "staff" | null;
 	/** S13-19: expert tag ("vet"); set when authorRole is "expert". */
 	authorRoleLabel?: string | null;
 	createdAt: string | null;

@@ -48,14 +48,14 @@ describe("getFeaturedQa", () => {
 			configured: true,
 			events: [
 				{ id: "1", title: "Race day", startsAt: "2026-10-08T10:00:00Z", eventType: "RACE_DAY" },
-				{ id: "77", title: "Ask the trainer", startsAt: "2026-10-09T19:00:00Z", eventType: "QA" },
+				{ id: "77", title: "Ask the vet", startsAt: "2026-10-09T19:00:00Z", eventType: "QA" },
 				{ id: "78", title: "Later Q&A", startsAt: "2026-11-09T19:00:00Z", eventType: "QA" },
 			],
 		});
 		expect(await getFeaturedQa(input)).toEqual({
 			kind: "qa",
 			eventId: "77",
-			title: "Ask the trainer",
+			title: "Ask the vet",
 			startsAt: "2026-10-09T19:00:00Z",
 			cta: "Submit questions now",
 		});

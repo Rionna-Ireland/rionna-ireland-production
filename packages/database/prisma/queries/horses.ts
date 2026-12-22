@@ -77,7 +77,6 @@ export async function createHorse(data: {
 	status?: HorseStatus;
 	bio?: string;
 	story?: string;
-	trainerNotes?: string;
 	photos?: Prisma.InputJsonValue;
 	pedigree?: Prisma.InputJsonValue;
 	ownershipBlurb?: string;

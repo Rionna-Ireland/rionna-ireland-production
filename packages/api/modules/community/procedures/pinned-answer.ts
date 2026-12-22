@@ -17,7 +17,7 @@ async function requirePinner(organizationId: string, userId: string) {
 		select: { circleMemberId: true, organization: { select: { slug: true } } },
 	});
 	if (!member || !(await canPinAnswers(organizationId, userId))) {
-		throw new ORPCError("FORBIDDEN", { message: "Only experts, trainers and staff can pin answers" });
+		throw new ORPCError("FORBIDDEN", { message: "Only experts and staff can pin answers" });
 	}
 	return member;
 }
@@ -73,7 +73,7 @@ export const pinAnswer = memberProcedure
 		});
 
 		if (previous?.circleCommentId !== commentId) {
-			// Name the answer's author (trainer-attributed answers show the trainer).
+			// Name the answer's author.
 			await enrichComments(organizationId, [fetched.comment]);
 			runAfterResponse(onAnswerPinned({
 				organizationId,

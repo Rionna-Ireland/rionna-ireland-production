@@ -52,7 +52,6 @@ const horseFormSchema = z.object({
 	circleSpaceId: z.string().optional(),
 	bio: z.string().optional(),
 	story: z.string().optional(),
-	trainerNotes: z.string().optional(),
 	ownershipBlurb: z.string().optional(),
 	sire: z.string().optional(),
 	dam: z.string().optional(),
@@ -149,7 +148,6 @@ export function HorseForm({ horseId }: HorseFormProps) {
 			circleSpaceId: "",
 			bio: "",
 			story: "",
-			trainerNotes: "",
 			ownershipBlurb: "",
 			sire: "",
 			dam: "",
@@ -189,7 +187,6 @@ export function HorseForm({ horseId }: HorseFormProps) {
 				circleSpaceId: horse.circleSpaceId ?? "",
 				bio: horse.bio ?? "",
 				story: horse.story ?? "",
-				trainerNotes: horse.trainerNotes ?? "",
 				ownershipBlurb: horse.ownershipBlurb ?? "",
 				sire: pedigree?.sire ?? "",
 				dam: pedigree?.dam ?? "",
@@ -229,7 +226,6 @@ export function HorseForm({ horseId }: HorseFormProps) {
 					circleSpaceId: values.circleSpaceId || null,
 					bio: values.bio || null,
 					story: values.story || null,
-					trainerNotes: values.trainerNotes || null,
 					ownershipBlurb: values.ownershipBlurb || null,
 					pedigree: pedigreeData ?? null,
 					photos: photos.length > 0 ? photos : null,
@@ -261,7 +257,6 @@ export function HorseForm({ horseId }: HorseFormProps) {
 					circleSpaceId: values.circleSpaceId || undefined,
 					bio: values.bio || undefined,
 					story: values.story || undefined,
-					trainerNotes: values.trainerNotes || undefined,
 					ownershipBlurb: values.ownershipBlurb || undefined,
 					pedigree: pedigreeData,
 					publishedAt: values.published ? new Date() : null,
@@ -672,20 +667,6 @@ export function HorseForm({ horseId }: HorseFormProps) {
 										</FormDescription>
 										<FormControl>
 											<Textarea rows={6} {...field} />
-										</FormControl>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-
-							<FormField
-								control={form.control}
-								name="trainerNotes"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>{t("admin.horses.form.trainerNotes")}</FormLabel>
-										<FormControl>
-											<Textarea rows={3} {...field} />
 										</FormControl>
 										<FormMessage />
 									</FormItem>

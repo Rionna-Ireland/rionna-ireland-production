@@ -619,7 +619,7 @@ export const getMemberFeed = memberProcedure
 			}
 		}
 
-		// S13-11: announcement flag, author role, trainer attribution — batched,
+		// S13-11: announcement flag, author role — batched,
 		// and applied before the buffer is cached.
 		const enrichedMerged = await enrichPosts(input.organizationId, merged, {
 			announcementSpaceId,

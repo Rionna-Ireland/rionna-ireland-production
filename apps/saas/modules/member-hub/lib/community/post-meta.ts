@@ -81,9 +81,9 @@ export function relativeTime(
 
 /** Role badge: an expert shows their own free-text tag when set. */
 export function roleBadge(
-	role: "trainer" | "expert" | "staff" | null | undefined,
+	role: "expert" | "staff" | null | undefined,
 	label?: string | null,
-): { role: "trainer" | "expert" | "staff"; customLabel: string | null } | null {
+): { role: "expert" | "staff"; customLabel: string | null } | null {
 	if (!role) return null;
 	const custom = role === "expert" ? label?.trim() || null : null;
 	return { role, customLabel: custom };

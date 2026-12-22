@@ -85,10 +85,6 @@ export default async function OrgDetailPage({ params }: OrgDetailPageProps) {
 			label: "communityDomain",
 			value: readNested(metadata, ["circle", "communityDomain"]),
 		},
-		{
-			label: "trainerUpdatesSpaceId",
-			value: readNested(metadata, ["circle", "trainerUpdatesSpaceId"]),
-		},
 	];
 	const billingRows = [
 		{

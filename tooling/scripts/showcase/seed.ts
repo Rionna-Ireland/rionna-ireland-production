@@ -349,15 +349,6 @@ async function createCirclePost(ctx: ShowcaseCtx, st: SeedState, spec: PostSpec)
 	);
 }
 
-async function attributeToTrainer(ctx: ShowcaseCtx, st: SeedState, postKey: string) {
-	const circlePostId = ref(ctx, "circle_post", postKey);
-	await ensureDb(ctx, "post_attribution", postKey, (id) =>
-		ctx.db.postAttribution.create({
-			data: { id, organizationId: st.orgId, circlePostId, trainerId: st.trainerId },
-		}),
-	);
-}
-
 // ---------------------------------------------------------------------------
 // Horses, racing data, updates
 // ---------------------------------------------------------------------------
@@ -419,7 +410,6 @@ async function seedHorse(
 				status: h.status,
 				bio: h.bio,
 				story: h.story,
-				trainerNotes: h.trainerNotes,
 				photos: h.photos,
 				pedigree: { sire: h.sire, dam: h.dam, damsire: h.damsire },
 				ownershipBlurb: h.ownershipBlurb,
@@ -528,7 +518,6 @@ async function seedHorse(
 				videoUrl: u.videoUrl,
 				meta: { horse: h.key },
 			});
-			if (u.type === "trainer") await attributeToTrainer(ctx, st, postKey);
 		}
 		const publishedAt = at(ctx, -u.daysAgo * DAY);
 		await ensureDb(ctx, "member_post", `${h.key}:${u.key}`, (id) =>
@@ -721,7 +710,6 @@ async function seedCommunity(ctx: ShowcaseCtx, st: SeedState) {
 			videoUrl: p.videoUrl,
 			authorEmail: persona?.email,
 		});
-		if (p.author === "trainer") await attributeToTrainer(ctx, st, p.key);
 
 		for (const [i, [who, text]] of (p.comments ?? []).entries()) {
 			const commenter = st.personas.get(who);
@@ -1057,7 +1045,7 @@ async function seedTom(ctx: ShowcaseCtx, st: SeedState) {
 		},
 		{
 			kind: "event",
-			title: "New event: Live Q&A with Cormac",
+			title: "New event: Live Q&A with the yard",
 			body: "Thursday evening, kettle on.",
 			data: { screen: "event", eventId: ref(ctx, "circle_event", "live-qa") },
 			refId: ref(ctx, "circle_event", "live-qa"),
@@ -1093,7 +1081,7 @@ async function seedTom(ctx: ShowcaseCtx, st: SeedState) {
 			body: "",
 			data: { screen: "spaceFeed", spaceId: ref(ctx, "circle_space", "kilcullen-boy") },
 			refId: ref(ctx, "circle_space", "kilcullen-boy"),
-			actorName: "Cormac Dunleavy",
+			actorName: "Maeve Gallagher",
 			actorCount: 1,
 			read: true,
 		},

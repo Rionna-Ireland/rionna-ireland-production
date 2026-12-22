@@ -257,11 +257,11 @@ describe("createClubEvent questions thread", () => {
 		});
 		mockMetaUpsert.mockResolvedValue({ type: "QA", questionsPostId: null });
 		mockMetaUpdate.mockResolvedValue({});
-		await call(createClubEvent, { ...INPUT, name: "Ask the trainer", type: "QA" }, ctx);
+		await call(createClubEvent, { ...INPUT, name: "Ask the vet", type: "QA" }, ctx);
 		expect(createPost).toHaveBeenCalledWith(
 			expect.objectContaining({
 				spaceId: "12",
-				name: "Questions for the Live Q&A: Ask the trainer",
+				name: "Questions for the Live Q&A: Ask the vet",
 				skipNotifications: true,
 			}),
 		);

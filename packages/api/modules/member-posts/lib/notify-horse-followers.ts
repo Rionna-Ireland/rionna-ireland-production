@@ -17,7 +17,6 @@ export interface NotifyHorseFollowersInput {
 }
 
 const UPDATE_TYPE_LABELS: Record<string, string> = {
-	trainer: "Trainer",
 	wellbeing: "Wellbeing",
 	general: "General",
 	race: "Race notes",
@@ -32,7 +31,7 @@ function pushBody(horseName: string, updateType: string | null): string {
 
 /**
  * Fires a HORSE_UPDATE push scoped to a horse's followers when any
- * admin-authored horse update (trainer/wellbeing/general/race) is published
+ * admin-authored horse update (wellbeing/general/race) is published
  * with "Notify followers" checked (S8-01a3 — one shared trigger + preference
  * covering all update types, replacing the wellbeing-only HORSE_WELLBEING
  * push).

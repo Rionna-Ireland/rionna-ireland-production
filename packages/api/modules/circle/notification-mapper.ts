@@ -46,7 +46,6 @@ export interface MappedPush {
 export interface MapCtx {
 	organizationId: string;
 	communityDomain: string | undefined;
-	trainerUpdatesSpaceId?: string;
 	/**
 	 * Resolves a Circle space id → Horse; returns null when the space doesn't
 	 * map to a horse.
@@ -161,7 +160,8 @@ export function mapCircleNotification(
 			};
 		case "post": {
 			// If the post lives in a horse's space, route as horse-discussion for
-			// the richer push copy. Otherwise fall back to generic trainer-post.
+			// the richer push copy. Otherwise fall back to the generic post bucket
+			// (TRAINER_POST is its stored name; it covers any non-horse space).
 			if (notification.subject.spaceId) {
 				const horse = ctx.horseBySpace(notification.subject.spaceId);
 				if (horse) {
@@ -179,29 +179,16 @@ export function mapCircleNotification(
 					};
 				}
 			}
-			const isTrainerUpdatesPost =
-				notification.subject.spaceId != null
-				&& ctx.trainerUpdatesSpaceId != null
-				&& notification.subject.spaceId === ctx.trainerUpdatesSpaceId;
 			return {
 				triggerType: "TRAINER_POST",
 				prefKey: "trainerPost",
-				title: isTrainerUpdatesPost
-					? actor
-						? `${actor} posted a trainer update`
-						: "New trainer update"
-					: actorActionTitle(
-						notification,
-						notification.spaceTitle
-							? `New post in ${notification.spaceTitle}`
-							: "New post in Circle",
-					),
-				body: bodyText(
+				title: actorActionTitle(
 					notification,
-					isTrainerUpdatesPost
-						? "Open the latest trainer update in Circle."
-						: "Open the latest post in Circle.",
+					notification.spaceTitle
+						? `New post in ${notification.spaceTitle}`
+						: "New post in Circle",
 				),
+				body: bodyText(notification, "Open the latest post in Circle."),
 				data: deepLink,
 			};
 		}

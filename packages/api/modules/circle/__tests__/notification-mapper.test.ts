@@ -7,7 +7,6 @@ function ctx(overrides: Partial<MapCtx> = {}): MapCtx
     return {
         organizationId : "org-1",
         communityDomain : "community.rionna-e53dba.club",
-        trainerUpdatesSpaceId : "trainer-space",
         horseBySpace : (sid) =>
           sid === "12" ? { id : "h-1", name : "Thunderbolt" } : null,
         ...overrides,
@@ -133,29 +132,7 @@ describe("mapCircleNotification", () => {
         });
     });
 
-    it("trainer-updates space post → TRAINER_POST trainer copy", () => {
-        const out = mapCircleNotification(
-          noti({
-              type : "post",
-              text : "Stable update",
-              spaceTitle : "Trainer Updates",
-              subject : {
-                  kind : "post",
-                  id : "9",
-                  spaceId : "trainer-space",
-                  url : "https://c/p/9",
-              },
-          }),
-          ctx(),
-        );
-        expect(out).toMatchObject({
-            triggerType : "TRAINER_POST",
-            title : "Alice posted a trainer update",
-            body : "Stable update",
-        });
-    });
-
-    it("non-horse non-trainer post → TRAINER_POST bucket but generic space-aware copy", () => {
+    it("non-horse post → TRAINER_POST bucket but generic space-aware copy", () => {
         const out = mapCircleNotification(
           noti({
               type : "post",

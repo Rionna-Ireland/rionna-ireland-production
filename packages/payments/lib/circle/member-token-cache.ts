@@ -2,7 +2,7 @@
  * Circle member token cache (FABLE_AUDIT P3)
  *
  * Circle member JWTs live ~1 hour but were minted fresh on every request —
- * feed, badge count, session token, trainer posts, member post, and the
+ * feed, badge count, session token, member post, and the
  * notification poller each paid a Circle round-trip per call, making token
  * mints the dominant Circle quota consumer.
  *

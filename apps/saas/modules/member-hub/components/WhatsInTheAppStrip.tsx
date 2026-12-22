@@ -11,7 +11,7 @@ const TILES: Tile[] = [
 	{
 		eyebrow: "STABLES",
 		label: "Our Stables",
-		body: "Follow your horses: trainer updates, race declarations, results, and behind-the-scenes media.",
+		body: "Follow your horses: yard updates, race declarations, results, and behind-the-scenes media.",
 		Icon: Trophy,
 	},
 	{
@@ -23,7 +23,7 @@ const TILES: Tile[] = [
 	{
 		eyebrow: "COMMUNITY",
 		label: "Community",
-		body: "Talk with other members, ask trainers questions, and follow the charity work.",
+		body: "Talk with other members, ask questions, and follow the charity work.",
 		Icon: Users,
 	},
 ];
