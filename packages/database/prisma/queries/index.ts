@@ -8,5 +8,4 @@ export * from "./organizations";
 export * from "./partner-offers";
 export * from "./polls";
 export * from "./purchases";
-export * from "./trainers";
 export * from "./users";

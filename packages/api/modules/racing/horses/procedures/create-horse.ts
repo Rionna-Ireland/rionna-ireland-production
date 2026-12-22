@@ -38,7 +38,6 @@ export const createHorse = adminProcedure
 				})
 				.optional(),
 			circleSpaceId: z.string().optional(),
-			trainerId: z.string().optional(),
 			sortOrder: z.number().optional(),
 			inviteOnly: z.boolean().optional(),
 			publishedAt: z.date().nullable().optional(),
@@ -86,7 +85,6 @@ export const createHorse = adminProcedure
 			pedigree: input.pedigree,
 			circleSpaceId: input.circleSpaceId,
 			circleSpaceStatus: input.circleSpaceId ? "active" : undefined,
-			trainerId: input.trainerId,
 			sortOrder: input.sortOrder,
 			publishedAt: input.publishedAt,
 			publicProfileAt: input.publicProfileAt,

@@ -179,7 +179,6 @@
 		"horses": {
 			"title": "Meet our horses.",
 			"description": "Our horses are the heart of Rionna. Meet them, and the experts behind them, from stable to racecourse.",
-			"trainerLabel": "Trained by {name}",
 			"ctaMembership": "See the full stable"
 		},
 		"features": {

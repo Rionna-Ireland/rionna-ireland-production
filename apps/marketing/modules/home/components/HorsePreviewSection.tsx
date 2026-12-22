@@ -71,11 +71,6 @@ export async function HorsePreviewSection() {
 								{STATUS_LABELS[horse.status] ?? horse.status}
 							</span>
 							<h3 className="font-semibold text-lg text-ink">{horse.name}</h3>
-							{horse.trainer?.name && (
-								<p className="text-sm text-ink-variant">
-									{t("trainerLabel", { name: horse.trainer.name })}
-								</p>
-							)}
 						</div>
 					);
 				})}

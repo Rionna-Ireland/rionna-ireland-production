@@ -35,7 +35,6 @@ const mockHorses = [
 		id: "h1",
 		name: "Shadowfax",
 		isFollowing: true,
-		trainer: { id: "t1", name: "Gandalf" },
 		pedigree: { sire: "Galileo" },
 		entries: [
 			{
@@ -54,7 +53,6 @@ const mockHorses = [
 		id: "h2",
 		name: "Bucephalus",
 		isFollowing: false,
-		trainer: null,
 		pedigree: null,
 		entries: [],
 	},

@@ -13,7 +13,7 @@ export const getPublishedHorse = memberProcedure
 		tags: ["Horses"],
 		summary: "Get published horse",
 		description:
-			"Get a published horse with trainer and recent race entries, visible to members",
+			"Get a published horse with recent race entries, visible to members",
 	})
 	.input(
 		z.object({

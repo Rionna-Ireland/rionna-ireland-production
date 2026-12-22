@@ -22,7 +22,7 @@ interface MyHorsesSectionProps {
 
 /**
  * "My horses" dashboard section (S8-03 §4): one card per published horse
- * with a follow toggle, trainer/pedigree, next-run badge, and recent
+ * with a follow toggle, pedigree, next-run badge, and recent
  * results. Replaces the bare feed-page `MyHorsesFollowPanel` list — the
  * toggle mutations are unchanged (`{ horseId, organizationId }`, optimistic
  * update, invalidate horses.list + circle.getMemberFeed on settle), so the

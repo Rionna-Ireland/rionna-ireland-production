@@ -1,6 +1,5 @@
 import { createHorse } from "./procedures/create-horse";
 import { createPhotoUploadUrl } from "./procedures/create-photo-upload-url";
-import { createTrainer } from "./procedures/create-trainer";
 import { deleteHorse } from "./procedures/delete-horse";
 import { getHorse } from "./procedures/get-horse";
 import {
@@ -11,7 +10,6 @@ import {
 } from "./procedures/horse-followers-admin";
 import { listHorseEntries } from "./procedures/list-horse-entries";
 import { listHorses } from "./procedures/list-horses";
-import { listTrainers } from "./procedures/list-trainers";
 import { publishHorses } from "./procedures/publish-horses";
 import { retryHorseSpaceProvisioning } from "./procedures/retry-horse-space-provisioning";
 import { searchProvider } from "./procedures/search-provider";
@@ -20,7 +18,6 @@ import { syncHorse } from "./procedures/sync-horse";
 import { updateHorse } from "./procedures/update-horse";
 import { updateHorseWellbeing } from "./procedures/update-horse-wellbeing";
 import { updateRaceEntryFieldSize } from "./procedures/update-race-entry-field-size";
-import { updateTrainer } from "./procedures/update-trainer";
 import { updateRaceEntryReplayUrl } from "./procedures/update-race-entry-replay-url";
 
 export const horsesAdminRouter = {
@@ -43,9 +40,4 @@ export const horsesAdminRouter = {
 	updateEntryReplayUrl: updateRaceEntryReplayUrl,
 	updateEntryFieldSize: updateRaceEntryFieldSize,
 	updateWellbeing: updateHorseWellbeing,
-	trainers: {
-		list: listTrainers,
-		create: createTrainer,
-		update: updateTrainer,
-	},
 };

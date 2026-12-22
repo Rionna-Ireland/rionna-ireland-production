@@ -595,7 +595,6 @@
 				"photo": "Photo",
 				"name": "Name",
 				"status": "Status",
-				"trainer": "Trainer",
 				"published": "Published",
 				"sortOrder": "Sort Order"
 			},
@@ -616,8 +615,6 @@
 				"name": "Name",
 				"slug": "Slug",
 				"status": "Status",
-				"trainer": "Trainer",
-				"addTrainer": "+ Add trainer",
 				"sortOrder": "Sort order",
 				"providerEntityId": "Racing data link",
 				"providerEntityIdHint": "Search The Racing API by horse name and pick the match. Leave blank for horses not yet in training or not in the racing database.",
@@ -690,12 +687,7 @@
 					"MARE": "Mare",
 					"GELDING": "Gelding",
 					"STALLION": "Stallion"
-				},
-				"trainerLocation": "Trainer location",
-				"trainerLocationHint": "Synced from the racecard while empty. Edit to override; applies to every horse with this trainer.",
-				"trainerLocationSave": "Save location",
-				"trainerLocationSaved": "Trainer location saved.",
-				"trainerLocationError": "Could not save the trainer location."
+				}
 			},
 			"wellbeing": {
 				"title": "Wellbeing",
@@ -729,17 +721,6 @@
 				"saved": "Field size saved.",
 				"invalid": "Enter a whole number between 1 and 60.",
 				"error": "Could not save the field size."
-			},
-			"trainerModal": {
-				"title": "Add Trainer",
-				"name": "Trainer name",
-				"location": "Base (e.g. Kildare)",
-				"save": "Save",
-				"cancel": "Cancel",
-				"notifications": {
-					"created": "Trainer has been created.",
-					"error": "Could not create trainer. Please try again."
-				}
 			},
 			"results": {
 				"title": "Results & replay links",

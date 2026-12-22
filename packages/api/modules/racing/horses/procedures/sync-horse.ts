@@ -65,11 +65,6 @@ export const syncHorse = adminProcedure
 				},
 				providerLastSync: new Date(),
 			},
-			include: {
-				trainer: {
-					select: { id: true, name: true, location: true },
-				},
-			},
 		});
 
 		// S2-15 §4: run an immediate ingest for this horse so a freshly-linked

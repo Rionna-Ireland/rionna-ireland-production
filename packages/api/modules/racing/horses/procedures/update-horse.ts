@@ -41,7 +41,6 @@ export const updateHorse = adminProcedure
 				.nullable()
 				.optional(),
 			circleSpaceId: z.string().nullable().optional(),
-			trainerId: z.string().nullable().optional(),
 			sortOrder: z.number().optional(),
 			inviteOnly: z.boolean().optional(),
 			publishedAt: z.date().nullable().optional(),

@@ -48,6 +48,12 @@ beforeEach(() => {
 	mockSetSpaceVisibility.mockResolvedValue({ ok: true, data: { circleSpaceId: "space-1", isPrivate: true } });
 });
 
+it("never writes the stored trainer or trainer notes, even from an old admin tab (D43)", async () => {
+	const input = { horseId: "h-1", name: "Laska", trainerId: null, trainerNotes: null };
+	await call(updateHorse, input, ctx);
+	expect(mockUpdateHorseQuery).toHaveBeenCalledWith("h-1", { name: "Laska" });
+});
+
 describe("updateHorse — S9-05 inviteOnly pass-through", () => {
 	it("passes inviteOnly through to the update query", async () => {
 		await call(updateHorse, { horseId: "h-1", inviteOnly: true }, ctx);

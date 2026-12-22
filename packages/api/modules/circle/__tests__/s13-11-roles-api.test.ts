@@ -6,8 +6,6 @@ const m = vi.hoisted(() => ({
 	orgFind: vi.fn(),
 	memberFindFirst: vi.fn(),
 	memberFindMany: vi.fn(),
-	trainerFindFirst: vi.fn(),
-	trainerUpdate: vi.fn(),
 }));
 
 vi.mock("@repo/auth", () => ({ auth: { api: { getSession: m.getSession } } }));
@@ -15,10 +13,6 @@ vi.mock("@repo/database", () => ({
 	db: {
 		organization: { findUnique: m.orgFind },
 		member: { findFirst: m.memberFindFirst, findMany: m.memberFindMany },
-		trainer: {
-			findFirst: m.trainerFindFirst,
-			update: m.trainerUpdate,
-		},
 	},
 }));
 vi.mock("@repo/logs", () => ({
@@ -33,7 +27,6 @@ vi.mock("@repo/payments/lib/circle", () => ({
 	getCircleHeadlessApiBaseUrl: vi.fn(() => "https://app.circle.so/api/headless/v1"),
 }));
 
-import { updateTrainer } from "../../racing/horses/procedures/update-trainer";
 import { getPostComments } from "../procedures/get-post-comments";
 
 const ctx = { context: { headers: new Headers() } };
@@ -76,20 +69,5 @@ describe("getPostComments authorRole", () => {
 		expect(res.comments[0]?.replies[0]).toMatchObject({ authorRole: "staff" });
 		expect(res.comments[1]).toMatchObject({ authorRole: null });
 		expect(m.memberFindMany).toHaveBeenCalledTimes(1);
-	});
-});
-
-describe("updateTrainer", () => {
-	it("sets the location of a trainer in this org, and rejects unknown ones", async () => {
-		m.trainerFindFirst.mockResolvedValueOnce({ id: "t1" });
-		m.trainerUpdate.mockResolvedValue({ id: "t1" });
-		const input = { organizationId: "org1", trainerId: "t1", location: " Kildare " };
-		expect(await call(updateTrainer, input, ctx)).toMatchObject({ ok: true });
-		expect(m.trainerUpdate).toHaveBeenCalledWith({
-			where: { id: "t1" },
-			data: { location: "Kildare" },
-		});
-		m.trainerFindFirst.mockResolvedValueOnce(null);
-		await expect(call(updateTrainer, input, ctx)).rejects.toThrow();
 	});
 });

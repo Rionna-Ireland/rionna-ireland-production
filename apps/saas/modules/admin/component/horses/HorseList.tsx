@@ -191,7 +191,6 @@ export function HorseList() {
 							</TableHead>
 							<TableHead>{t("admin.horses.columns.name")}</TableHead>
 							<TableHead>{t("admin.horses.columns.status")}</TableHead>
-							<TableHead>{t("admin.horses.columns.trainer")}</TableHead>
 							<TableHead>{t("admin.horses.columns.published")}</TableHead>
 							<TableHead>{t("admin.community.visibility")}</TableHead>
 							<TableHead className="w-20">
@@ -262,9 +261,6 @@ export function HorseList() {
 											</Badge>
 										</TableCell>
 										<TableCell className="py-2">
-											{horse.trainer?.name ?? "-"}
-										</TableCell>
-										<TableCell className="py-2">
 											{horse.publishedAt
 												? new Date(horse.publishedAt).toLocaleDateString()
 												: "-"}
@@ -295,7 +291,7 @@ export function HorseList() {
 							})
 						) : (
 							<TableRow>
-								<TableCell colSpan={8} className="h-24 text-center">
+								<TableCell colSpan={7} className="h-24 text-center">
 									{isLoading ? (
 										<div className="flex h-full items-center justify-center">
 											<Spinner className="mr-2 size-4 text-primary" />
