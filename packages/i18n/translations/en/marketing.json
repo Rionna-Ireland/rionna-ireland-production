@@ -83,7 +83,7 @@
 				"liveRaceData": "Racing explained in plain English, in the app",
 				"community": "Invitations to Rionna race days, stable visits and member socials in Ireland and the UK",
 				"pushAlerts": "A say in naming our fillies and choosing the causes we support",
-				"trainerUpdates": "Member offers from partners who share our values",
+				"partnerOffers": "Member offers from partners who share our values",
 				"exclusiveNews": "A yearly impact report showing where every euro went",
 				"access": "Access to the horses and the people who care for them",
 				"experiences": "Real experiences and a community of women"
@@ -179,7 +179,6 @@
 		"horses": {
 			"title": "Meet our horses.",
 			"description": "Our horses are the heart of Rionna. Meet them, and the experts behind them, from stable to racecourse.",
-			"trainerLabel": "Trained by {name}",
 			"ctaMembership": "See the full stable"
 		},
 		"features": {

@@ -54,7 +54,7 @@ describe("member-post draft CRUD (S2-09)", () => {
 				organizationId: "org1",
 				audienceType: "horse",
 				horseId: "h1",
-				updateType: "trainer",
+				updateType: "general",
 				title: "Worked well",
 				bodyJson: { type: "doc", content: [] },
 			},
@@ -68,7 +68,7 @@ describe("member-post draft CRUD (S2-09)", () => {
 				authorUserId: "u1",
 				audienceType: "horse",
 				horseId: "h1",
-				updateType: "trainer",
+				updateType: "general",
 				title: "Worked well",
 			}),
 		);
@@ -164,7 +164,7 @@ describe("member-post draft CRUD (S2-09)", () => {
 				{
 					organizationId: "org1",
 					audienceType: "community",
-					updateType: "trainer",
+					updateType: "general",
 					title: "x",
 				},
 				ctx,

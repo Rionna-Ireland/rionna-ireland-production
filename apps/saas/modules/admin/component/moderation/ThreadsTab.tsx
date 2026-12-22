@@ -11,10 +11,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 
-import { POST_AS_CLUB, PostAsPicker } from "../updates/PostAsPicker";
-
 /**
- * S13-19: answer a thread as a trainer (comment sidecar) and see / clear the
+ * S13-19: answer a thread from the admin's account and see / clear the
  * thread's pinned expert answer. Keyed by Circle post id.
  */
 export function ThreadsTab() {
@@ -24,7 +22,6 @@ export function ThreadsTab() {
 	const organizationId = orgId ?? "";
 	const [draftId, setDraftId] = useState("");
 	const [postId, setPostId] = useState("");
-	const [postAs, setPostAs] = useState(POST_AS_CLUB);
 	const [body, setBody] = useState("");
 
 	const pinned = useQuery({
@@ -34,7 +31,7 @@ export function ThreadsTab() {
 		enabled: !!organizationId && postId.length > 0,
 	});
 	const clear = useMutation(orpc.admin.community.pinnedAnswer.clear.mutationOptions());
-	const reply = useMutation(orpc.admin.community.replyAsTrainer.mutationOptions());
+	const reply = useMutation(orpc.admin.community.replyToPost.mutationOptions());
 
 	function onUnpin() {
 		clear.mutate(
@@ -57,7 +54,6 @@ export function ThreadsTab() {
 				organizationId,
 				circlePostId: postId,
 				body,
-				trainerId: postAs === POST_AS_CLUB ? null : postAs,
 			},
 			{
 				onSuccess: () => {
@@ -121,12 +117,6 @@ export function ThreadsTab() {
 					</div>
 
 					<div className="gap-3 flex flex-col">
-						<PostAsPicker
-							value={postAs}
-							onChange={setPostAs}
-							i18nPrefix="admin.moderation.threads"
-							disabled={reply.isPending}
-						/>
 						<Label htmlFor="thread-reply">{t("admin.moderation.threads.body")}</Label>
 						<Textarea
 							id="thread-reply"

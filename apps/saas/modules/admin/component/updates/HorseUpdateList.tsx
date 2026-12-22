@@ -11,6 +11,8 @@ import { PlusIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
+import { isMemberUpdateType } from "./composer-logic";
+
 type Status = "draft" | "published" | "publish_failed";
 
 function statusBadge(status: string): "success" | "error" | undefined {
@@ -65,7 +67,7 @@ export function HorseUpdateList() {
 										<p className="text-sm truncate text-muted-foreground">
 											{post.horse?.name ??
 												t("admin.updates.list.communityAudience")}
-											{post.updateType
+											{isMemberUpdateType(post.updateType ?? "")
 												? ` · ${t(`admin.updates.form.types.${post.updateType as Status}`)}`
 												: ""}
 										</p>

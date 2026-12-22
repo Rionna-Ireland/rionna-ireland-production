@@ -116,7 +116,6 @@ interface OrgPollConfig {
 	slug: string;
 	circleService: CircleService;
 	communityDomain: string | undefined;
-	trainerUpdatesSpaceId?: string;
 	cadenceMinutes: number;
 	enabledCategories: CircleNotificationCategory[];
 	deliveryProfile?: CirclePollDeliveryProfile;
@@ -454,7 +453,6 @@ async function tryFanOut(
 	const ctx: MapCtx = {
 		organizationId: org.id,
 		communityDomain: org.communityDomain,
-		trainerUpdatesSpaceId: org.trainerUpdatesSpaceId,
 		horseBySpace: org.horseBySpace,
 	};
 
@@ -685,7 +683,6 @@ export async function runCirclePollTick(deps: PollTickDeps = {}): Promise<PollTi
 				slug: org.slug,
 				circleService,
 				communityDomain: metadata.circle?.communityDomain,
-				trainerUpdatesSpaceId: metadata.circle?.trainerUpdatesSpaceId,
 				cadenceMinutes,
 				enabledCategories,
 				deliveryProfile: policy.deliveryProfile,

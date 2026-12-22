@@ -7,7 +7,6 @@
 			"dashboard": "Overview",
 			"members": "Members",
 			"horses": "Horses",
-			"trainers": "Trainers",
 			"horseUpdates": "Horse updates",
 			"news": "Public news",
 			"events": "Events",
@@ -454,9 +453,6 @@
 				"createTitle": "Post a community announcement",
 				"editTitle": "Edit community announcement",
 				"audience": "Everyone in the club",
-				"postAs": "Post as",
-				"postAsHint": "Show a trainer as the author in the app. The post is still made by the club account.",
-				"postAsClub": "Rionna",
 				"notifyMembers": "Notify members",
 				"notifyMembersHint": "Send a push notification to all members.",
 				"wellbeingTag": "Tag as Wellbeing",
@@ -479,7 +475,6 @@
 				"horsePlaceholder": "Choose a horse",
 				"updateTypeLabel": "Update type",
 				"types": {
-					"trainer": "Trainer update",
 					"wellbeing": "Wellbeing / vet update",
 					"general": "General update",
 					"race": "Race notes"
@@ -492,9 +487,6 @@
 				"videoUrlPlaceholder": "Paste a YouTube/Vimeo link to embed",
 				"notifyFollowers": "Notify followers",
 				"notifyFollowersHint": "Send a push notification to this horse's followers.",
-				"postAs": "Post as",
-				"postAsHint": "Show a trainer as the author in the app. The post is still made by the club account.",
-				"postAsClub": "Rionna",
 				"saveDraft": "Save draft",
 				"publish": "Publish to members",
 				"publishTo": "Post to Members · {horse}",
@@ -592,22 +584,6 @@
 				"extraBlockedWordsHint": "Matched alongside the platform's base blocked-word list when members post or comment."
 			}
 		},
-		"trainers": {
-			"title": "Trainers",
-			"subtitle": "Link a trainer to an app account so their posts and comments show a trainer badge, and set the avatar used when posting as them.",
-			"empty": "No trainers yet. Add one from a horse's form.",
-			"columns": {
-				"name": "Trainer",
-				"account": "Linked account",
-				"avatar": "Avatar URL"
-			},
-			"noAccount": "Not linked",
-			"save": "Save",
-			"saved": "Trainer updated.",
-			"error": "Could not update the trainer.",
-			"notAMember": "That account is not a member of this club.",
-			"alreadyLinked": "That account is already linked to another trainer."
-		},
 		"horses": {
 			"title": "Manage horses",
 			"loading": "Loading horses...",
@@ -619,7 +595,6 @@
 				"photo": "Photo",
 				"name": "Name",
 				"status": "Status",
-				"trainer": "Trainer",
 				"published": "Published",
 				"sortOrder": "Sort Order"
 			},
@@ -640,8 +615,6 @@
 				"name": "Name",
 				"slug": "Slug",
 				"status": "Status",
-				"trainer": "Trainer",
-				"addTrainer": "+ Add trainer",
 				"sortOrder": "Sort order",
 				"providerEntityId": "Racing data link",
 				"providerEntityIdHint": "Search The Racing API by horse name and pick the match. Leave blank for horses not yet in training or not in the racing database.",
@@ -660,7 +633,6 @@
 				"bio": "Bio",
 				"story": "Story",
 				"storyHint": "Long-form narrative for the Horse Profile's \"Story & pedigree\" section, the fuller story behind the short bio above.",
-				"trainerNotes": "Trainer Notes",
 				"ownershipBlurb": "Membership blurb",
 				"pedigree": "Pedigree",
 				"pedigreeHint": "Leave blank if you're linking a racing record. Sire, dam and damsire are pulled from The Racing API when you link the horse and sync. You can also enter them manually.",
@@ -715,12 +687,7 @@
 					"MARE": "Mare",
 					"GELDING": "Gelding",
 					"STALLION": "Stallion"
-				},
-				"trainerLocation": "Trainer location",
-				"trainerLocationHint": "Synced from the racecard while empty. Edit to override; applies to every horse with this trainer.",
-				"trainerLocationSave": "Save location",
-				"trainerLocationSaved": "Trainer location saved.",
-				"trainerLocationError": "Could not save the trainer location."
+				}
 			},
 			"wellbeing": {
 				"title": "Wellbeing",
@@ -754,17 +721,6 @@
 				"saved": "Field size saved.",
 				"invalid": "Enter a whole number between 1 and 60.",
 				"error": "Could not save the field size."
-			},
-			"trainerModal": {
-				"title": "Add Trainer",
-				"name": "Trainer name",
-				"location": "Base (e.g. Kildare)",
-				"save": "Save",
-				"cancel": "Cancel",
-				"notifications": {
-					"created": "Trainer has been created.",
-					"error": "Could not create trainer. Please try again."
-				}
 			},
 			"results": {
 				"title": "Results & replay links",
@@ -874,9 +830,6 @@
 			},
 			"actions": {
 				"openPost": "Open post",
-				"attributeToTrainer": "Attribute to trainer",
-				"attributeNone": "No attribution",
-				"attributed": "Post attribution updated.",
 				"dismiss": "Dismiss",
 				"delete": "Delete",
 				"dismissed": "Report dismissed.",
@@ -899,12 +852,9 @@
 				"error": "Couldn't dismiss. Try again."
 			},
 			"threads": {
-				"intro": "Answer a thread as a trainer, or unpin its expert answer. Paste the Circle post id from the post link.",
+				"intro": "Reply to a thread, or unpin its expert answer. Paste the Circle post id from the post link.",
 				"postId": "Circle post id",
 				"load": "Look up",
-				"postAs": "Reply as",
-				"postAsHint": "Show a trainer as the author in the app. The reply is still made by the club account.",
-				"postAsClub": "Rionna",
 				"body": "Your reply",
 				"send": "Post reply",
 				"sent": "Reply posted.",
@@ -1222,7 +1172,6 @@
 			"featuredKickerNoDate": "Live Q&A",
 			"anonymousAuthor": "Rionna member",
 			"role": {
-				"trainer": "Trainer",
 				"expert": "Expert",
 				"staff": "Staff"
 			},
@@ -1327,7 +1276,6 @@
 			"resultOfField": "{race}, finished {position} of {field}",
 			"updatesLabel": "Updates",
 			"updateTypes": {
-				"trainer": "Trainer",
 				"wellbeing": "Wellbeing",
 				"general": "General",
 				"race": "Race notes"
@@ -1348,7 +1296,7 @@
 				"FULL": "full"
 			},
 			"unfollowPrivateConfirm": "{name} is private. If you unfollow, you'll need an invite from the club to see them again.",
-			"appNudge": "There's more in the app: race-day alerts, photos and the trainer's posts.",
+			"appNudge": "There's more in the app: race-day alerts, photos and posts from the yard.",
 			"appNudgeLink": "Get the app"
 		}
 	},

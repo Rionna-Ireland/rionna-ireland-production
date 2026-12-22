@@ -12,7 +12,7 @@ import { raceOutcomeLabel } from "@repo/utils";
 import { firstPhotoUrl } from "../my-horses-section-logic";
 
 export type HorseStatus = "IN_TRAINING" | "PRE_TRAINING" | "REHAB" | "RETIRED" | "SOLD";
-export type HorseUpdateType = "trainer" | "wellbeing" | "general" | "race";
+export type HorseUpdateType = "wellbeing" | "general" | "race";
 export type PedigreeKey = "sire" | "dam" | "damsire" | "foaled";
 export type VetStatus = "ALL_CLEAR" | "MONITORING" | "TREATMENT";
 export type TrainingLoad = "RESTING" | "LIGHT" | "BUILDING" | "FULL";
@@ -34,7 +34,6 @@ export interface HorseDetailSource {
 	foaledOn?: DateLike | null;
 	foaledPlace?: string | null;
 	foaledCountry?: string | null;
-	trainer?: { name: string; location?: string | null } | null;
 	wellbeing?: {
 		vetCheckStatus?: VetStatus | null;
 		vetCheckedAt?: DateLike | null;
@@ -72,7 +71,6 @@ export interface HorseDetailView {
 	inviteOnly: boolean;
 	isFollowing: boolean;
 	profileLine: string | null;
-	trainerLine: string | null;
 	story: string | null;
 	pedigree: Array<{ key: PedigreeKey; value: string }>;
 	nextEntry: { race: string; when: string; declared: boolean; declaredDate: string } | null;
@@ -220,10 +218,6 @@ export function buildHorseDetail(
 	const photos = Array.isArray(horse.photos)
 		? horse.photos.map((p) => firstPhotoUrl([p])).filter((u): u is string => !!u)
 		: [];
-	const trainerName = horse.trainer?.name?.trim();
-	const trainerLine = trainerName
-		? [trainerName, horse.trainer?.location?.trim()].filter(Boolean).join(", ")
-		: null;
 	const nextParts = next ? dateParts(next.race.postTime) : null;
 	const wb = horse.wellbeing;
 	const thisYear = dateParts(now).year;
@@ -236,7 +230,6 @@ export function buildHorseDetail(
 		inviteOnly: horse.inviteOnly,
 		isFollowing: horse.isFollowing,
 		profileLine: horse.profileLine,
-		trainerLine,
 		story: horse.story?.trim() || horse.bio?.trim() || null,
 		pedigree: pedigreeRows(horse),
 		nextEntry:

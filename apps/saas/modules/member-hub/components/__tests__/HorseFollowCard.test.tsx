@@ -14,7 +14,6 @@ const horse = {
 	isFollowing: true,
 	status: "PRE_TRAINING" as const,
 	profileLine: "Grey gelding, 6 years old",
-	trainer: { id: "t1", name: "G. Byrne", location: "Kildare" },
 };
 
 const render = (props: Partial<Parameters<typeof HorseFollowCard>[0]> = {}) =>
@@ -30,11 +29,10 @@ const render = (props: Partial<Parameters<typeof HorseFollowCard>[0]> = {}) =>
 	);
 
 describe("HorseFollowCard", () => {
-	it("shows the app's lines: name, profile, trainer with location, status, Following", () => {
+	it("shows the app's lines: name, profile, status, Following", () => {
 		const html = render();
 		expect(html).toContain("Shadowfax");
 		expect(html).toContain("Grey gelding, 6 years old");
-		expect(html).toContain("G. Byrne, Kildare");
 		expect(html).toContain("status.PRE_TRAINING");
 		expect(html).toContain("following");
 		expect(html).toContain('aria-pressed="true"');

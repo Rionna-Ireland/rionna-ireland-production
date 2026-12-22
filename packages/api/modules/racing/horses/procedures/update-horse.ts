@@ -22,7 +22,6 @@ export const updateHorse = adminProcedure
 			status: z.enum(["PRE_TRAINING", "IN_TRAINING", "REHAB", "RETIRED", "SOLD"]).optional(),
 			bio: z.string().nullable().optional(),
 			story: z.string().nullable().optional(),
-			trainerNotes: z.string().nullable().optional(),
 			ownershipBlurb: z.string().nullable().optional(),
 			pedigree: z
 				.object({
@@ -42,7 +41,6 @@ export const updateHorse = adminProcedure
 				.nullable()
 				.optional(),
 			circleSpaceId: z.string().nullable().optional(),
-			trainerId: z.string().nullable().optional(),
 			sortOrder: z.number().optional(),
 			inviteOnly: z.boolean().optional(),
 			publishedAt: z.date().nullable().optional(),

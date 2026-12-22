@@ -29,7 +29,6 @@ export const createHorse = adminProcedure
 			status: z.enum(["PRE_TRAINING", "IN_TRAINING", "REHAB", "RETIRED", "SOLD"]).optional(),
 			bio: z.string().optional(),
 			story: z.string().optional(),
-			trainerNotes: z.string().optional(),
 			ownershipBlurb: z.string().optional(),
 			pedigree: z
 				.object({
@@ -39,7 +38,6 @@ export const createHorse = adminProcedure
 				})
 				.optional(),
 			circleSpaceId: z.string().optional(),
-			trainerId: z.string().optional(),
 			sortOrder: z.number().optional(),
 			inviteOnly: z.boolean().optional(),
 			publishedAt: z.date().nullable().optional(),
@@ -83,12 +81,10 @@ export const createHorse = adminProcedure
 			status: input.status,
 			bio: input.bio,
 			story: input.story,
-			trainerNotes: input.trainerNotes,
 			ownershipBlurb: input.ownershipBlurb,
 			pedigree: input.pedigree,
 			circleSpaceId: input.circleSpaceId,
 			circleSpaceStatus: input.circleSpaceId ? "active" : undefined,
-			trainerId: input.trainerId,
 			sortOrder: input.sortOrder,
 			publishedAt: input.publishedAt,
 			publicProfileAt: input.publicProfileAt,

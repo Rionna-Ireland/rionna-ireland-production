@@ -35,11 +35,6 @@ export async function getHorses({
 	const [horses, total] = await Promise.all([
 		db.horse.findMany({
 			where,
-			include: {
-				trainer: {
-					select: { id: true, name: true, location: true },
-				},
-			},
 			orderBy,
 			take: limit,
 			skip: offset,
@@ -54,9 +49,6 @@ export async function getHorseById(horseId: string) {
 	return db.horse.findUnique({
 		where: { id: horseId },
 		include: {
-			trainer: {
-				select: { id: true, name: true, location: true },
-			},
 			wellbeing: true,
 		},
 	});
@@ -77,13 +69,11 @@ export async function createHorse(data: {
 	status?: HorseStatus;
 	bio?: string;
 	story?: string;
-	trainerNotes?: string;
 	photos?: Prisma.InputJsonValue;
 	pedigree?: Prisma.InputJsonValue;
 	ownershipBlurb?: string;
 	circleSpaceId?: string;
 	circleSpaceStatus?: string;
-	trainerId?: string;
 	sortOrder?: number;
 	publishedAt?: Date | null;
 	publicProfileAt?: Date | null;
@@ -97,11 +87,6 @@ export async function createHorse(data: {
 }) {
 	return db.horse.create({
 		data,
-		include: {
-			trainer: {
-				select: { id: true, name: true, location: true },
-			},
-		},
 	});
 }
 
@@ -109,11 +94,6 @@ export async function updateHorse(horseId: string, data: Prisma.HorseUncheckedUp
 	return db.horse.update({
 		where: { id: horseId },
 		data,
-		include: {
-			trainer: {
-				select: { id: true, name: true, location: true },
-			},
-		},
 	});
 }
 
@@ -169,9 +149,6 @@ export async function getPublishedHorses(organizationId: string) {
 			publishedAt: { not: null },
 		},
 		include: {
-			trainer: {
-				select: { id: true, name: true, location: true },
-			},
 			entries: RECENT_RESULTS_INCLUDE,
 		},
 		orderBy: { sortOrder: "asc" },
@@ -190,11 +167,6 @@ export async function getPublicHorses(organizationId: string) {
 			organizationId,
 			publicProfileAt: { not: null },
 		},
-		include: {
-			trainer: {
-				select: { id: true, name: true, location: true },
-			},
-		},
 		orderBy: { sortOrder: "asc" },
 	});
 }
@@ -206,9 +178,6 @@ export async function getPublishedHorseById(horseId: string) {
 			publishedAt: { not: null },
 		},
 		include: {
-			trainer: {
-				select: { id: true, name: true, location: true },
-			},
 			wellbeing: true,
 			entries: {
 				take: 10,

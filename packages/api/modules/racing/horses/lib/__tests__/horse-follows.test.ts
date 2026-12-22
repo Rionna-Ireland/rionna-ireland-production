@@ -270,7 +270,7 @@ describe("listHorseFollowers", () => {
 });
 
 describe("listFollowedHorses", () => {
-	it("returns the user's follow rows with horse+trainer included, newest-first", async () => {
+	it("returns the user's follow rows with the horse included, newest-first", async () => {
 		mockFindMany.mockResolvedValue([{ id: "hf-1", horse: { id: "h-1", name: "A" } }]);
 		const rows = await listFollowedHorses({ organizationId: "org-1", userId: "u-1" });
 		expect(mockFindMany).toHaveBeenCalledWith(

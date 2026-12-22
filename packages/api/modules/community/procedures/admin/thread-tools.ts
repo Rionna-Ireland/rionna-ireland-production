@@ -6,26 +6,24 @@ import { z } from "zod";
 
 import { adminProcedure } from "../../../../orpc/procedures";
 
-/** S13-19 admin thread tools: answer a thread as a trainer, see/clear the pinned answer. */
+/** S13-19 admin thread tools: answer a thread, see/clear the pinned answer. */
 
 function assertOrg(context: { session: { activeOrganizationId?: string | null } }, orgId: string) {
 	if (context.session.activeOrganizationId !== orgId) throw new ORPCError("FORBIDDEN");
 }
 
-export const replyAsTrainer = adminProcedure
+export const replyToPost = adminProcedure
 	.route({
 		method: "POST",
 		path: "/admin/community/posts/reply",
 		tags: ["Community"],
-		summary: "Comment on a post, optionally shown as a trainer",
+		summary: "Comment on a post as the signed-in admin",
 	})
 	.input(
 		z.object({
 			organizationId: z.string(),
 			circlePostId: z.string().min(1),
 			body: z.string().trim().min(1).max(5000),
-			/** null = reply as the admin themself. */
-			trainerId: z.string().nullable(),
 		}),
 	)
 	.handler(async ({ input, context }) => {
@@ -41,13 +39,6 @@ export const replyAsTrainer = adminProcedure
 		if (!org?.slug || !member?.circleMemberId) {
 			throw new ORPCError("BAD_REQUEST", { message: "No community profile for this admin" });
 		}
-		if (input.trainerId) {
-			const trainer = await db.trainer.findFirst({
-				where: { id: input.trainerId, organizationId: input.organizationId },
-				select: { id: true },
-			});
-			if (!trainer) throw new ORPCError("NOT_FOUND", { message: "Trainer not found" });
-		}
 		const created = await createCircleService(org.slug).createComment({
 			circlePostId: input.circlePostId,
 			circleMemberId: member.circleMemberId,
@@ -56,22 +47,12 @@ export const replyAsTrainer = adminProcedure
 		if (!created.ok) {
 			throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Could not post the comment" });
 		}
-		if (input.trainerId) {
-			await db.commentAttribution.create({
-				data: {
-					organizationId: input.organizationId,
-					circleCommentId: created.data.circleCommentId,
-					trainerId: input.trainerId,
-				},
-			});
-		}
 		logger.info("Admin replied to Circle post", {
 			event: "admin_comment_posted",
 			actorUserId: context.user.id,
 			organizationId: input.organizationId,
 			circlePostId: input.circlePostId,
 			circleCommentId: created.data.circleCommentId,
-			trainerId: input.trainerId,
 		});
 		return { ok: true as const, circleCommentId: created.data.circleCommentId };
 	});

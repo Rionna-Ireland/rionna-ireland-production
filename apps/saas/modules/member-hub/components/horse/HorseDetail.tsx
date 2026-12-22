@@ -297,7 +297,6 @@ function Hero({
 						className="text-4xl md:text-5xl leading-tight font-display"
 					/>
 					{horse.profileLine ? <p>{horse.profileLine}</p> : null}
-					{horse.trainerLine ? <p>{horse.trainerLine}</p> : null}
 					{horse.inviteOnly ? (
 						<span className="type-label mt-1 px-2.5 py-1.5 bg-ice text-ink self-start rounded-[5px]">
 							{tCard("private")}

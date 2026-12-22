@@ -29,7 +29,7 @@ describe("fetchReportedContent", () => {
 				id: 1,
 				name: "Gallops report",
 				body_plain_text: "Going well this week",
-				author: { name: "Trainer Tom" },
+				author: { name: "Member Tom" },
 			}),
 		);
 

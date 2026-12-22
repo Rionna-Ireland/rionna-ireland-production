@@ -17,19 +17,17 @@ export interface MemberFeedItem {
 	isLiked: boolean;
 	imageUrl: string | null;
 	url: string | null;
-	/** Author avatar (Circle). Swapped to the trainer's for attributed posts (S13-11). */
+	/** Author avatar (Circle). */
 	authorAvatarUrl?: string | null;
 	/**
-	 * Circle community-member id of the REAL author. For trainer-attributed posts
-	 * this stays the admin who actually posted (used server-side for `isOwn` and
-	 * `authorRole`); `authorName`/`authorAvatarUrl` show the trainer. Clients must
-	 * not display or key identity off this field.
+	 * Circle community-member id of the author (used server-side for `isOwn`
+	 * and `authorRole`). Clients must not display or key identity off this field.
 	 */
 	authorCircleMemberId?: string | null;
 	/** S13-11: post lives in the Official Announcements space. */
 	isAnnouncement?: boolean;
 	/** S13-11: club role badge for the author. */
-	authorRole?: "trainer" | "expert" | "staff" | null;
+	authorRole?: "expert" | "staff" | null;
 	authorRoleLabel?: string | null;
 	/**
 	 * S13-13: length of the post's video in whole seconds (rounded up). Parsed from
@@ -59,10 +57,8 @@ export interface CirclePostDetail {
 	authorName: string | null;
 	authorAvatarUrl: string | null;
 	/**
-	 * Circle community-member id of the REAL author. For trainer-attributed posts
-	 * this stays the admin who actually posted (used server-side for `isOwn` and
-	 * `authorRole`); `authorName`/`authorAvatarUrl` show the trainer. Clients must
-	 * not display or key identity off this field.
+	 * Circle community-member id of the author (used server-side for `isOwn`
+	 * and `authorRole`). Clients must not display or key identity off this field.
 	 */
 	authorCircleMemberId: string | null;
 	spaceName: string | null;
@@ -74,8 +70,8 @@ export interface CirclePostDetail {
 	url: string | null;
 	/** Whether the authenticated member authored this post (set by the procedure, not the parser). */
 	isOwn?: boolean;
-	/** S13-11: club role badge for the author (trainer when the post is attributed). */
-	authorRole?: "trainer" | "expert" | "staff" | null;
+	/** S13-11: club role badge for the author. */
+	authorRole?: "expert" | "staff" | null;
 	authorRoleLabel?: string | null;
 	/** S13-11: post lives in the Official Announcements space. */
 	isAnnouncement?: boolean;
@@ -317,8 +313,7 @@ function classifyFeedItem(
 		haystack.includes("inside track") ||
 		haystack.includes("announcement") ||
 		haystack.includes("notice") ||
-		haystack.includes("updates") ||
-		haystack.includes("trainer update")
+		haystack.includes("updates")
 	) {
 		return "news";
 	}

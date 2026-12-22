@@ -71,7 +71,7 @@ describe("sendPush", () => {
 			organizationId: "org-1",
 			triggerType: "TRAINER_POST",
 			triggerRefId: "notif-1",
-			title: "New trainer update",
+			title: "New post in Circle",
 			body: "Body",
 		});
 
@@ -94,7 +94,7 @@ describe("sendPush", () => {
 			organizationId: "org-1",
 			triggerType: "TRAINER_POST",
 			triggerRefId: "notif-1",
-			title: "New trainer update",
+			title: "New post in Circle",
 			body: "Body",
 			data: { screen: "community" },
 		});
@@ -143,7 +143,7 @@ describe("sendPush", () => {
 			organizationId: "org-1",
 			triggerType: "TRAINER_POST",
 			triggerRefId: "notif-1",
-			title: "New trainer update",
+			title: "New post in Circle",
 			body: "Body",
 		});
 
@@ -151,7 +151,7 @@ describe("sendPush", () => {
 		expect(sentChunk).toHaveLength(1);
 		expect(sentChunk[0]).toMatchObject({
 			to: "ExponentPushToken[b]",
-			title: "New trainer update",
+			title: "New post in Circle",
 		});
 		expect(mockUpdate).toHaveBeenCalledTimes(1);
 		expect(mockLogger.info).toHaveBeenCalledWith(
@@ -175,7 +175,7 @@ describe("sendPush", () => {
 			organizationId: "org-1",
 			triggerType: "TRAINER_POST",
 			triggerRefId: "notif-2",
-			title: "New trainer update",
+			title: "New post in Circle",
 			body: "Body",
 		});
 
@@ -321,7 +321,7 @@ describe("sendPush", () => {
 			organizationId: "org-1",
 			triggerType: "TRAINER_POST",
 			triggerRefId: "notif-1",
-			title: "New trainer update",
+			title: "New post in Circle",
 			body: "Body",
 		});
 

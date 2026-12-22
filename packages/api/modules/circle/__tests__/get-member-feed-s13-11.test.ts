@@ -6,16 +6,12 @@ const {
 	mockGetSession,
 	mockMemberFindFirst,
 	mockMemberFindMany,
-	mockTrainerFindMany,
-	mockAttrFindMany,
 	mockGetFeatured,
 	mockParseOrgMetadata,
 } = vi.hoisted(() => ({
 	mockGetSession: vi.fn(),
 	mockMemberFindFirst: vi.fn(),
 	mockMemberFindMany: vi.fn(),
-	mockTrainerFindMany: vi.fn(),
-	mockAttrFindMany: vi.fn(),
 	mockGetFeatured: vi.fn(),
 	mockParseOrgMetadata: vi.fn(
 		(): OrganizationMetadata => ({ circle: { communitySpaceId: "10" } }),
@@ -27,8 +23,6 @@ vi.mock("@repo/database", () => ({
 	db: {
 		organization: { findUnique: vi.fn(async () => ({ id: "org1", slug: "rionna", metadata: null })) },
 		member: { findFirst: mockMemberFindFirst, findMany: mockMemberFindMany },
-		trainer: { findMany: mockTrainerFindMany },
-		postAttribution: { findMany: mockAttrFindMany },
 		horse: { findMany: vi.fn(async () => []), findFirst: vi.fn(async () => null) },
 	},
 	parseOrgMetadata: mockParseOrgMetadata,
@@ -82,8 +76,6 @@ beforeEach(() => {
 	});
 	mockMemberFindFirst.mockResolvedValue({ circleMemberId: "900" });
 	mockMemberFindMany.mockResolvedValue([]);
-	mockTrainerFindMany.mockResolvedValue([]);
-	mockAttrFindMany.mockResolvedValue([]);
 	mockGetFeatured.mockResolvedValue(null);
 	vi.stubGlobal(
 		"fetch",
@@ -108,41 +100,25 @@ beforeEach(() => {
 });
 
 describe("getMemberFeed S13-11 additions", () => {
-	it("flags announcements by communitySpaceId and stamps staff/trainer roles", async () => {
+	it("flags announcements by communitySpaceId and stamps staff roles", async () => {
 		mockMemberFindMany.mockResolvedValue([
 			{ circleMemberId: "501", userId: "uT", role: "member" },
 			{ circleMemberId: "502", userId: "uA", role: "admin" },
 		]);
-		mockTrainerFindMany.mockResolvedValue([{ userId: "uT" }]);
 		const res = await call(getMemberFeed, { organizationId: "org1" }, ctx);
 		const byId = Object.fromEntries(res.items.map((i) => [i.id, i]));
 		expect(byId["2"]).toMatchObject({ isAnnouncement: true, authorRole: "staff" });
-		expect(byId["1"]).toMatchObject({ isAnnouncement: false, authorRole: "trainer" });
+		expect(byId["1"]).toMatchObject({ isAnnouncement: false, authorRole: null });
 		expect(res.featured).toBeNull();
-		// batched: one lookup each regardless of post count
+		// batched: one lookup regardless of post count
 		expect(mockMemberFindMany).toHaveBeenCalledTimes(1);
-		expect(mockTrainerFindMany).toHaveBeenCalledTimes(1);
-		expect(mockAttrFindMany).toHaveBeenCalledTimes(1);
-	});
-
-	it("presents attributed posts as the trainer", async () => {
-		mockAttrFindMany.mockResolvedValue([
-			{ circlePostId: "2", trainer: { name: "Ger Byrne", meta: null, user: { image: "https://x/ger.png" } } },
-		]);
-		const res = await call(getMemberFeed, { organizationId: "org1" }, ctx);
-		const post = res.items.find((i) => i.id === "2");
-		expect(post).toMatchObject({
-			authorName: "Ger Byrne",
-			authorAvatarUrl: "https://x/ger.png",
-			authorRole: "trainer",
-		});
 	});
 
 	it("returns the featured Q&A card from the helper", async () => {
 		const featured = {
 			kind: "qa",
 			eventId: "77",
-			title: "Ask the trainer",
+			title: "Ask the vet",
 			startsAt: "2026-10-09T19:00:00Z",
 			cta: "Submit questions now",
 		};

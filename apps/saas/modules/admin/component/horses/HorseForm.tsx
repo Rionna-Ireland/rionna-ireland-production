@@ -39,20 +39,16 @@ import { HorseWellbeingCard } from "./HorseWellbeingCard";
 import { PhotoGallery } from "./PhotoGallery";
 import { ProviderHorseSearch } from "./ProviderHorseSearch";
 import { ResultsFieldSize } from "./ResultsFieldSize";
-import { TrainerLocationField } from "./TrainerLocationField";
-import { TrainerModal } from "./TrainerModal";
 
 const horseFormSchema = z.object({
 	name: z.string().min(1),
 	slug: z.string().optional(),
 	status: z.enum(["PRE_TRAINING", "IN_TRAINING", "REHAB", "RETIRED", "SOLD"]),
-	trainerId: z.string().optional(),
 	sortOrder: z.coerce.number().min(0).default(0),
 	providerEntityId: z.string().optional(),
 	circleSpaceId: z.string().optional(),
 	bio: z.string().optional(),
 	story: z.string().optional(),
-	trainerNotes: z.string().optional(),
 	ownershipBlurb: z.string().optional(),
 	sire: z.string().optional(),
 	dam: z.string().optional(),
@@ -104,7 +100,6 @@ export function HorseForm({ horseId }: HorseFormProps) {
 	const { organizationId: orgId } = useAdminOrganization();
 	const organizationId = orgId ?? "";
 
-	const [trainerModalOpen, setTrainerModalOpen] = useState(false);
 	const [photos, setPhotos] = useState<Array<{ url: string; caption: string }>>([]);
 
 	const isEdit = !!horseId;
@@ -114,13 +109,6 @@ export function HorseForm({ horseId }: HorseFormProps) {
 			input: { horseId: horseId ?? "" },
 		}),
 		enabled: isEdit,
-	});
-
-	const { data: trainers, refetch: refetchTrainers } = useQuery({
-		...orpc.admin.horses.trainers.list.queryOptions({
-			input: { organizationId },
-		}),
-		enabled: !!organizationId,
 	});
 
 	const createMutation = useMutation(orpc.admin.horses.create.mutationOptions());
@@ -143,13 +131,11 @@ export function HorseForm({ horseId }: HorseFormProps) {
 			name: "",
 			slug: "",
 			status: "IN_TRAINING",
-			trainerId: "",
 			sortOrder: 0,
 			providerEntityId: "",
 			circleSpaceId: "",
 			bio: "",
 			story: "",
-			trainerNotes: "",
 			ownershipBlurb: "",
 			sire: "",
 			dam: "",
@@ -183,13 +169,11 @@ export function HorseForm({ horseId }: HorseFormProps) {
 				name: horse.name,
 				slug: horse.slug,
 				status: horse.status,
-				trainerId: horse.trainerId ?? "",
 				sortOrder: horse.sortOrder,
 				providerEntityId: horse.providerEntityId ?? "",
 				circleSpaceId: horse.circleSpaceId ?? "",
 				bio: horse.bio ?? "",
 				story: horse.story ?? "",
-				trainerNotes: horse.trainerNotes ?? "",
 				ownershipBlurb: horse.ownershipBlurb ?? "",
 				sire: pedigree?.sire ?? "",
 				dam: pedigree?.dam ?? "",
@@ -223,13 +207,11 @@ export function HorseForm({ horseId }: HorseFormProps) {
 					name: values.name,
 					slug: values.slug || undefined,
 					status: values.status,
-					trainerId: values.trainerId || null,
 					sortOrder: values.sortOrder,
 					providerEntityId: values.providerEntityId || null,
 					circleSpaceId: values.circleSpaceId || null,
 					bio: values.bio || null,
 					story: values.story || null,
-					trainerNotes: values.trainerNotes || null,
 					ownershipBlurb: values.ownershipBlurb || null,
 					pedigree: pedigreeData ?? null,
 					photos: photos.length > 0 ? photos : null,
@@ -255,13 +237,11 @@ export function HorseForm({ horseId }: HorseFormProps) {
 					name: values.name,
 					slug: values.slug || undefined,
 					status: values.status,
-					trainerId: values.trainerId || undefined,
 					sortOrder: values.sortOrder,
 					providerEntityId: values.providerEntityId || undefined,
 					circleSpaceId: values.circleSpaceId || undefined,
 					bio: values.bio || undefined,
 					story: values.story || undefined,
-					trainerNotes: values.trainerNotes || undefined,
 					ownershipBlurb: values.ownershipBlurb || undefined,
 					pedigree: pedigreeData,
 					publishedAt: values.published ? new Date() : null,
@@ -519,56 +499,6 @@ export function HorseForm({ horseId }: HorseFormProps) {
 
 								<FormField
 									control={form.control}
-									name="trainerId"
-									render={({ field }) => (
-										<FormItem>
-											<FormLabel>{t("admin.horses.form.trainer")}</FormLabel>
-											<Select
-												value={field.value || "none"}
-												onValueChange={(value) => {
-													if (value === "add_new") {
-														setTrainerModalOpen(true);
-													} else {
-														field.onChange(
-															value === "none" ? "" : value,
-														);
-													}
-												}}
-											>
-												<FormControl>
-													<SelectTrigger>
-														<SelectValue />
-													</SelectTrigger>
-												</FormControl>
-												<SelectContent>
-													<SelectItem value="none">-</SelectItem>
-													{trainers?.map((trainer) => (
-														<SelectItem
-															key={trainer.id}
-															value={trainer.id}
-														>
-															{trainer.name}
-														</SelectItem>
-													))}
-													<SelectItem value="add_new">
-														{t("admin.horses.form.addTrainer")}
-													</SelectItem>
-												</SelectContent>
-											</Select>
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
-
-								{/* S13-10: trainer location (synced while empty, editable) */}
-								<TrainerLocationField
-									trainerId={form.watch("trainerId") || null}
-									trainers={trainers}
-									onSaved={() => void refetchTrainers()}
-								/>
-
-								<FormField
-									control={form.control}
 									name="sortOrder"
 									render={({ field }) => (
 										<FormItem>
@@ -672,20 +602,6 @@ export function HorseForm({ horseId }: HorseFormProps) {
 										</FormDescription>
 										<FormControl>
 											<Textarea rows={6} {...field} />
-										</FormControl>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-
-							<FormField
-								control={form.control}
-								name="trainerNotes"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>{t("admin.horses.form.trainerNotes")}</FormLabel>
-										<FormControl>
-											<Textarea rows={3} {...field} />
 										</FormControl>
 										<FormMessage />
 									</FormItem>
@@ -987,16 +903,6 @@ export function HorseForm({ horseId }: HorseFormProps) {
 
 			{/* Replays hidden for v1 (S13-16); re-enable by restoring:
 			    {isEdit && horseId && <ResultsReplayLinks horseId={horseId} />} */}
-
-			<TrainerModal
-				organizationId={organizationId}
-				open={trainerModalOpen}
-				onOpenChange={setTrainerModalOpen}
-				onCreated={(trainer) => {
-					void refetchTrainers();
-					form.setValue("trainerId", trainer.id);
-				}}
-			/>
 		</div>
 	);
 }

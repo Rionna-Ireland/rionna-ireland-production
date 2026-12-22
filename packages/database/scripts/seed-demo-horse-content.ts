@@ -24,7 +24,7 @@ const STORIES = [
 ];
 
 interface DemoUpdate {
-	updateType: "trainer" | "wellbeing" | "general" | "race";
+	updateType: "wellbeing" | "general" | "race";
 	title: string;
 	body: string;
 	daysAgo: number;
@@ -32,7 +32,7 @@ interface DemoUpdate {
 
 const UPDATES: DemoUpdate[] = [
 	{
-		updateType: "trainer",
+		updateType: "general",
 		title: "Sharp piece of work this morning",
 		body: "Sharp piece of work up the gallops this morning alongside a useful lead horse — moved through the bridle nicely and pulled up full of himself. Rider very happy.",
 		daysAgo: 2,
@@ -130,7 +130,7 @@ async function main() {
 					organizationId: horse.organizationId,
 					audienceType: "horse",
 					horseId: horse.id,
-					updateType: "trainer",
+					updateType: "general",
 					title: "DRAFT — entry work planned",
 					bodyJson: bodyDoc(
 						`${horse.name}: DRAFT — entry work planned for next week, will confirm after the ground dries out.`,

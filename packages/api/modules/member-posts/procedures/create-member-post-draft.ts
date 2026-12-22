@@ -4,7 +4,7 @@ import { z } from "zod";
 import { adminProcedure } from "../../../orpc/procedures";
 
 const audienceType = z.enum(["horse", "community", "insideTrack", "charity"]);
-const updateType = z.enum(["trainer", "wellbeing", "general", "race"]);
+const updateType = z.enum(["wellbeing", "general", "race"]);
 
 /**
  * Create a member-post draft. Nothing reaches Circle here — the draft is

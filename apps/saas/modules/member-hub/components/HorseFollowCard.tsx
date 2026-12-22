@@ -17,7 +17,6 @@ export interface HorseFollowCardHorse {
 	profileLine?: string | null;
 	inviteOnly?: boolean;
 	photos?: unknown;
-	trainer?: { id: string; name: string; location?: string | null } | null;
 }
 
 interface HorseFollowCardProps {
@@ -43,7 +42,7 @@ const STATUS_CLASS: Record<HorseStatus, string> = {
 const PILL =
 	"h-[30px] flex-1 truncate rounded-md px-3 text-sm font-semibold inline-flex items-center justify-center";
 
-/** Stables card as in the app (S13-04 §3): photo left; name, profile, trainer; status + Follow below. */
+/** Stables card as in the app (S13-04 §3): photo left; name, profile; status + Follow below. */
 export function HorseFollowCard({
 	horse,
 	isNextRun,
@@ -55,9 +54,6 @@ export function HorseFollowCard({
 	const t = useTranslations("app.dashboard.myHorses");
 	const photoUrl = firstPhotoUrl(horse.photos);
 	const status = horse.status ?? "IN_TRAINING";
-	const trainerLine = horse.trainer
-		? [horse.trainer.name, horse.trainer.location?.trim()].filter(Boolean).join(", ")
-		: null;
 
 	return (
 		<div
@@ -89,9 +85,6 @@ export function HorseFollowCard({
 					</h3>
 					{horse.profileLine ? (
 						<p className="text-sm text-ink-variant">{horse.profileLine}</p>
-					) : null}
-					{trainerLine ? (
-						<p className="text-sm font-semibold text-label">{trainerLine}</p>
 					) : null}
 					{horse.inviteOnly ? (
 						<span className="type-label px-2.5 py-1.5 bg-ice text-ink self-start rounded-[5px]">

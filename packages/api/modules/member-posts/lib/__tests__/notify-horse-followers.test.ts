@@ -1,6 +1,6 @@
 /**
  * notifyHorseFollowers (S8-01a3) — best-effort HORSE_UPDATE push fired when
- * any admin-authored horse update (trainer/wellbeing/general/race) is
+ * any admin-authored horse update (wellbeing/general/race) is
  * published with "Notify followers" checked. One shared trigger + preference
  * covers all four update types, replacing the wellbeing-only HORSE_WELLBEING
  * push.
@@ -75,7 +75,7 @@ describe("notifyHorseFollowers", () => {
 			memberPostId: "mp1",
 			title: "Gallops",
 			horseName: "Dream",
-			updateType: "trainer",
+			updateType: "race",
 		});
 
 		expect(mockRecordInbox).toHaveBeenCalledWith({
@@ -85,7 +85,7 @@ describe("notifyHorseFollowers", () => {
 				kind: "horse_update",
 				groupKey: "horse_update:mp1",
 				title: "Gallops",
-				body: "Dream has a new Trainer update.",
+				body: "Dream has a new Race notes update.",
 				data: { screen: "horse", horseId: "h1" },
 			}),
 		});
@@ -110,7 +110,8 @@ describe("notifyHorseFollowers", () => {
 	});
 
 	it.each([
-		["trainer", "Pink Diamond Lass has a new Trainer update."],
+		// Drafts saved before trainers were removed still store "trainer".
+		["trainer", "Pink Diamond Lass has a new update."],
 		["wellbeing", "Pink Diamond Lass has a new Wellbeing update."],
 		["general", "Pink Diamond Lass has a new General update."],
 		["race", "Pink Diamond Lass has a new Race notes update."],
@@ -142,7 +143,7 @@ describe("notifyHorseFollowers", () => {
 				memberPostId: "mp-1",
 				title: "Title",
 				horseName: "Horse",
-				updateType: "trainer",
+				updateType: "race",
 			}),
 		).resolves.toBeUndefined();
 	});

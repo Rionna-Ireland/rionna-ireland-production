@@ -175,7 +175,6 @@ describe("runSeed: content coverage", () => {
 		expect(entries.some((e) => e.status === "NON_RUNNER")).toBe(true);
 		expect(entries.filter((e) => e.status === "RAN").every((e) => e.fieldSize > 0)).toBe(true);
 
-		expect(writes.filter((w) => w.model === "postAttribution").length).toBeGreaterThan(3);
 		const pins = writes.filter((w) => w.model === "pinnedAnswer");
 		expect(pins).toHaveLength(1);
 		expect(pins[0]?.args.data.circleCommentId).toBeTruthy();

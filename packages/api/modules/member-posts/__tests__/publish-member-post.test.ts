@@ -27,8 +27,6 @@ const {
 	mockNotifyCommunityMembers,
 	mockNotifyInsideTrackMembers,
 	mockInvalidateInsideTrackCache,
-	mockTrainerFindFirst,
-	mockAttrUpsert,
 } = vi.hoisted(() => ({
 	mockGetSession: vi.fn(),
 	mockGetMemberPostById: vi.fn(),
@@ -42,8 +40,6 @@ const {
 	mockNotifyCommunityMembers: vi.fn(),
 	mockNotifyInsideTrackMembers: vi.fn(),
 	mockInvalidateInsideTrackCache: vi.fn(),
-	mockTrainerFindFirst: vi.fn(),
-	mockAttrUpsert: vi.fn(),
 }));
 
 vi.mock("@repo/auth", () => ({
@@ -56,8 +52,6 @@ vi.mock("@repo/database", () => ({
 	parseOrgMetadata: mockParseOrgMetadata,
 	db: {
 		organization: { findUnique: mockOrgFindUnique },
-		trainer: { findFirst: mockTrainerFindFirst },
-		postAttribution: { upsert: mockAttrUpsert },
 	},
 }));
 
@@ -100,8 +94,8 @@ function draftPost(overrides: Record<string, unknown> = {}) {
 		organizationId: "org1",
 		audienceType: "horse",
 		horseId: "h1",
-		updateType: "trainer",
-		title: "Trainer update",
+		updateType: "general",
+		title: "Yard update",
 		bodyJson: { type: "doc", content: [] },
 		videoUrl: null,
 		status: "draft",
@@ -143,7 +137,7 @@ describe("publishMemberPost (S2-09)", () => {
 		expect(result).toMatchObject({ ok: true, circlePostId: "5001" });
 		expect(mockCreatePost).toHaveBeenCalledWith({
 			spaceId: "2681063",
-			name: "Trainer update",
+			name: "Yard update",
 			tiptapBody: TIPTAP,
 			attachments: [],
 			idempotencyKey: "mp1",
@@ -155,47 +149,6 @@ describe("publishMemberPost (S2-09)", () => {
 			publishedAt: expect.any(Date),
 			publishError: null,
 		});
-	});
-
-	it("records a trainer attribution when 'Post as' is set (S13-11)", async () => {
-		mockGetMemberPostById.mockResolvedValue(draftPost());
-		mockTrainerFindFirst.mockResolvedValue({ id: "t1" });
-
-		const result = await call(
-			publishMemberPost,
-			{ memberPostId: "mp1", postAsTrainerId: "t1" },
-			ctx,
-		);
-
-		expect(result).toMatchObject({ ok: true, circlePostId: "5001" });
-		expect(mockTrainerFindFirst).toHaveBeenCalledWith({
-			where: { id: "t1", organizationId: "org1" },
-			select: { id: true },
-		});
-		expect(mockAttrUpsert).toHaveBeenCalledWith({
-			where: { circlePostId: "5001" },
-			create: { organizationId: "org1", circlePostId: "5001", trainerId: "t1" },
-			update: { trainerId: "t1" },
-		});
-	});
-
-	it("does not fail the publish when the attribution write throws (S13-11)", async () => {
-		mockGetMemberPostById.mockResolvedValue(draftPost());
-		mockTrainerFindFirst.mockResolvedValue({ id: "t1" });
-		mockAttrUpsert.mockRejectedValue(new Error("db"));
-
-		const result = await call(
-			publishMemberPost,
-			{ memberPostId: "mp1", postAsTrainerId: "t1" },
-			ctx,
-		);
-		expect(result).toMatchObject({ ok: true, circlePostId: "5001" });
-	});
-
-	it("never attributes when 'Post as' is Rionna (S13-11)", async () => {
-		mockGetMemberPostById.mockResolvedValue(draftPost());
-		await call(publishMemberPost, { memberPostId: "mp1", postAsTrainerId: null }, ctx);
-		expect(mockAttrUpsert).not.toHaveBeenCalled();
 	});
 
 	it("fails safe (no throw) when serialization fails", async () => {
@@ -262,7 +215,7 @@ describe("publishMemberPost (S2-09)", () => {
 	});
 
 	describe("notifyFollowers (S8-01a3)", () => {
-		it.each(["race", "trainer", "wellbeing", "general"] as const)(
+		it.each(["race", "wellbeing", "general"] as const)(
 			"notifies the horse's followers when notifyFollowers is set on a %s update",
 			async (updateType) => {
 				mockGetMemberPostById.mockResolvedValue(draftPost({ updateType }));
@@ -273,7 +226,7 @@ describe("publishMemberPost (S2-09)", () => {
 					organizationId: "org1",
 					horseId: "h1",
 					memberPostId: "mp1",
-					title: "Trainer update",
+					title: "Yard update",
 					horseName: "Pink Diamond Lass",
 					updateType,
 					push: true,
@@ -355,7 +308,7 @@ describe("publishMemberPost (S2-09)", () => {
 		});
 
 		it("does not notify community members for a horse update, but still notifies horse followers", async () => {
-			mockGetMemberPostById.mockResolvedValue(draftPost({ updateType: "trainer" }));
+			mockGetMemberPostById.mockResolvedValue(draftPost({ updateType: "general" }));
 
 			await call(publishMemberPost, { memberPostId: "mp1", notifyMembers: true }, ctx);
 

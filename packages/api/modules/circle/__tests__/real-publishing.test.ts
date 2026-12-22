@@ -77,7 +77,7 @@ describe("RealCircleService — publishing surface (S2-09)", () => {
 
 			const outcome = await svc.createPost({
 				spaceId: "2681063",
-				name: "Trainer update",
+				name: "Yard update",
 				tiptapBody: DOC,
 			});
 
@@ -90,7 +90,7 @@ describe("RealCircleService — publishing surface (S2-09)", () => {
 			expect(opts.headers.Authorization).toBe("Bearer admin-token");
 			expect(JSON.parse(opts.body)).toEqual({
 				space_id: 2681063,
-				name: "Trainer update",
+				name: "Yard update",
 				tiptap_body: DOC,
 				// S7-03/S7-04 QA: Admin-API posts default likes AND comments OFF —
 				// member writes 401 "You cannot perform this action" unless set.

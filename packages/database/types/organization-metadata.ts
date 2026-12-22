@@ -66,7 +66,6 @@ export interface OrganizationMetadata {
 	circle?: {
 		communityId?: string;
 		communityDomain?: string;
-		trainerUpdatesSpaceId?: string;
 		/** Space id for community-wide announcements (S2-09 surface C). */
 		communitySpaceId?: string;
 		/** S13-18: Q&A space; questions threads go here (falls back to communitySpaceId). */
