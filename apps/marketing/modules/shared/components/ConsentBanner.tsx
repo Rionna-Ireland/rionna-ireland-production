@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 export function ConsentBanner() {
 	const t = useTranslations();
-	const { userHasConsented, allowCookies, declineCookies } = useCookieConsent();
+	const { userHasAnswered, allowCookies, declineCookies } = useCookieConsent();
 	const [mounted, setMounted] = useState(false);
 	useEffect(() => {
 		setMounted(true);
@@ -17,7 +17,7 @@ export function ConsentBanner() {
 		return null;
 	}
 
-	if (userHasConsented) {
+	if (userHasAnswered) {
 		return null;
 	}
 

@@ -109,7 +109,7 @@ export default async function MarketingLayout({
 					waitlistOnly && "theme-estate-night",
 				)}
 			>
-				<ConsentProvider initialConsent={consentCookie?.value === "true"}>
+				<ConsentProvider initialConsent={consentCookie && consentCookie.value === "true"}>
 					<NextIntlClientProvider locale={locale} messages={messages}>
 						<ClientProviders>
 							<ThemeProvider
