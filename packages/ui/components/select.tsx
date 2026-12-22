@@ -6,7 +6,15 @@ import * as React from "react";
 
 import { cn } from "../lib";
 
-const Select = SelectPrimitive.Root;
+const Select = ({ onValueChange, ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) => (
+	<SelectPrimitive.Root
+		{...props}
+		// Inside a form, Radix reports "" when the value's option isn't loaded yet; items can't be "".
+		onValueChange={(value) => {
+			if (value !== "") onValueChange?.(value);
+		}}
+	/>
+);
 
 const SelectGroup = SelectPrimitive.Group;
 
