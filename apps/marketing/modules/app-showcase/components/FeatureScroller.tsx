@@ -81,7 +81,7 @@ export function FeatureScroller({ features }: { features: Feature[] }) {
 					))}
 				</div>
 				<div className="fs-sticky top-0 pb-8 sticky h-svh items-center justify-center pt-(--nav-space)">
-					<div className="relative w-[min(17rem,36svh)]">
+					<div className="relative w-[min(17rem,36svh)] -translate-x-[15%]">
 						{features.map((f, i) => (
 							<div
 								key={f.key}

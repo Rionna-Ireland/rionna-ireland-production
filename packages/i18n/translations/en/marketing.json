@@ -370,7 +370,12 @@
 			"events": "Rionna app events screen",
 			"communityFeed": "Rionna app community feed",
 			"paddock": "Rionna app paddock screen",
-			"paddockCharity": "Rionna app charity screen"
+			"paddockCharity": "Rionna app charity screen",
+			"communityPost": "Rionna app community post with replies",
+			"eventDetail": "Rionna app event screen for a club race day",
+			"insideTrack": "Rionna app Inside Track articles",
+			"benefits": "Rionna app member benefits screen",
+			"charityVote": "Rionna app charity vote"
 		},
 		"closing": {
 			"title": "Follow our fillies.",
