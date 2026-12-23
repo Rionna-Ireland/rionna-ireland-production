@@ -413,6 +413,21 @@ describe("community.createPost", () => {
 		expect(mockCreateCommunityPost).not.toHaveBeenCalled();
 	});
 
+	it.each([
+		[["image"], "", "Shared a photo"],
+		[["image", "image", "image"], "", "Shared 3 photos"],
+		[["video"], "", "Shared a video"],
+		[["image", "video"], "", "Shared a photo and a video"],
+		[["image"], "Lovely", "Lovely"],
+	] as const)("posts %j with body %j and no title, named %j", async (kinds, body, name) => {
+		const media = kinds.map((kind, i) => ({
+			mediaToken: signMediaToken({ ...IMG, signedId: `sid${i}`, kind, contentType: kind === "image" ? "image/jpeg" : "video/mp4" }),
+		}));
+		const result = await call(createPost, { organizationId: "org1", spaceId: SPACE_ID, body, media }, ctx);
+		expect(result).toMatchObject({ ok: true });
+		expect(mockCreatePost).toHaveBeenCalledWith(expect.objectContaining({ name }));
+	});
+
 	it("rejects an empty title with a short body via zod", async () => {
 		await expect(
 			call(createPost, { ...baseInput, title: "", body: "short" }, ctx),

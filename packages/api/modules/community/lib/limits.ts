@@ -20,7 +20,7 @@ export const POST_IMAGE_CONTENT_TYPES = [
 export const POSTS_PER_HOUR = 5;
 export const POSTS_PER_DAY = 20;
 
-/** A post needs a title, or a body of at least this many characters. */
+/** A post needs a title, a body of at least this many characters, or a photo or video. */
 export const MIN_BODY_CHARS = 10;
 export const MAX_TITLE_CHARS = 120;
 export const MAX_BODY_CHARS = 2000;
