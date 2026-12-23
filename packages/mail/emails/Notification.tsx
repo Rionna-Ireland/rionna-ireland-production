@@ -1,7 +1,8 @@
-import { Link, Text } from "@react-email/components";
 import React from "react";
 import { createTranslator } from "use-intl/core";
 
+import FallbackLink from "../components/FallbackLink";
+import Paragraph from "../components/Paragraph";
 import PrimaryButton from "../components/PrimaryButton";
 import Wrapper from "../components/Wrapper";
 import { defaultLocale, defaultTranslations } from "../lib/translations";
@@ -20,25 +21,21 @@ export function Notification({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: {
-			...translations.notification,
-			common: translations.common,
-		},
+		messages: { ...translations.notification, common: translations.common },
 	});
 
 	return (
-		<Wrapper>
-			<Text className="font-semibold text-lg">{title}</Text>
-			{message ? <Text>{message}</Text> : null}
+		<Wrapper
+			preview={message ?? title}
+			headline={title}
+			footer={t("footer")}
+			needHelp={t("common.needHelp")}
+		>
+			{message ? <Paragraph>{message}</Paragraph> : null}
 			{link ? (
 				<>
-					<Text>{t("openInApp")}</Text>
-					<PrimaryButton href={link}>{t("view")} &rarr;</PrimaryButton>
-					<Text className="text-sm text-muted-foreground">
-						{t("common.openLinkInBrowser")}
-						<br />
-						<Link href={link}>{link}</Link>
-					</Text>
+					<PrimaryButton href={link}>{t("cta")}</PrimaryButton>
+					<FallbackLink label={t("common.buttonNotWorking")} href={link} />
 				</>
 			) : null}
 		</Wrapper>
@@ -48,9 +45,9 @@ export function Notification({
 Notification.PreviewProps = {
 	locale: defaultLocale,
 	translations: defaultTranslations,
-	title: "Example",
-	message: "This is a notification email.",
-	link: "https://example.com",
+	title: "New content report",
+	message: 'Spam: "Win a free holiday, click here"',
+	link: "https://app.rionna.com/admin/moderation",
 };
 
 export default Notification;

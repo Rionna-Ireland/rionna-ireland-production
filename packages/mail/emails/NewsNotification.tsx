@@ -1,7 +1,8 @@
-import { Hr, Img, Text } from "@react-email/components";
+import { Img, Link } from "@react-email/components";
 import React from "react";
 import { createTranslator } from "use-intl/core";
 
+import Paragraph from "../components/Paragraph";
 import PrimaryButton from "../components/PrimaryButton";
 import Wrapper from "../components/Wrapper";
 import { defaultLocale, defaultTranslations } from "../lib/translations";
@@ -13,6 +14,7 @@ export function NewsNotification({
 	featuredImageUrl,
 	postUrl,
 	clubName,
+	unsubscribeUrl,
 	locale,
 	translations,
 }: {
@@ -21,47 +23,37 @@ export function NewsNotification({
 	featuredImageUrl?: string | null;
 	postUrl: string;
 	clubName: string;
+	unsubscribeUrl: string;
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: {
-			...translations.newsNotification,
-			common: translations.common,
-		},
+		messages: { ...translations.newsNotification, common: translations.common },
 	});
 
 	return (
-		<Wrapper>
-			<Text className="text-lg font-semibold text-muted-foreground">
-				{t("heading", { clubName })}
-			</Text>
-
+		<Wrapper
+			preview={subtitle || t("preview", { clubName })}
+			headline={title}
+			footer={t.rich("footer", {
+				clubName,
+				unsubscribe: (chunks) => (
+					<Link href={unsubscribeUrl} className="text-ink-variant underline">
+						{chunks}
+					</Link>
+				),
+			})}
+			needHelp={t("common.needHelp")}
+		>
 			{featuredImageUrl ? (
 				<Img
 					src={featuredImageUrl}
-					alt={title}
-					width="560"
-					style={{
-						width: "100%",
-						borderRadius: "0.75rem",
-						marginBottom: "1rem",
-					}}
+					alt=""
+					width="552"
+					className="mb-[16px] block h-auto w-full rounded-[8px]"
 				/>
 			) : null}
-
-			<Text className="text-2xl font-bold">{title}</Text>
-
-			{subtitle ? <Text>{subtitle}</Text> : null}
-
-			<PrimaryButton href={postUrl}>
-				{t("cta")} &rarr;
-			</PrimaryButton>
-
-			<Hr className="border-border my-4" />
-
-			<Text className="text-sm text-muted-foreground">
-				{t("footer", { clubName })}
-			</Text>
+			{subtitle ? <Paragraph>{subtitle}</Paragraph> : null}
+			<PrimaryButton href={postUrl}>{t("cta")}</PrimaryButton>
 		</Wrapper>
 	);
 }
@@ -69,12 +61,12 @@ export function NewsNotification({
 NewsNotification.PreviewProps = {
 	locale: defaultLocale,
 	translations: defaultTranslations,
-	title: "Stable Update: New Arrivals",
-	subtitle:
-		"Three exciting new horses have joined the Rionna stable.",
+	title: "A golden morning on the gallops",
+	subtitle: "Watch the fillies stretch out before the weekend.",
 	featuredImageUrl: null,
-	postUrl: "https://app.rionna.com/news/stable-update",
+	postUrl: "https://app.rionna.com/news/golden-morning",
 	clubName: "Rionna",
+	unsubscribeUrl: "https://app.rionna.com/unsubscribe?token=abc123",
 };
 
 export default NewsNotification;

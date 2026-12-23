@@ -54,7 +54,6 @@ vi.mock("@repo/logs", () => ({
 	logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn() },
 }));
 vi.mock("@repo/mail", () => ({ sendEmail: vi.fn() }));
-vi.mock("@repo/notifications", () => ({ createWelcomeNotification: vi.fn() }));
 
 import { auth } from "../auth";
 

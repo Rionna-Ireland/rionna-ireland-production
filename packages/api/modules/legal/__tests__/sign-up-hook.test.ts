@@ -34,7 +34,6 @@ vi.mock("@repo/database", () => ({
 	getUserById: vi.fn(),
 }));
 vi.mock("@repo/mail", () => ({ sendEmail: vi.fn() }));
-vi.mock("@repo/notifications", () => ({ createWelcomeNotification: vi.fn() }));
 vi.mock("@repo/payments", () => ({
 	cancelSubscription: vi.fn(),
 	deleteCircleMember: vi.fn(),

@@ -1,7 +1,7 @@
-import { Hr, Text } from "@react-email/components";
 import React from "react";
 import { createTranslator } from "use-intl/core";
 
+import Paragraph from "../components/Paragraph";
 import PrimaryButton from "../components/PrimaryButton";
 import Wrapper from "../components/Wrapper";
 import { defaultLocale, defaultTranslations } from "../lib/translations";
@@ -22,47 +22,25 @@ export function WelcomeMember({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: {
-			...translations.welcomeMember,
-			common: translations.common,
-		},
+		messages: { ...translations.welcomeMember, common: translations.common },
 	});
 
 	return (
-		<Wrapper>
-			<Text className="text-2xl font-bold">
-				{t("heading", { clubName })}
-			</Text>
-
-			<Text>{t("greeting", { memberName })}</Text>
-
-			<Text>{t("intro")}</Text>
-
-			<Text>
-				1. {t("step1", { clubName })}
-				{"\n"}2. {t("step2")}
-				{"\n"}3. {t("step3")}
-				{"\n"}4. {t("step4")}
-			</Text>
-
-			{iosUrl || androidUrl ? (
-				<>
-					{iosUrl ? (
-						<PrimaryButton href={iosUrl}>{t("ctaIos")} &rarr;</PrimaryButton>
-					) : null}
-					{androidUrl ? (
-						<PrimaryButton href={androidUrl}>
-							{t("ctaAndroid")} &rarr;
-						</PrimaryButton>
-					) : null}
-				</>
-			) : (
-				<Text>{t("ctaSoon")}</Text>
-			)}
-
-			<Hr className="border-border my-4" />
-
-			<Text className="text-sm text-muted-foreground">{t("footer")}</Text>
+		<Wrapper
+			preview={t("preview")}
+			headline={t("headline", { clubName })}
+			footer={t("footer", { clubName })}
+			needHelp={t("common.needHelp")}
+		>
+			<Paragraph>{t("intro", { memberName })}</Paragraph>
+			<ol className="mt-0 text-ink mb-[12px] pl-[24px] font-sans text-[15px] leading-[24px]">
+				<li className="mb-[6px]">{t("step1", { clubName })}</li>
+				<li className="mb-[6px]">{t("step2")}</li>
+				<li>{t("step3")}</li>
+			</ol>
+			{iosUrl ? <PrimaryButton href={iosUrl}>{t("ctaIos")}</PrimaryButton> : null}
+			{androidUrl ? <PrimaryButton href={androidUrl}>{t("ctaAndroid")}</PrimaryButton> : null}
+			{iosUrl || androidUrl ? null : <Paragraph>{t("ctaSoon")}</Paragraph>}
 		</Wrapper>
 	);
 }
@@ -70,7 +48,7 @@ export function WelcomeMember({
 WelcomeMember.PreviewProps = {
 	locale: defaultLocale,
 	translations: defaultTranslations,
-	memberName: "John Doe",
+	memberName: "Sarah",
 	clubName: "Rionna",
 	iosUrl: "https://apps.apple.com/app/rionna",
 	androidUrl: "https://play.google.com/store/apps/details?id=com.rionna",

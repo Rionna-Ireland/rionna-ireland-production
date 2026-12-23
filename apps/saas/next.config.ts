@@ -38,6 +38,15 @@ const nextConfig: NextConfig = {
 			},
 		],
 	},
+	async headers() {
+		return [
+			{
+				// Emails load the brand fonts from here, and webmail needs CORS to use them.
+				source: "/fonts/:path*",
+				headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+			},
+		];
+	},
 	async redirects() {
 		return [
 			{

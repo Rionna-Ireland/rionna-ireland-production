@@ -36,6 +36,7 @@ export interface RawEmail {
 	subject: string;
 	text: string;
 	html?: string;
+	headers?: Record<string, string>;
 }
 
 export type SendEmailBatchHandler = (messages: RawEmail[]) => Promise<void>;

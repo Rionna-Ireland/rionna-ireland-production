@@ -13,8 +13,6 @@
 	},
 	"dependencies": {
 		"@repo/database": "workspace:*",
-		"@repo/i18n": "workspace:*",
-		"@repo/mail": "workspace:*",
 		"@repo/utils": "workspace:*"
 	},
 	"devDependencies": {

@@ -1,7 +1,8 @@
-import { Heading, Link, Text } from "@react-email/components";
 import React from "react";
 import { createTranslator } from "use-intl/core";
 
+import FallbackLink from "../components/FallbackLink";
+import Paragraph from "../components/Paragraph";
 import PrimaryButton from "../components/PrimaryButton";
 import Wrapper from "../components/Wrapper";
 import { defaultLocale, defaultTranslations } from "../lib/translations";
@@ -18,28 +19,19 @@ export function OrganizationInvitation({
 } & BaseMailProps) {
 	const t = createTranslator({
 		locale,
-		messages: {
-			...translations.organizationInvitation,
-			common: translations.common,
-		},
+		messages: { ...translations.organizationInvitation, common: translations.common },
 	});
 
 	return (
-		<Wrapper>
-			<Heading className="text-xl">
-				{t.markup("headline", {
-					organizationName,
-					strong: (chunks) => `<strong>${chunks}</strong>`,
-				})}
-			</Heading>
-			<Text>{t("body", { organizationName })}</Text>
-
-			<PrimaryButton href={url}>{t("join")}</PrimaryButton>
-
-			<Text className="mt-4 text-sm text-muted-foreground">
-				{t("common.openLinkInBrowser")}
-				<Link href={url}>{url}</Link>
-			</Text>
+		<Wrapper
+			preview={t("preview", { organizationName })}
+			headline={t("headline", { organizationName })}
+			footer={t("footer", { organizationName })}
+			needHelp={t("common.needHelp")}
+		>
+			<Paragraph>{t("body", { organizationName })}</Paragraph>
+			<PrimaryButton href={url}>{t("cta")}</PrimaryButton>
+			<FallbackLink label={t("common.buttonNotWorking")} href={url} />
 		</Wrapper>
 	);
 }
@@ -47,7 +39,7 @@ export function OrganizationInvitation({
 OrganizationInvitation.PreviewProps = {
 	locale: defaultLocale,
 	translations: defaultTranslations,
-	url: "#",
+	url: "https://app.rionna.com/example?token=abc123",
 	organizationName: "Rionna",
 };
 

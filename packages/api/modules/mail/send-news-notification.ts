@@ -11,7 +11,7 @@
  * MAX_BATCH_SIZE) instead of one serial sendEmail per member — a serial
  * loop exceeds the Vercel function limit at real membership counts and
  * silently drops the remainder. The template renders once (D23: the
- * product is English-only) and every member receives identical content.
+ * product is English-only); only the unsubscribe link differs per member.
  * A failed chunk is counted rather than thrown; the caller decides
  * whether to release the one-shot notification claim.
  *
@@ -24,6 +24,10 @@ import { MAX_BATCH_SIZE, getTemplate, sendRawEmailBatch } from "@repo/mail";
 import { getBaseUrl } from "@repo/utils";
 
 import { memberAudienceWhere } from "../members/lib/membership-status";
+import { signNewsUnsubscribeToken } from "./news-unsubscribe";
+
+/** Stands in for each member's own unsubscribe link, so the template renders once. */
+const UNSUBSCRIBE_PLACEHOLDER = "https://unsubscribe.invalid/";
 
 export interface NewsNotificationResult {
 	total: number;
@@ -54,6 +58,7 @@ export async function sendNewsNotificationEmails(post: {
 		include: {
 			user: {
 				select: {
+					id: true,
 					email: true,
 					emailPreferences: true,
 					locale: true,
@@ -82,6 +87,7 @@ export async function sendNewsNotificationEmails(post: {
 			featuredImageUrl: post.featuredImageUrl,
 			postUrl,
 			clubName: org.name,
+			unsubscribeUrl: UNSUBSCRIBE_PLACEHOLDER,
 		},
 		locale: "en",
 	});
@@ -92,12 +98,20 @@ export async function sendNewsNotificationEmails(post: {
 		const chunk = eligibleMembers.slice(start, start + MAX_BATCH_SIZE);
 		try {
 			await sendRawEmailBatch(
-				chunk.map((member) => ({
-					to: member.user.email,
-					subject: template.subject,
-					html: template.html,
-					text: template.text,
-				})),
+				chunk.map((member) => {
+					const query = `token=${signNewsUnsubscribeToken(member.user.id)}`;
+					const pageUrl = `${baseUrl}/unsubscribe?${query}`;
+					return {
+						to: member.user.email,
+						subject: template.subject,
+						html: template.html.replaceAll(UNSUBSCRIBE_PLACEHOLDER, pageUrl),
+						text: template.text.replaceAll(UNSUBSCRIBE_PLACEHOLDER, pageUrl),
+						headers: {
+							"List-Unsubscribe": `<${baseUrl}/api/email/unsubscribe?${query}>`,
+							"List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+						},
+					};
+				}),
 			);
 			sent += chunk.length;
 		} catch (error) {
