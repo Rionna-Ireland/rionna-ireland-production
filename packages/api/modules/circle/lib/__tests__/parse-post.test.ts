@@ -61,6 +61,29 @@ describe("toFeedItem", () => {
 		expect(toFeedItem(withoutFlag, {}).isLiked).toBe(false);
 		expect(toFeedItem({ ...withoutFlag, is_liked: "yes" }, {}).isLiked).toBe(false);
 	});
+
+	it("lists the body's photos in order and flags a video", () => {
+		const withBody = (content: unknown[]) =>
+			toFeedItem({
+				...REAL_POST,
+				tiptap_body: {
+					...REAL_POST.tiptap_body,
+					body: { type: "doc", content },
+					sgids_to_object_map: { vid: { content_type: "video/mp4" }, link: { embed_type: "video" } },
+				},
+			});
+		const second = { type: "image", attrs: { url: "https://img/2.jpg" } };
+		const inline = { type: "image", attrs: { signed_id: "signed-image-1" } };
+
+		expect(withBody([second, inline, { type: "file", attrs: { sgid: "vid" } }])).toMatchObject({
+			imageUrls: ["https://img/2.jpg", "https://img/inline.jpg"],
+			hasVideo: true,
+		});
+		expect(withBody([{ type: "embed", attrs: { sgid: "link" } }]).hasVideo).toBe(true);
+		const single = withBody([inline]);
+		expect(single).not.toHaveProperty("imageUrls");
+		expect(single).not.toHaveProperty("hasVideo");
+	});
 });
 
 describe("toPostDetail", () => {
