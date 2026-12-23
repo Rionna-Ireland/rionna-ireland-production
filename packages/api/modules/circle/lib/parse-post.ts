@@ -35,6 +35,10 @@ export interface MemberFeedItem {
 	 * for linked (YouTube/Vimeo) videos and posts without video.
 	 */
 	videoDurationSeconds?: number;
+	/** Every photo in the body, in order. Omitted unless there are at least two (`imageUrl` covers one). */
+	imageUrls?: string[];
+	/** The body has an uploaded or linked video. Omitted when it doesn't. */
+	hasVideo?: boolean;
 	/** Present only when kind === "poll" (S12-01a). */
 	poll?: PollCardData;
 	/** Present only when kind === "story" (S12-02b): our NewsPost rows (news + charity). */
@@ -173,6 +177,35 @@ function findUploadedVideoDuration(node: unknown): number | null {
  */
 export function extractVideoDurationSeconds(post: Record<string, unknown>): number | null {
 	return findUploadedVideoDuration(objectValue(objectValue(post.tiptap_body)?.body));
+}
+
+/** The body's photos (in order) and whether it has a video, for the feed card. */
+function extractBodyMedia(post: Record<string, unknown>): { imageUrls: string[]; hasVideo: boolean } {
+	const tiptap = objectValue(post.tiptap_body);
+	const sgidMap = objectValue(tiptap?.sgids_to_object_map) ?? {};
+	const inline = arrayValue(tiptap?.inline_attachments);
+	const imageUrls: string[] = [];
+	let hasVideo = false;
+	const walk = (value: unknown) => {
+		const node = objectValue(value);
+		if (!node) return;
+		const attrs = objectValue(node.attrs);
+		const resolved = objectValue(sgidMap[String(attrs?.sgid)]);
+		if (node.type === "image") {
+			const url =
+				textValue(attrs?.url) ?? textValue(inline.find((a) => a.signed_id === attrs?.signed_id)?.url);
+			if (url) imageUrls.push(url);
+		} else if (node.type === "file") {
+			const type =
+				textValue(node.content_type) ?? textValue(attrs?.content_type) ?? textValue(resolved?.content_type);
+			hasVideo ||= type?.startsWith("video/") ?? false;
+		} else if (node.type === "embed") {
+			hasVideo ||= resolved?.embed_type === "video";
+		}
+		if (Array.isArray(node.content)) node.content.forEach(walk);
+	};
+	walk(tiptap?.body);
+	return { imageUrls, hasVideo };
 }
 
 export function extractPostText(post: Record<string, unknown>): string | null {
@@ -360,6 +393,7 @@ export function toFeedItem(post: Record<string, unknown>, opts: ParseOpts = {}):
 		spaceSlug: extractSpaceSlug(post),
 	});
 	const videoDurationSeconds = extractVideoDurationSeconds(post);
+	const { imageUrls, hasVideo } = extractBodyMedia(post);
 	return {
 		id,
 		spaceId: extractSpaceId(post),
@@ -383,6 +417,8 @@ export function toFeedItem(post: Record<string, unknown>, opts: ParseOpts = {}):
 			textValue(post.action_web_url) ??
 			fallbackUrl,
 		...(videoDurationSeconds === null ? {} : { videoDurationSeconds }),
+		...(imageUrls.length > 1 ? { imageUrls } : {}),
+		...(hasVideo ? { hasVideo } : {}),
 	};
 }
 

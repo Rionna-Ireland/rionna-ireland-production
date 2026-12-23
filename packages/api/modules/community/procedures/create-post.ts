@@ -31,9 +31,19 @@ const inputSchema = z
 		body: z.string().trim().max(MAX_BODY_CHARS).default(""),
 		media: z.array(z.object({ mediaToken: z.string() })).max(MAX_POST_IMAGES + MAX_POST_VIDEOS).optional(),
 	})
-	.refine((v) => (v.title?.length ?? 0) > 0 || v.body.length >= MIN_BODY_CHARS, {
-		message: "Add a title or a longer post.",
+	.refine((v) => (v.title?.length ?? 0) > 0 || v.body.length >= MIN_BODY_CHARS || (v.media?.length ?? 0) > 0, {
+		message: "Add a title, a longer post, or a photo or video.",
 	});
+
+/** Circle needs a post name; a post that is only media has no text to take one from. */
+function mediaPostName(media: MediaTokenPayload[]): string {
+	const photos = media.filter((m) => m.kind === "image").length;
+	const parts = [
+		photos > 0 && (photos === 1 ? "a photo" : `${photos} photos`),
+		media.length > photos && "a video",
+	].filter(Boolean);
+	return `Shared ${parts.join(" and ")}`;
+}
 
 /**
  * Member-authored post → Circle (S12-02a). Every failure returns before any
@@ -187,7 +197,7 @@ export const createPost = memberProcedure
 			return { ok: false, reason: "image_failed" };
 		}
 
-		const name = title || excerptOf(body, 80);
+		const name = title || excerptOf(body, 80) || mediaPostName(mediaItems);
 		const idempotencyKey = `member-post:${member.id}:${createHash("sha1")
 			.update(`${spaceId}|${title ?? ""}|${body}|${mediaItems.map((m) => m.signedId).join(",")}`)
 			.digest("hex")}`;
@@ -210,7 +220,7 @@ export const createPost = memberProcedure
 			circlePostId: created.data.circlePostId,
 			circleSpaceId: spaceId,
 			title: title ?? null,
-			excerpt: excerptOf(body),
+			excerpt: excerptOf(body) || name,
 			hasImage: mediaItems.some((m) => m.kind === "image"),
 		});
 
